@@ -458,6 +458,14 @@ button.kpart{cursor:pointer}
 .ztafel .zt>div{border:1.5px solid #555;background:#fff;padding:4px 6px;line-height:1.35}
 .ztafel{width:min(560px,100%);box-sizing:border-box}
 .rad.ok svg{outline:3px solid var(--ok);outline-offset:2px;border-radius:8px}
+/* geführte Reihenfolge (Rechenstrich, Zahlenstrahl) */
+.item.guided input.bl.glater{opacity:.45}
+.item.guided input.bl.gcur{outline:3px solid var(--lila-d);outline-offset:2px;animation:gpulse 1.6s ease-in-out infinite}
+.item.guided input.bl.gcur:focus{animation:none}
+@keyframes gpulse{0%,100%{outline-color:var(--lila-d)}50%{outline-color:#d9ccef}}
+.guide{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;font-size:15px;color:var(--lila-d)}
+.guide .gstep{background:var(--tip);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
+@media (prefers-reduced-motion:reduce){.item.guided input.bl.gcur{animation:none}}
 
 </style>
 </head>
@@ -1056,6 +1064,8 @@ function blankInput(p, ex) {
   return inp;
 }
 function focusNext(inp) {
+  const gi = inp.closest(".item.guided");
+  if (gi) { const c = guideUpdate(gi); if (c) { c.focus({ preventScroll: false }); return; } const own = [...gi.querySelectorAll("input.bl:not([readonly])")]; inp = own[own.length - 1] || inp; }
   const all = [...document.querySelectorAll("#main input.bl:not([readonly])")];
   const i = all.indexOf(inp);
   for (let j = i + 1; j < all.length; j++) if (!all[j].classList.contains("ok")) { all[j].focus({ preventScroll: false }); return; }
@@ -1063,9 +1073,64 @@ function focusNext(inp) {
 function lineEl(parts, ex, small) {
   return h("div", { class: "line" + (small ? " small" : "") }, parts.map(p => p.ans !== undefined ? blankInput(p, ex) : h("span", {}, p.t)));
 }
+/* ---------------------------------------------------------- Geführte Reihenfolge am Rechenstrich / Zahlenstrahl
+   Die Lücken werden in Rechenreihenfolge abgearbeitet: Startzahl → Sprung → Landestelle → Sprung → … → Aufgabe.
+   Die aktuelle Lücke ist hervorgehoben, spätere sind blasser; nach jeder richtigen Eingabe springt der Fokus weiter. */
+function guideOrder(it) {
+  const L = it._lines, val = v => +String(v).replace("=", ""), out = [];
+  const add = (li, hint) => { let n = 0; if (L[li]) L[li].forEach(p => { if (p.ans !== undefined && !/^[<>=+−]$/.test(p.ans)) out.push({ k: p.key, hint: Array.isArray(hint) ? hint[Math.min(n++, hint.length - 1)] : hint }); }); };
+  const REST = ["Wo bist du jetzt? Schreibe die Zehnerzahl.", "Wie weit springst du noch?", "Wo landest du? Rechne den Rest aus."];
+  const jumpHint = (v, from, to) => { const back = to < from, w = back ? "zurück" : "weiter";
+    return v >= 10 && v % 10 === 0 ? `Springe die Zehner ${w}: Wie weit?` : to % 10 === 0 && v < 10 ? `Springe bis zum Zehner: Wie weit ${back ? "zurück" : ""}?`.replace(" ?", "?") : `Springe die Einer ${w}: Wie weit?`; };
+  if (it.rs) {
+    const r = it.rs, np = r.pts.length, P = r.pts.map(val), plus = r.sign === "+";
+    if (plus) { add(0, "Wo fängst du an? Schreibe die Startzahl.");
+      for (let i = 0; i < np - 1; i++) { add(np + i, jumpHint(val(r.segs[i]), P[i], P[i + 1])); add(i + 1, i === np - 2 ? "Wo kommst du an? Das ist das Ergebnis." : "Wo landest du?"); } }
+    else { add(np - 1, "Wo fängst du an? Bei Minus steht die Startzahl rechts.");
+      for (let i = np - 2; i >= 0; i--) { add(np + i, jumpHint(val(r.segs[i]), P[i + 1], P[i])); add(i, i === 0 ? "Wo kommst du an? Das ist das Ergebnis." : "Wo landest du?"); } }
+    if (r.tot != null) add(2 * np - 1, "Wie weit bist du insgesamt gesprungen?");
+  } else if (it.zs && (it.zs.jumps || []).length) {
+    const z = it.zs, e0z = it._zsN, nez = L.length - e0z;
+    const stepZ = z.jumps.length === 2 && nez === 3 && !z.flags.length && !z.under.length && L[e0z].filter(p => p.ans !== undefined).length === 1;
+    if (stepZ) { const [[a1, b1], [a2, b2]] = z.jumps;
+      add(e0z - 2, jumpHint(Math.abs(b1 - a1), a1, b1)); add(e0z + 1, "Wo landest du? Schreibe die Aufgabe bis zum Zehner.");
+      add(e0z - 1, jumpHint(Math.abs(b2 - a2), a2, b2)); add(e0z + 2, REST);
+      add(e0z, "Schreibe das Ergebnis in die Aufgabe."); return out; }
+    const nf = z.flags.length, nu = z.under.length, fv = [...z.flags, ...z.under].map(val), used = new Set();
+    z.jumps.forEach(([a1, b1], k) => { add(nf + nu + k, jumpHint(Math.abs(b1 - a1), a1, b1));
+      fv.forEach((v, j) => { if (v === b1 && !used.has(j)) { used.add(j); add(j, "Wo landest du?"); } }); });
+    fv.forEach((v, j) => { if (!used.has(j)) add(j, "Schreibe die Zahl."); });
+  } else return out;
+  const e0 = it._zsN || 0, ne = L.length - e0 - (it.ze ? 3 : 0);
+  const isStep = ne === 3 && L[e0].filter(p => p.ans !== undefined).length === 1 && L[e0 + 1].some(p => p.ans !== undefined);
+  if (isStep) { add(e0 + 1, "Rechne erst bis zum Zehner."); add(e0 + 2, REST); add(e0, "Schreibe das Ergebnis in die Aufgabe."); }
+  else for (let i = 0; i < ne; i++) add(e0 + i, ne === 1 ? "Schreibe das Ergebnis in die Aufgabe." : "Schreibe die Aufgabe fertig.");
+  return out;
+}
+function guideSetup(it, box) {
+  if (!it.rs && !(it.zs && (it.zs.jumps || []).length)) return;
+  const ord = guideOrder(it).map(o => ({ ...o, el: box.querySelector(`input.bl[data-k="${o.k}"]`) })).filter(o => o.el && !o.el.readOnly);
+  if (ord.length < 2) return;
+  box._guide = ord; box.classList.add("guided");
+  const g = h("div", { class: "guide", "aria-live": "polite" }); box._gEl = g; box.append(g);
+  ord.forEach(o => o.el.addEventListener("focus", () => box.classList.add("gactive")));
+  guideUpdate(box);
+}
+function guideUpdate(box) {
+  const ord = box._guide; if (!ord) return null;
+  const ci = ord.findIndex(o => !o.el.classList.contains("ok"));
+  ord.forEach((o, i) => { o.el.classList.toggle("gcur", i === ci); o.el.classList.toggle("glater", ci >= 0 && i > ci); });
+  const g = box._gEl;
+  if (ci < 0) { g.innerHTML = ""; g.hidden = true; return null; }
+  g.hidden = false; g.innerHTML = "";
+  g.append(h("span", { class: "gstep" }, `Schritt ${ci + 1} von ${ord.length}`), h("span", {}, ord[ci].hint));
+  return ord[ci].el;
+}
+
 /* Rückmeldung pro Aufgabe (Item) */
 function refresh(el) {
   const it = el.closest(".item"); if (!it) { updateProgress(); return; }
+  if (it.classList.contains("guided")) guideUpdate(it);
   const ins = [...it.querySelectorAll("input.bl:not([readonly])")];
   const needs0 = it.querySelectorAll(".vis.need").length;
   const done = ins.length ? ins.every(i => i.classList.contains("ok")) : needs0 > 0;
@@ -2250,6 +2315,7 @@ function itemEl(it, tk) {
   else it._lines.slice(it._zsN || 0, n).forEach(ln => box.append(lineEl(ln, it.ex, it.small)));
   if (it.ze) box.append(zeEl(it, it.ex));
   if (it.rs && !it.after) box.append(rsEl(it, it.ex));
+  if (!it.ex) guideSetup(it, box);
   const fb = h("div", { class: "fb" });
   if (it.choice) {
     const c = it.choice, k = it._key;
