@@ -1,0 +1,261 @@
+/* Browser-Test für ein gebautes Heft (heftunabhängig).
+   Aufruf: node tests/test_heft.js dist/heft3f_interaktiv.html [screenshot-ordner]
+   Umgebung: PW_PATH = Pfad zum playwright-Modul, CHROME_PATH = Chromium (optional), QUIET=1 nur Fehler */
+const path = require("path");
+const { chromium } = require(process.env.PW_PATH || "playwright");
+
+const file = path.resolve(process.argv[2]);
+const shots = process.argv[3];
+const url = "file://" + file;
+let fails = 0;
+const quiet = !!process.env.QUIET;
+const ok = (cond, msg) => { if (!cond || !quiet) console.log((cond ? "  ✔ " : "  ✘ ") + msg); if (!cond) fails++; };
+
+/* SCORM-1.2-Attrappe: speichert in localStorage („__lms“), damit ein Neuladen wie ein neuer Moodle-Start wirkt */
+const scormMock = () => {
+  const K = "__lms", d = JSON.parse(localStorage.getItem(K) || "{}");
+  const data = Object.assign({ "cmi.core.student_name": "Muster, Mia", "cmi.core.student_id": "42", "cmi.core.lesson_status": "not attempted", "cmi.interactions._count": "0" }, d);
+  const persist = () => localStorage.setItem(K, JSON.stringify(data));
+  window.__lmsLog = [];
+  window.API = {
+    LMSInitialize: () => "true", LMSFinish: () => { persist(); return "true"; }, LMSCommit: () => { persist(); return "true"; },
+    LMSGetValue: k => data[k] ?? "", LMSGetLastError: () => "0", LMSGetErrorString: () => "", LMSGetDiagnostic: () => "",
+    LMSSetValue: (k, v) => {
+      if (k === "cmi.suspend_data" && v.length > 4096) { window.__lmsLog.push("TOO LONG " + v.length); return "false"; }
+      if (k.endsWith(".id") && !/^[A-Za-z0-9_\-]{1,255}$/.test(v)) window.__lmsLog.push("BAD ID " + v);
+      const m = k.match(/^cmi\.interactions\.(\d+)\./); if (m) data["cmi.interactions._count"] = String(Math.max(+data["cmi.interactions._count"], +m[1] + 1));
+      data[k] = String(v); return "true";
+    },
+  };
+};
+
+/** Löst die aktuelle Seite vollständig: Lücken, Auswahl, Material, Selbsteinschätzung */
+async function solvePage(page, smile = 0) {
+  const pno = await page.evaluate(() => CUR + 1);
+  const keys = await page.$$eval("#main input.bl:not([readonly]):not([type=hidden])", els => els.map(e => e.dataset.k));
+  for (const k of keys) {
+    let ans = await page.evaluate(k => (ALLB.find(b => b.key === k) || {}).ans, k);
+    if (ans == null) continue;
+    if (/^~any/.test(ans)) { const [g, l] = ans.split("="); const used = await page.$$eval("#main input.bl", (els, g) => els.filter(e => e.dataset.grp === g).map(e => e.value.trim()), g); ans = l.split("/").find(x => !used.includes(x)); }
+    else if (ans[0] === "~") { const m = ans.match(/~(gt|lt|in)(\d+)(?:_(\d+))?/); ans = String(m[1] === "lt" ? +m[2] - 1 : +m[2] + 1); }
+    const loc = page.locator(`#main input.bl[data-k="${k}"]`);
+    await loc.fill(""); await loc.type(ans); await loc.press("Enter");
+  }
+  for (const c of await page.locator("#main .task .cmp:not(.ex)").all()) {
+    const ans = await c.evaluate(e => ALLB.find(b => b.key === e.querySelector("input").dataset.k).ans);
+    await c.locator(".cc", { hasText: ans }).click();
+  }
+  for (const ch of await page.locator("#main .task .choice[data-k]").all()) {
+    const ans = await ch.evaluate(e => ALLB.find(b => b.key === e.dataset.k).ans);
+    await ch.locator(".opt").nth(+ans).click();
+  }
+  const specs = await page.evaluate(() => VKEYS.filter(k => k.startsWith(CUR + ".")).map(k => { const s = VSPEC[k]; return { t: s._t, g: s.g, mode: s.mode, target: s.target, n: s.n, from: s.from, to: s.to, xz: s.xz, xe: s.xe }; }));
+  const boxes = page.locator("#main .task .vis.need");
+  const cnt = await boxes.count();
+  ok(cnt === specs.length, `Seite ${pno}: ${cnt} Material-Aufgaben (erwartet ${specs.length})`);
+  for (let i = 0; i < cnt; i++) {
+    const box = boxes.nth(i), sp = specs[i];
+    if (sp.t === "str" && sp.mode === "add") for (let j = 0; j < sp.target; j++) await box.locator(".strip.s-e").first().click();
+    if (sp.t === "str" && sp.mode === "strike") for (let j = 0; j < sp.target; j++) await box.locator(".strip.s-g").last().click();
+    if (sp.t === "f" && sp.mode === "mirror") for (let j = 0; j < sp.target; j++) await box.locator(".cell").nth(10 + j).click();
+    if (sp.t === "f" && sp.mode === "add") for (let j = 0; j < sp.target; j++) await box.locator(".cell.tap:not(.r)").first().click();
+    if (sp.t === "f" && sp.mode === "strike") for (let j = 0; j < sp.target; j++) await box.locator(".cell.tap.g").last().click();
+    if (sp.t === "bnd") for (let j = 0; j < Math.floor(sp.n / (sp.g || 10)) * (sp.g || 10); j++) await box.locator("g.ball").filter({ has: page.locator('circle[opacity="0.55"]') }).first().click();
+    if (sp.t === "st") { for (let j = 0; j < Math.floor(sp.n / 10); j++) await box.locator("td.tap").nth(0).click({ position: { x: 6, y: 6 } }); for (let j = 0; j < sp.n % 10; j++) await box.locator("td.tap").nth(1).click({ position: { x: 6, y: 6 } }); }
+    if (sp.t === "gs" && sp.mode === "strike") { for (let j = 0; j < sp.xz; j++) await box.locator(".ln.tap:not(.x)").last().click(); for (let j = 0; j < sp.xe; j++) await box.locator(".dt button:not(.x)").last().click(); }
+    if (sp.t === "gs" && sp.mode === "lay") { for (let j = 0; j < Math.floor(sp.n / 10); j++) await box.locator("text=＋ Strich").click(); for (let j = 0; j < sp.n % 10; j++) await box.locator("text=＋ Punkt").click(); }
+    if (sp.t === "weg") { const d = await page.evaluate(i => { const s = VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]]; return s.to - s.from; }, i); const tens = Math.trunc(d / 10), ones = d - 10 * tens;
+      for (let j = 0; j < Math.abs(tens); j++) await box.locator(`button[aria-label="${tens > 0 ? "10 weiter" : "10 zurück"}"]`).click();
+      for (let j = 0; j < Math.abs(ones); j++) await box.locator(`button[aria-label="${ones > 0 ? "1 weiter" : "1 zurück"}"]`).click(); }
+    if (sp.t === "rr") { const t = await page.evaluate(i => { const s = VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]]; return rrStruct(s.target, s.rows); }, i);
+      for (let r = 0; r < t.length; r++) { const cur = await box.evaluate((b, r) => S.fld[VKEYS.filter(k => k.startsWith(CUR + "."))[[...document.querySelectorAll("#main .task .vis.need")].indexOf(b)]], r); const now = cur ? (cur[r] === "a" ? 10 : +cur[r]) : null;
+        const st = now ?? (await page.evaluate(i => rrStruct(VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]].start || 0, VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]].rows), i))[r];
+        if (st !== t[r]) await box.locator("g.rb").nth(r * 10 + (t[r] > st ? t[r] - 1 : t[r])).click(); } }
+    if (sp.t === "pk") { const okl = await page.evaluate(i => VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]].ok, i); for (const o of okl) await box.locator(".pko", { hasText: new RegExp("^" + o + "$") }).click(); }
+    if (sp.t === "perl") { await box.locator("circle.pb.tap").last().click(); }
+    if (sp.t === "grp") { const g = await page.evaluate(i => { const s = VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]]; return [s.target, s.start]; }, i);
+      for (let j = 0; j < g[0].length; j++) for (let k = g[1][j]; k < g[0][j]; k++) await box.locator(".gcol").nth(j).locator('button[aria-label="eins dazu"]').click(); }
+    if (sp.t === "arr") { const g = await page.evaluate(i => { const s = VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]]; return [s.r, s.c, s.C]; }, i);
+      for (let r = 0; r < g[0]; r++) for (let c = 0; c < g[1]; c++) await box.locator(".ad").nth(r * g[2] + c).click(); }
+    if (sp.t === "seq" || sp.t === "gmu" || sp.t === "dots") {
+      const plan = await page.evaluate(i => { const s = VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]];
+        if (s._t === "seq") { if (s.mode === "find") return { clicks: [s.wrong] }; const bl = s.mode === "fill" ? range(s.given, s.tokens.length - 1) : s.missing; return { cyc: bl.map((b, j) => [j, s.palette.indexOf(s.tokens[b]) + 1]) }; }
+        if (s._t === "gmu") { const t = gmuTarget(s); return { gm: [...t].flatMap((x, k) => Array(+x).fill(k)) }; }
+        return { dots: s.order }; }, i);
+      if (plan.clicks) for (const c of plan.clicks) await box.locator(".sc").nth(c).click();
+      if (plan.cyc) for (const [j, n] of plan.cyc) for (let r = 0; r < n; r++) await box.locator(".sc.blank").nth(j).click();
+      if (plan.gm) for (const k of plan.gm) await box.locator("button.gm").nth(k).click();
+      if (plan.dots) for (const d of plan.dots) await box.locator("g.dp").nth(d).dispatchEvent("click");
+    }
+    if (["tisch", "feld4", "regal", "gweg"].includes(sp.t)) {
+      const plan = await page.evaluate(i => { const s = VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]];
+        if (s._t === "tisch") return { tz: s.pos === "ueber" ? "über" : s.pos };
+        if (s._t === "feld4") return { f4: ["ol", "or", "ul", "ur"].indexOf(s.ok[0]) };
+        if (s._t === "regal") return { f4: ["ol", "om", "or", "ml", "mm", "mr", "ul", "um", "ur"].indexOf(s.ok[0]) };
+        const p = []; let [r, c] = s.start; while (c !== s.ziel[1]) { c += Math.sign(s.ziel[1] - c); p.push(r * s.cols + c); } while (r !== s.ziel[0]) { r += Math.sign(s.ziel[0] - r); p.push(r * s.cols + c); } return { gw: p }; }, i);
+      if (plan.tz) await box.locator(`g.tz[aria-label="${plan.tz}"]`).dispatchEvent("click");
+      if (plan.f4 != null) await box.locator(".f4c").nth(plan.f4).click();
+      if (plan.gw) for (const k of plan.gw) await box.locator(".gwc").nth(k).click();
+    }
+    if (["bw", "turm", "ecken"].includes(sp.t)) {
+      const plan = await page.evaluate(i => { const s = VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]]; return s._t === "bw" ? { bw: s.ok } : s._t === "turm" ? { turm: s.h } : { ecken: 8 }; }, i);
+      if (plan.bw) for (const k of plan.bw) await box.locator(".bwi").nth(k).click();
+      if (plan.turm) for (let c = 0; c < plan.turm.length; c++) for (let k = 0; k < plan.turm[c]; k++) await box.locator(".tcol").nth(c).locator("button").first().click();
+      if (plan.ecken) for (let k = 0; k < 8; k++) await box.locator("g.ek").nth(k).dispatchEvent("click");
+    }
+    if (sp.t === "farbe") { const t = await page.evaluate(i => { const s = VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]]; return s.shapes.map(x => s.palette.indexOf(x[5]) + 1); }, i);
+      for (let j = 0; j < t.length; j++) for (let r = 0; r < t[j]; r++) await box.locator("g.fs").nth(j).dispatchEvent("click"); }
+    if (sp.t === "geo") { const v = await page.evaluate(i => VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]].v, i);
+      for (const [r, c] of [...v, v[0]]) await box.locator(`g.gn[aria-label="Nagel Zeile ${r + 1}, Spalte ${c + 1}"]`).dispatchEvent("click"); }
+    if (sp.t === "netz") { const k = await page.evaluate(i => { const s = VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]]; return s.ok[0]; }, i); const [r, c] = k.split(",").map(Number);
+      await box.locator(`button.gm[aria-label="Zeile ${r + 1}, Spalte ${c + 1}"]`).click(); }
+    if (sp.t === "geld") { const g = await page.evaluate(i => { const s = VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]]; if (s.exact) { const A = [...s.allowed].sort((a, b) => b - a); const dfs = (t, k, st, acc) => { if (k === 0) return t === 0 ? acc : null; for (let j = st; j < A.length; j++) if (A[j] <= t) { const r = dfs(t - A[j], k - 1, j, [...acc, A[j]]); if (r) return r; } return null; }; return dfs(s.target, s.exact, 0, []); }
+        let t = s.target; const out = []; for (const v of [...s.allowed].sort((a, b) => b - a)) while (t >= v) { out.push(v); t -= v; } return out; }, i);
+      for (const v of g) await box.locator(`.gpal button[aria-label="${v >= 100 ? v / 100 + " €" : v + " ct"} dazulegen"]`).click(); }
+    if (sp.t === "geldb") { const order = await page.evaluate(i => { const s = VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]]; const idx = s.vals.map((v, j) => j), used = new Set(), out = [];
+        const find = (t, start, acc) => { if (t === 0) return acc; for (let j = start; j < idx.length; j++) if (!used.has(j) && s.vals[j] <= t) { used.add(j); const r = find(t - s.vals[j], j + 1, [...acc, j]); if (r) return r; used.delete(j); } return null; };
+        for (let k = 0; k < Math.floor(s.vals.reduce((a, b) => a + b, 0) / s.g); k++) out.push(...find(s.g, 0, [])); return out; }, i);
+      for (const j of order) await box.locator(".gbx").nth(j).click(); }
+    if (sp.t === "uhr") { const u = await page.evaluate(i => { const s = VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]]; return [s.h, s.m, s.which]; }, i);
+      const num = n => box.locator("g.cn").nth(((n + 11) % 12));
+      if (u[2] === "beide") { await box.locator("text=kleiner Zeiger").click(); await num(u[0]).dispatchEvent("click"); await box.locator("text=großer Zeiger").click(); await num(u[1] / 5 || 12).dispatchEvent("click"); }
+      else if (u[2] === "klein") await num(u[0]).dispatchEvent("click"); else await num(u[1] / 5 || 12).dispatchEvent("click"); }
+    if (sp.t === "strl") { const cm = await page.evaluate(i => VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]].cm, i); await box.locator(`rect.stap[data-cm="${cm}"]`).dispatchEvent("click"); }
+    if (sp.t === "strich") { const n = await page.evaluate(i => VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]].n, i); for (let k = 0; k < n; k++) await box.locator(".sadd").click(); }
+    if (sp.t === "kombi") { const [T, B] = await page.evaluate(i => { const s = VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]]; return [s.top.length, s.bot.length]; }, i);
+      let k = 0; for (let a = 0; a < T; a++) for (let b = 0; b < B; b++) { for (let x = 0; x <= a; x++) await box.locator(`button[aria-label="Möglichkeit ${k + 1} oben"]`).click(); for (let x = 0; x <= b; x++) await box.locator(`button[aria-label="Möglichkeit ${k + 1} unten"]`).click(); k++; } }
+    if (sp.t === "rad") { const n = await page.evaluate(i => VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]].n, i); for (let k = 0; k < n; k++) { await box.locator(`path.rseg[data-i="${k}"]`).dispatchEvent("click"); if (k === n - 1) await box.locator(`path.rseg[data-i="${k}"]`).dispatchEvent("click"); } }
+    if (TESTHOOKS[sp.t]) await TESTHOOKS[sp.t](page, box, sp);
+    ok(await box.evaluate(b => b.classList.contains("ok")), `  Material ${i + 1} (${sp.t}/${sp.mode || "bündeln"}) richtig erkannt`);
+  }
+  for (const bz of await page.locator("#main .blitz").all()) {
+    for (let r = 0; r < 12; r++) {
+      const btn = bz.locator("button.big"); if ((await btn.textContent()).includes("Nochmal")) break;
+      await btn.click();
+      const n = await bz.evaluate(b => b.querySelectorAll('circle[r="8"][stroke="#333"]').length || b.querySelectorAll(".cell.g").length);
+      const inp = bz.locator("input.bl"); await inp.waitFor({ state: "visible" }); await page.waitForFunction(i => !i.disabled, await inp.elementHandle());
+      await inp.fill(String(n)); await inp.press("Enter");
+    }
+  }
+  const sm = page.locator("#main .smile");
+  for (let i = 0; i < await sm.count(); i++) await sm.nth(i).locator("button").nth(smile).click();
+}
+/* Lösungswege für weitere Material-Typen späterer Hefte */
+const TESTHOOKS = {};
+module.exports = { TESTHOOKS };
+
+(async () => {
+  const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
+  const ctx = await browser.newContext({ viewport: { width: 1100, height: 900 } });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("pageerror", e => errors.push(String(e)));
+  page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
+  page.on("dialog", d => d.accept());
+
+  await page.goto(url);
+  const hid = await page.evaluate(() => HEFT_ID);
+  console.log(`== ${hid}: 1) Offline-Start, alle Seiten richtig lösen`);
+  await page.fill(".start input", "Testkind");
+  await page.click("text=Los geht's");
+  const nPages = await page.evaluate(() => PAGES.length);
+  console.log(`   ${nPages} Seiten, ${await page.evaluate(() => TOTAL)} Wertungen (Lücken + Legeaufgaben), ${await page.evaluate(() => VKEYS.length)} Material-Aufgaben`);
+  for (let p = 0; p < nPages; p++) {
+    await page.evaluate(p => renderPage(p), p);
+    await solvePage(page);
+    const st = await page.evaluate(() => pageStats(CUR));
+    ok(st.ok === st.total, `Seite ${p + 1}: ${st.ok}/${st.total} richtig`);
+    const open = await page.$$eval("#main .task .item:not(.ex):not(.done):not(.free)", els => els.map(e => e.textContent.slice(0, 40)));
+    ok(open.length === 0, `Seite ${p + 1}: alle Aufgaben grün ${open.length ? JSON.stringify(open) : ""}`);
+    await page.waitForTimeout(150);
+    if (shots) await page.screenshot({ path: `${shots}/${hid}_s${String(p + 1).padStart(2, "0")}.png`, fullPage: true });
+  }
+  const tot = await page.evaluate(() => totals());
+  ok(tot.ok === tot.total, `Gesamt ${tot.ok}/${tot.total}`);
+
+  console.log("2) Fehleingaben werden protokolliert");
+  const k = await page.evaluate(() => { const b = ALLB.find(b => /^\d+$/.test(b.ans) && !b.key.includes(".f") && !b.key.endsWith(".c")); if (!b) return null; renderPage(+b.key.split(".")[0]); return b.key; });
+  if (k) {
+  const inp = page.locator(`#main input.bl[data-k="${k}"]`);
+  const right = await inp.evaluate(e => ALLB.find(b => b.key === e.dataset.k).ans);
+  const wrong = right === "1" ? "2" : "1".repeat(right.length) === right ? "2".repeat(right.length) : "1".repeat(right.length);
+  await inp.fill(""); await inp.type(wrong); await inp.press("Enter");
+  ok(await inp.evaluate(e => e.classList.contains("bad")), `falsche Eingabe ${wrong} wird orange`);
+  await inp.fill(""); await inp.type(right); await inp.press("Enter");
+  const err = await page.evaluate(() => report().pages.flatMap(p => p.errors).find(e => e.given.length));
+  ok(!!err, `Auswertung: ${JSON.stringify(err)}`);
+  }
+
+  console.log("3) Mehr üben auf jeder Seite");
+  for (let p = 0; p < nPages; p++) {
+    await page.evaluate(p => renderPage(p), p);
+    const b = page.locator(".more button.big");
+    if (!await b.count()) continue;
+    await b.click(); await b.click();
+    const n = await page.locator(".more .item").count();
+    ok(n > 0, `Seite ${p + 1}: ${n} Zusatzaufgaben`);
+    if (shots && p === nPages - 2) await page.screenshot({ path: `${shots}/${hid}_mehr.png`, fullPage: true });
+  }
+
+  console.log("4) Neu laden: Stand bleibt");
+  const before = await page.evaluate(() => JSON.stringify({ st: S.st, fok: S.fok, selbst: S.selbst }));
+  await page.waitForTimeout(400);
+  await page.reload();
+  await page.click(".prof button");
+  ok(await page.evaluate(() => JSON.stringify({ st: S.st, fok: S.fok, selbst: S.selbst })) === before, "Zustand nach Neuladen identisch");
+  for (let p = 0; p < nPages; p++) {
+    await page.evaluate(p => renderPage(p), p);
+    const need = await page.locator("#main .task .vis.need").count(), okc = await page.locator("#main .task .vis.need.ok").count();
+    if (need) ok(need === okc, `Seite ${p + 1}: Material nach Neuladen wieder richtig (${okc}/${need})`);
+  }
+  await page.evaluate(() => teacher());
+  if (shots) await page.screenshot({ path: `${shots}/${hid}_lehrkraft.png`, fullPage: true });
+  const csv = await page.evaluate(() => { let out; const o = window.download; window.download = (n, t) => { out = t; }; exportCSV(); window.download = o; return out; });
+  ok(csv && csv.split("\n").length === nPages + 1, "CSV-Export mit einer Zeile pro Seite");
+
+  console.log("5) SCORM (Moodle-Attrappe)");
+  const ctx2 = await browser.newContext({ viewport: { width: 1100, height: 900 } });
+  await ctx2.addInitScript(scormMock);
+  const p2 = await ctx2.newPage();
+  p2.on("pageerror", e => errors.push("SCORM: " + e));
+  p2.on("dialog", d => d.accept());
+  await p2.goto(url);
+  ok(await p2.locator("#ltiBadge").textContent() === "mit Moodle verbunden", "erkennt Moodle, keine Namenseingabe");
+  for (let p = 0; p < nPages; p++) { await p2.evaluate(p => renderPage(p), p); await solvePage(p2, 1); }
+  await p2.evaluate(() => sendResults());
+  await p2.waitForTimeout(400);
+  const lms = await p2.evaluate(() => JSON.parse(localStorage.getItem("__lms")));
+  const sd = lms["cmi.suspend_data"] || "";
+  ok(sd.length > 0 && sd.length <= 4096, `suspend_data ${sd.length} Zeichen (Grenze 4096)`);
+  ok(lms["cmi.core.score.raw"] === "100", `Punktzahl ${lms["cmi.core.score.raw"]} %`);
+  ok(lms["cmi.core.lesson_status"] === "completed", `Status ${lms["cmi.core.lesson_status"]}`);
+  ok(+lms["cmi.interactions._count"] > 10, `${lms["cmi.interactions._count"]} Interaktionen, z. B. ${lms["cmi.interactions.0.id"]}`);
+  const log = await p2.evaluate(() => window.__lmsLog);
+  ok(log.length === 0, `Moodle-Schnittstelle ohne Beanstandung ${log.slice(0, 3).join(" | ")}`);
+  const snap = () => p2.evaluate(() => JSON.stringify({ st: S.st, fok: S.fok, selbst: S.selbst, fld: S.fld, v: Object.fromEntries(Object.entries(S.v).filter(([k, v]) => v && !k.startsWith("m."))) }));
+  const sBefore = await snap();
+  await p2.evaluate(() => scormFinish());
+  await p2.evaluate(() => localStorage.removeItem(`${HEFT_ID}:v${VERSION}:scorm:42`));   // nur die Moodle-Daten nutzen
+  await p2.reload();
+  const sAfter = await snap();
+  const diff = []; { const A = JSON.parse(sBefore), B = JSON.parse(sAfter); for (const g in A) for (const k of new Set([...Object.keys(A[g]), ...Object.keys(B[g])])) if (JSON.stringify(A[g][k]) !== JSON.stringify(B[g][k])) diff.push(`${g}.${k}: ${JSON.stringify(A[g][k])} → ${JSON.stringify(B[g][k])}`); }
+  ok(diff.length === 0, `aus Moodle vollständig wiederhergestellt (Eingaben, Material, Selbsteinschätzung) ${diff.slice(0, 6).join(" | ")}`);
+  ok(await p2.evaluate(() => S.name) === "Mia", "Name aus Moodle übernommen");
+
+  console.log("6) Schmales Gerät");
+  const p3 = await ctx.newPage(); await p3.setViewportSize({ width: 390, height: 844 });
+  p3.on("pageerror", e => errors.push("mobil: " + e));
+  await p3.goto(url); await p3.click(".prof button");
+  const wide = [];
+  for (let p = 0; p < nPages; p++) {
+    await p3.evaluate(p => renderPage(p), p);
+    const over = await p3.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    if (over > 2) wide.push(`S${p + 1}:${over}px ` + await p3.evaluate(() => { const w = innerWidth; const el = [...document.querySelectorAll("#main *")].find(e => e.getBoundingClientRect().right > w + 2 && !e.closest(".tabs")); return el ? el.className || el.tagName : "?"; }));
+  }
+  ok(wide.length === 0, `kein seitliches Scrollen ${wide.join(" ")}`);
+
+  ok(errors.length === 0, `keine JavaScript-Fehler ${errors.length ? JSON.stringify(errors.slice(0, 5)) : ""}`);
+  await browser.close();
+  console.log(fails ? `${hid}: ${fails} FEHLER` : `${hid}: alle Prüfungen bestanden.`);
+  process.exit(fails ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(2); });
