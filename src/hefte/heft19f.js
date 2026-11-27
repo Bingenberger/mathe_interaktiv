@@ -5,7 +5,7 @@ const HEFT = {
   id: "heft19f", nr: "19 F", version: 1,
   title: "Tauschaufgaben und Verdoppeln",
   sub: "Aufgabe und Tauschaufgabe, das Doppelte · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["pf", "zf"],
   hint: "Tipp: Lege mit Plättchen. Die Tauschaufgabe hat dasselbe Ergebnis.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Rechnen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede neue Aufgabenart beginnt mit einem gelösten Beispiel, danach werden die Hilfen schrittweise weniger. Material bleibt jederzeit erlaubt."],
@@ -52,7 +52,7 @@ const PAGES = [
  { t: "Verdoppeln", foot: "Rechenstreifen mit Wendeplättchen und Spiegel nutzen.",
    tip: { l: ["Ich lege 3 Plättchen.", "Dann lege ich noch einmal 3."], vis: { f: FMIR(3) }, eq: "3 + 3 = 6", r: ["Das Doppelte von 3 ist 6."] },
    tasks: [
-    { lv: 1, mat: true, txt: "Male noch einmal so viele: Tippe in der unteren Reihe. Rechne.", cols: 2, items: [SPIEG(3, true), SPIEG(2), SPIEG(4), SPIEG(5)] },
+    { lv: 1, mat: "zf", txt: "Male noch einmal so viele: Tippe in der unteren Reihe. Rechne.", cols: 2, items: [SPIEG(3, true), SPIEG(2), SPIEG(4), SPIEG(5)] },
     { lv: 1, txt: "Male das Spiegelbild. Rechne.", cols: 2, items: [SPIEG(1, false, true), SPIEG(2, false, true)] },
     { lv: 1, txt: "", cols: 2, items: DOP([2, 4, 5, 3]) },
     { lv: 1, txt: "", cols: 2, items: DOP([1, 3]) },

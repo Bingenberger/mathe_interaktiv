@@ -4,7 +4,7 @@ const HEFT = {
   id: "k3heft18f", nr: "18 F", klasse: 3, version: 1,
   title: "Halbschriftlich dividieren mit Rest",
   sub: "Zehner teilen, Rest bestimmen, Probe · in kleinen Schritten",
-  tool: "ze", toolLabel: "🧮<br>Material",
+  tool: ["teil", "hze"],
   hint: "Tipp: Erst die gute Zehnerzahl teilen, dann den Rest. Der Rest entsteht im letzten Schritt.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Einmaleins mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede Seite beginnt mit einem gelösten Beispiel."],

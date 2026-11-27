@@ -4,7 +4,7 @@ const HEFT = {
   id: "k3heft15f", nr: "15 F", klasse: 3, version: 1,
   title: "Dividieren durch 10, 100, Zehnerzahlen und Einerzahlen",
   sub: "In Zehnern und Hundertern denken · in kleinen Schritten",
-  tool: "ze", toolLabel: "🧮<br>Material",
+  tool: ["hze", "stt", "teil"],
   hint: "Tipp: Sprich in Zehnern: 24 Zehner : 6 Zehner = 4, aber 24 Zehner : 6 = 4 Zehner.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Einmaleins mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede Seite beginnt mit einem gelösten Beispiel."],

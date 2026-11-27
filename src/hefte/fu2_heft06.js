@@ -5,7 +5,7 @@ const HEFT = {
   id: "fu2heft06", nr: "6", klasse: 2, fuchs: "2", version: 1,
   title: "Muster und Folgen",
   sub: "Wachsende Muster, Zahlenfolgen und gerade und ungerade Zahlen",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["zf", "ht", "karo"],
   hint: "Hier geht es nicht um schnelles Rechnen, sondern ums Nachdenken, Entdecken und Erklären. Du darfst Fehler machen und neu anfangen.",
   notes: [
     ["Grundidee", "Wachsende Muster sind ein früher Zugang zu funktionalem Denken. Die Kinder sollen nicht nur fortsetzen („immer 2 mehr“), sondern auch ferne Glieder bestimmen (Figur 10) und dafür die Struktur der Figur nutzen. Leitfragen: „Wo siehst du die Figurnummer in der Figur?“ – „Wie rechnest du, ohne alle Figuren zu zeichnen?“"],

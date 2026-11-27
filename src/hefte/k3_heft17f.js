@@ -5,7 +5,7 @@ const HEFT = {
   id: "k3heft17f", nr: "17 F", klasse: 3, version: 1,
   title: "Halbschriftlich dividieren",
   sub: "Zehnerzahl abspalten, Rest teilen, addieren · in kleinen Schritten",
-  tool: "ze", toolLabel: "🧮<br>Material",
+  tool: ["hze", "teil"],
   hint: "Tipp: Spalte eine gute Zehnerzahl ab (bei der 4 die 40), teile dann den Rest.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Einmaleins mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede Seite beginnt mit einem gelösten Beispiel."],

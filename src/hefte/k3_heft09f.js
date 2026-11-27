@@ -5,7 +5,7 @@ const HEFT = {
   id: "k3heft09f", nr: "9 F", klasse: 3, version: 1,
   title: "Schriftlich subtrahieren – Ergänzen",
   sub: "Stellentafel, Einer zuerst, Übertrag · in kleinen Schritten",
-  tool: "ze", toolLabel: "🧮<br>Material",
+  tool: ["stt", "hze"],
   hint: "Tipp: Ergänze von unten nach oben. Geht es nicht, ergänze bis zur Zahl mit 1 Zehner davor und übertrage 1.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Rechnen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede neue Aufgabenart beginnt mit einem gelösten Beispiel, danach werden die Hilfen schrittweise weniger."],

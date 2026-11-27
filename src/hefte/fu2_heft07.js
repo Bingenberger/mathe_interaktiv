@@ -5,7 +5,7 @@ const HEFT = {
   id: "fu2heft07", nr: "7", klasse: 2, fuchs: "2", version: 1,
   title: "Raum-Füchse",
   sub: "Würfelgebäude, Ansichten, Spiegeln und Figuren",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["wb", "netz", "karo", "geo", "koe"],
   hint: "Hier geht es nicht um schnelles Rechnen, sondern ums Nachdenken, Entdecken und Erklären. Holzwürfel, Spiegel und Karopapier helfen dir.",
   notes: [
     ["Grundidee", "Das Heft fordert die Raumvorstellung auf hohem Niveau. Holz- oder Steckwürfel, Spiegel, Plättchen und ein Geobrett sollten bereitstehen. Ziel: handelnd prüfen, Lösungen aber zunehmend in der Vorstellung finden und begründen."],

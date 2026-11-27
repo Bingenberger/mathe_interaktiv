@@ -6,7 +6,7 @@ const HEFT = {
   id: "heft7f", nr: "7 F", version: 1,
   title: "Rechenstrich",
   sub: "Sprünge lesen, zeichnen und damit rechnen · in kleinen Schritten",
-  tool: "ze", toolLabel: "🧮<br>Material",
+  tool: ["ze", "ht", "rr"],
   hint: "Tipp: Erst die Zehner springen, dann die Einer.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Rechnen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede neue Aufgabenart beginnt mit einem gelösten Beispiel, danach werden die Hilfen schrittweise weniger. Material bleibt jederzeit erlaubt."],

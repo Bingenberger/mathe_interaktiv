@@ -5,7 +5,7 @@ const HEFT = {
   id: "k3heft02f", nr: "2 F", klasse: 3, version: 1,
   title: "Zahlen bis 1000",
   sub: "Hunderter, Stellentafel, Zahlen legen und zeichnen · in kleinen Schritten",
-  tool: "ze", toolLabel: "🧮<br>Material",
+  tool: ["hze", "stt", "tb"],
   hint: "Tipp: Erst die Hunderter, dann die Zehner, dann die Einer.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Rechnen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede neue Aufgabenart beginnt mit einem gelösten Beispiel, danach werden die Hilfen schrittweise weniger. Der Weg führt immer vom Material über das Bild und die Vorstellung zum Rechnen ohne Hilfe."],
@@ -54,7 +54,7 @@ const PAGES = [
  { t: "Zahlen in der Stellentafel",
    tip: { l: ["Ich zähle erst die Hunderter, dann die Zehner, dann die Einer."], vis: { zeb: ZEB(234) }, eq: "H 2 · Z 3 · E 4 = 234" },
    tasks: [
-    { lv: 1, mat: true, txt: "Schreibe in die Stellentafel.", cols: 1, items: [132, 213, 321, 142, 304].map((n, i) => TAF(n, i === 0)) },
+    { lv: 1, mat: "stt", txt: "Schreibe in die Stellentafel.", cols: 1, items: [132, 213, 321, 142, 304].map((n, i) => TAF(n, i === 0)) },
     { lv: 2, txt: "", cols: 2, items: [241, 120, 403, 115].map(n => TAF(n)) },
     { lv: 2, txt: "", cols: 2, items: [332, 211, 124, 230].map(n => TAF(n)) },
    ], more: "taf" },
@@ -82,7 +82,7 @@ const PAGES = [
    tip: { l: ["Die Null zeigt: An dieser Stelle ist nichts."], vis: { sth: STH(305) }, eq: "305", r: ["3 H, 0 Z, 5 E"] },
    tasks: [
     { lv: 1, txt: "Welche Zahl ist es?", cols: 3, items: [204, 310, 403, 120, 502, 230].map((n, i) => PLL(n, i === 0)) },
-    { lv: 1, mat: true, txt: "Lege Plättchen.", cols: 3, items: [103, 240, 301].map(PLM) },
+    { lv: 1, mat: "stt", txt: "Lege Plättchen.", cols: 3, items: [103, 240, 301].map(PLM) },
     { lv: 1, txt: "Schreibe die Zahl.", cols: 3, items: [[4, 0, 7], [6, 0, 2], [9, 0, 1]].map(([a, , c]) => ({ e: [`${a} H ${c} E = [${a * 100 + c}]`] })) },
     { lv: 2, txt: "Welche Zahl ist es?", cols: 3, items: [140, 401, 330].map(n => PLL(n)) },
     { lv: 2, txt: "Schreibe die Zahl.", cols: 3, items: [[5, 3], [2, 8], [7, 1]].map(([a, b]) => ({ e: [`${a} H ${b} Z = [${a * 100 + b * 10}]`] })) },
@@ -112,7 +112,7 @@ const PAGES = [
    tasks: [
     { lv: 1, txt: "Zähle bis 1000.", cols: 1, items: [{ e: ["700, 800, [900], [1000]"] }, { e: ["970, 980, [990], [1000]"] }, { e: ["996, 997, [998], [999], [1000]"] }] },
     { lv: 1, txt: "Rechne.", cols: 3, items: [[999, "+", 1], [990, "+", 10], [900, "+", 100], [1000, "-", 1], [1000, "-", 10], [1000, "-", 100]].map(([a, o, b]) => ({ e: [E(a, o, b)] })) },
-    { lv: 1, mat: true, txt: "Lege in der Stellentafel.", cols: 3, items: [1000, 999, 100].map(n => ({ html: `<b style="font-size:20px">${n}</b>`, sth: STHL(n, "THZE"), lab: `Lege ${n}` })) },
+    { lv: 1, mat: "stt", txt: "Lege in der Stellentafel.", cols: 3, items: [1000, 999, 100].map(n => ({ html: `<b style="font-size:20px">${n}</b>`, sth: STHL(n, "THZE"), lab: `Lege ${n}` })) },
     { lv: 2, txt: "Wie viel fehlt bis 1000?", cols: 3, items: [900, 600, 990, 800, 999, 500].map(a => ({ e: [`${a} + [${1000 - a}] = 1000`] })) },
     { lv: 2, txt: "Schreibe als Zahl.", cols: 4, items: [10, 7, 9, 5, 3, 8, 1, 6].map(n => ({ e: [`${n} H = [${n * 100}]`] })) },
     { lv: 3, txt: "Wie viele Hunderter und Zehner hat 1000?", cols: 1, items: [{ e: ["1000 = [10] H = [100] Z"] }] },
@@ -121,7 +121,7 @@ const PAGES = [
  { t: "Plättchen legen",
    tip: { l: ["Ich lege 3 Plättchen. Wo liegen sie?"], vis: { sth: STH(111) }, eq: "111", r: ["Jede Stelle bekommt 1 Plättchen."] },
    tasks: [
-    { lv: 1, mat: true, txt: "Lege Plättchen.", cols: 3, items: [210, 120, 300].map(PLM) },
+    { lv: 1, mat: "stt", txt: "Lege Plättchen.", cols: 3, items: [210, 120, 300].map(PLM) },
     { lv: 1, txt: "Hier fällt etwas auf! Welche Zahl ist es?", cols: 3, items: [112, 121, 211].map(n => PLL(n)) },
     { lv: 3, txt: "Lege 2 Plättchen. Finde alle 6 Zahlen.", cols: 1, items: [{ e: [ANY(["200", "110", "101", "20", "11", "2"]).join("  ")] }] },
     { lv: 2, txt: "Welche Zahl ist es?", cols: 3, items: [230, 302, 23, 410, 104, 140].map(n => PLL(n)) },

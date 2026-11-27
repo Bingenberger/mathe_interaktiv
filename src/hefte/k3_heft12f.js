@@ -4,7 +4,7 @@ const HEFT = {
   id: "k3heft12f", nr: "12 F", klasse: 3, version: 1,
   title: "Dividieren wiederholen",
   sub: "Aufteilen, Punktefeld, Umkehraufgabe, Probe · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["teil", "pf"],
   hint: "Tipp: Frage dich: Wie oft passt die Zahl hinein? Welche Malaufgabe kennst du?",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Einmaleins mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede Seite beginnt mit einem gelösten Beispiel."],

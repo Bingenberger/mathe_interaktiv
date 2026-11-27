@@ -5,7 +5,7 @@ const HEFT = {
   id: "k3heft20f", nr: "20 F", klasse: 3, version: 1,
   title: "Wahrnehmung und Freihandzeichnen",
   sub: "Quadrate finden, drehen und spiegeln, ergänzen, abzeichnen · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["karo", "geo"],
   hint: "Tipp: Zähle erst die kleinen Quadrate, dann die großen. Zum Drehen die Karte auf dem Tisch drehen, nicht umklappen.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die in der Geometrie mehr Zeit, mehr Handeln und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu."],

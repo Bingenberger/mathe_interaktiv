@@ -5,7 +5,7 @@ const HEFT = {
   id: "fu3heft03", nr: "3", klasse: 3, fuchs: "3", version: 1,
   title: "Mauern, Dreiecke und Ketten",
   sub: "Zahlenmauern, Rechendreiecke und Zahlenketten erforschen",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["hze", "stt"],
   hint: "Der Fuchs-Tipp verrät dir keine Lösung. Er zeigt dir, wie du anfangen kannst. Fuchs-Forscher arbeiten geschickt, ordentlich und begründen ihre Ideen.",
   notes: [
     ["Leitideen", "Muster und Strukturen (Gesetzmäßigkeiten erkennen, beschreiben und darstellen); Zahlen und Operationen."],

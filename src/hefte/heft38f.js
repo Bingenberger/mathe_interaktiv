@@ -4,7 +4,7 @@ const HEFT = {
   id: "heft38f", nr: "38 F", version: 1,
   title: "Körper",
   sub: "Würfel, Quader, Kugel, Pyramide, Kegel, Zylinder · rollen, stehen, Ecken und Flächen",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["koe", "wb"],
   hint: "Tipp: Nimm den echten Körper in die Hand.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die in der Geometrie mehr Zeit, mehr Handeln und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Echte Körper und ein Fühlsäckchen sollten bereitliegen."],

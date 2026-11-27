@@ -5,7 +5,7 @@ const HEFT = {
   id: "fu2heft04", nr: "4", klasse: 2, fuchs: "2", version: 1,
   title: "Mal-Forscher",
   sub: "Punktfelder, Nachbaraufgaben und Muster im Einmaleins",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["pf", "zf", "teil"],
   hint: "Hier geht es nicht um schnelles Rechnen, sondern ums Nachdenken, Entdecken und Erklären. Du darfst Fehler machen und neu anfangen.",
   notes: [
     ["Grundidee", "Im Mittelpunkt stehen Beziehungen zwischen Malaufgaben statt des Auswendiglernens. Das Punktfeld ist das zentrale Darstellungsmittel für Begründungen (Distributivgesetz, Konstanz des Produkts). Zahlenraum bis 100."],

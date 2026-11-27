@@ -5,7 +5,7 @@ const HEFT = {
   id: "fu3heft08", nr: "8", klasse: 3, fuchs: "3", version: 1,
   title: "Größen und Sachsituationen",
   sub: "Geld, Zeit, Längen, Gewichte und knifflige Sachaufgaben",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["geld", "uhr", "lin", "waage"],
   hint: "Gute Mathe-Füchse lesen genau und fragen sich: Was weiß ich? Was will ich wissen? Was brauche ich dafür?",
   notes: [
     ["Leitideen", "Größen und Messen; Daten und Zufall; Modellieren (Sachsituationen mathematisieren, Fermi-Aufgaben)."],

@@ -4,7 +4,7 @@ const HEFT = {
   id: "k3heft19f", nr: "19 F", klasse: 3, version: 1,
   title: "Sachrechnen: Mal und Geteilt",
   sub: "Bild, Frage, Rechnung, Antwort · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["pf", "teil", "geld"],
   hint: "Tipp: Gleich viele, mehrmals? Dann mal. Gerecht verteilen? Dann geteilt.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Sachrechnen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Texte können mit dem Lautsprecher vorgelesen werden."],

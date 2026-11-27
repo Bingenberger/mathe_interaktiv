@@ -4,7 +4,7 @@ const HEFT = {
   id: "heft37f", nr: "37 F", version: 1,
   title: "Lage und Ansichten",
   sub: "Lagewörter, oben, unten, links, rechts, Wege und Ansicht von vorn · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["wb", "koe"],
   hint: "Tipp: Stelle es mit einem echten Ball oder echten Würfeln nach.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die in der Geometrie mehr Zeit, mehr Handeln und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu; oft gibt es nur zwei Antworten zur Wahl."],
@@ -28,7 +28,7 @@ const PAGES = [
  { t: "Auf und unter", foot: "Erst mit einem echten Ball und Tisch (oder Kiste) spielen, dann antippen.",
    tip: { l: ["Der Ball liegt auf dem Tisch."], vis: { tisch: TISCH("auf") }, r: ["Lege selbst einen Ball auf den Tisch."] },
    tasks: [
-    { lv: 1, mat: true, txt: "Wo liegt der Ball? Tippe an.", cols: 2, items: [WO("unter", ["auf", "unter"]), WO("auf", ["auf", "unter"]), WO("unter", ["auf", "unter"]), WO("auf", ["unter", "auf"])] },
+    { lv: 1, mat: "hand", txt: "Wo liegt der Ball? Tippe an.", cols: 2, items: [WO("unter", ["auf", "unter"]), WO("auf", ["auf", "unter"]), WO("unter", ["auf", "unter"]), WO("auf", ["unter", "auf"])] },
     { lv: 1, txt: "Lies und lege.", cols: 2, items: [MAL("auf"), MAL("unter")] },
    ], more: "lage" },
  /* S. 3 */

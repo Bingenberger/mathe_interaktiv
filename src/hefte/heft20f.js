@@ -5,7 +5,7 @@ const HEFT = {
   id: "heft20f", nr: "20 F", version: 1,
   title: "Einmaleins mit 2, 10 und 5",
   sub: "In Schritten zählen, Blitzaufgaben und von 5 · k aus weiterrechnen · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["pf", "zf"],
   hint: "Tipp: Nutze eine Blitzaufgabe (⚡). Von 5 · … aus rechnest du weiter.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Rechnen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede neue Aufgabenart beginnt mit einem gelösten Beispiel, danach werden die Hilfen schrittweise weniger. Material bleibt jederzeit erlaubt."],

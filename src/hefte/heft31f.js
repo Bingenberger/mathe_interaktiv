@@ -5,7 +5,7 @@ const HEFT = {
   id: "heft31f", nr: "31 F", version: 1,
   title: "Muster und Formen",
   sub: "Folgen fortsetzen, Fehler finden, Muster im Gitter, Punkte verbinden · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["karo", "geo"],
   hint: "Tipp: Sprich die Folge laut: hell, dunkel, hell …",
   notes: [
     ["Grundsätze", "Das Heft gehört zur Grundlagen-Reihe und richtet sich an Kinder, die in der Geometrie viel Zeit, Handeln und Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Der Weg führt vom Handeln mit Material über das Bild zur Vorstellung. Material bleibt jederzeit erlaubt."],

@@ -4,7 +4,7 @@ const HEFT = {
   id: "k3heft23f", nr: "23 F", klasse: 3, version: 1,
   title: "Pläne und Flächen",
   sub: "Felder finden, Flächen erkennen und zeichnen, Legespiel, Maßquadrate · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["karo", "geo"],
   hint: "Tipp: Erst den Buchstaben oben suchen, dann die Zahl links.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die in der Geometrie mehr Zeit, mehr Handeln und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu."],
@@ -94,7 +94,7 @@ const PAGES = [
  { t: "Legespiel", foot: "Die Formen aus Pappe ausschneiden und legen.",
    tip: { l: ["Ich brauche große Dreiecke und große Quadrate."] },
    tasks: [
-    { lv: 1, mat: true, txt: "Lege die Figur. Wie viele Teile brauchst du?", cols: 2, items: [{ fig: { polys: [[[10, 60], [60, 60], [60, 110], [10, 110]], [[60, 60], [110, 60], [110, 110], [60, 110]], [[10, 60], [60, 10], [60, 60]], [[60, 10], [110, 60], [60, 60]]], outline: [[10, 60], [60, 10], [110, 60], [110, 110], [10, 110]], w: 120, h: 120 }, e: ["Quadrate: [2], Dreiecke: [2]"], small: true }, { fig: { polys: [[[60, 10], [60, 60], [10, 60]], [[60, 10], [110, 60], [60, 60]], [[10, 60], [60, 60], [60, 110]], [[60, 60], [110, 60], [60, 110]]], outline: [[60, 10], [110, 60], [60, 110], [10, 60]], w: 120, h: 120 }, e: ["Quadrate: [0], Dreiecke: [4]"], small: true }] },
+    { lv: 1, mat: "hand", txt: "Lege die Figur. Wie viele Teile brauchst du?", cols: 2, items: [{ fig: { polys: [[[10, 60], [60, 60], [60, 110], [10, 110]], [[60, 60], [110, 60], [110, 110], [60, 110]], [[10, 60], [60, 10], [60, 60]], [[60, 10], [110, 60], [60, 60]]], outline: [[10, 60], [60, 10], [110, 60], [110, 110], [10, 110]], w: 120, h: 120 }, e: ["Quadrate: [2], Dreiecke: [2]"], small: true }, { fig: { polys: [[[60, 10], [60, 60], [10, 60]], [[60, 10], [110, 60], [60, 60]], [[10, 60], [60, 60], [60, 110]], [[60, 60], [110, 60], [60, 110]]], outline: [[60, 10], [110, 60], [60, 110], [10, 60]], w: 120, h: 120 }, e: ["Quadrate: [0], Dreiecke: [4]"], small: true }] },
    ], more: "spann" },
  /* S. 10 */
  { t: "Geobrett",

@@ -5,7 +5,7 @@ const HEFT = {
   id: "k3heft06f", nr: "6 F", klasse: 3, version: 1,
   title: "Rechnen mit Überschreiten",
   sub: "Über den Zehner und über den Hunderter · in kleinen Schritten",
-  tool: "ze", toolLabel: "🧮<br>Material",
+  tool: ["hze", "stt"],
   hint: "Tipp: Erst bis zum Zehner (oder Hunderter), dann weiter.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Rechnen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede neue Aufgabenart beginnt mit einem gelösten Beispiel, danach werden die Hilfen schrittweise weniger."],

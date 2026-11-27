@@ -4,7 +4,7 @@ const HEFT = {
   id: "k3heft04f", nr: "4 F", klasse: 3, version: 1,
   title: "Nachbarzahlen",
   sub: "Vorgänger, Nachfolger, Nachbarzehner, Nachbarhunderter · in kleinen Schritten",
-  tool: "ht", toolLabel: "💯<br>Tafel",
+  tool: ["tb", "hze"],
   hint: "Tipp: Für Nachbarzehner schaue auf die Zehnerstelle, für Nachbarhunderter auf die Hunderterstelle.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Rechnen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede neue Aufgabenart beginnt mit einem gelösten Beispiel, danach werden die Hilfen schrittweise weniger."],

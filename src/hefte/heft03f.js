@@ -4,7 +4,7 @@ const HEFT = {
   id: "heft3f", nr: "3 F", version: 1,
   title: "Zahlen bis 100",
   sub: "Zahlen sehen, lesen, schreiben und zerlegen · in kleinen Schritten",
-  tool: "ze", toolLabel: "🧮<br>Material",
+  tool: ["ze", "stt:ze", "ht"],
   hint: "Tipp: Nimm das Material (Knopf unten rechts) und lege die Zahl mit Zehnern und Einern.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Rechnen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede neue Aufgabenart beginnt mit einem gelösten Beispiel, danach werden die Hilfen schrittweise weniger. Der Weg führt vom Material über das Bild und die Vorstellung zum Rechnen ohne Hilfe. Material bleibt jederzeit erlaubt."],
@@ -59,14 +59,14 @@ const PAGES = [
    tip: { l: ["Plättchen bei Z sind Zehner.", "Plättchen bei E sind Einer."], vis: { st: ST(3, 4) }, eq: "3 Z + 4 E = 34" },
    tasks: [
     { lv: 1, txt: "Welche Zahl ist es?", cols: 3, items: [34, 21, 52, 43, 15, 61].map((n, i) => ({ st: ST(Math.floor(n / 10), n % 10), e: [ZEL(n)], ex: i === 0, lab: `Stellentafel ${n}` })) },
-    { lv: 1, mat: true, txt: "Lege die Plättchen: Tippe in die Spalte Z oder E. Mit „− weg“ nimmst du eins weg.", cols: 3, items: [23, 41, 35].map(n => ({ st: STL(n) })) },
+    { lv: 1, mat: "stt:ze", txt: "Lege die Plättchen: Tippe in die Spalte Z oder E. Mit „− weg“ nimmst du eins weg.", cols: 3, items: [23, 41, 35].map(n => ({ st: STL(n) })) },
     { lv: 1, txt: "Schreibe die Zahl.", cols: 3, items: [78, 22, 63, 90, 35, 69].map(n => ({ e: [ZES(n)] })) },
     { lv: 1, txt: "Zerlege.", cols: 3, items: [15, 50, 25, 63, 69, 60].map(n => ({ e: [ZZ(n)] })) },
    ], more: "st" },
  /* S. 7 */
  { t: "Stellentafel",
    tasks: [
-    { lv: 1, mat: true, txt: "Lege die Plättchen.", cols: 3, items: [56, 72, 38, 64, 47, 80].map(n => ({ st: STL(n) })) },
+    { lv: 1, mat: "stt:ze", txt: "Lege die Plättchen.", cols: 3, items: [56, 72, 38, 64, 47, 80].map(n => ({ st: STL(n) })) },
     { lv: 2, txt: "Gleiche Plättchen, andere Zahl! Schreibe beide Zahlen.", cols: 2,
       items: [[2, 4], [1, 3], [5, 3]].map(([a, b]) => ({ st: [ST(a, b), ST(b, a)], e: [`[${10 * a + b}] und [${10 * b + a}]`], lab: `Plättchen ${a} und ${b}` })) },
     { lv: 1, txt: "Schreibe die Zahl.", cols: 3, items: [13, 25, 80, 85, 46, 39].map(n => ({ e: [ZES(n)] })) },

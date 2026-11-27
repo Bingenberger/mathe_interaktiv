@@ -5,7 +5,7 @@ const HEFT = {
   id: "fu2heft02", nr: "2", klasse: 2, fuchs: "2", version: 1,
   title: "Rechen-Forscher: Plus und Minus",
   sub: "Entdeckerpäckchen, Zahlendreher, Zahlenketten und Zauberquadrate bis 100",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["ze", "rr", "zk"],
   hint: "Hier geht es nicht um schnelles Rechnen, sondern ums Nachdenken, Entdecken und Erklären. Du darfst Fehler machen und neu anfangen.",
   notes: [
     ["Grundidee", "Die Kinder rechnen viel, aber das Rechnen dient dem Entdecken: Ergebnisse werden verglichen, Muster erkannt und mit Hilfe operativer Veränderungen begründet. Substanzielle Aufgabenformate (Wittmann/Müller), Zahlenraum bis 100."],

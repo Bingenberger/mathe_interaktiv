@@ -4,7 +4,7 @@ const HEFT = {
   id: "heft22f", nr: "22 F", version: 1,
   title: "Geteiltaufgaben und Halbieren",
   sub: "Verteilen, aufteilen und die Geteiltaufgabe schreiben · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["teil", "pf"],
   hint: "Tipp: Lege mit Plättchen und sprich „geteilt durch“.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Rechnen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede neue Aufgabenart beginnt mit einem gelösten Beispiel, danach werden die Hilfen schrittweise weniger. Material bleibt jederzeit erlaubt."],

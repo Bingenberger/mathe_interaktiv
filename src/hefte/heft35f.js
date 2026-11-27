@@ -5,7 +5,7 @@ const HEFT = {
   id: "heft35f", nr: "35 F", version: 1,
   title: "Symmetrie",
   sub: "Falten, Symmetrieachse, Spiegelbilder und Geobrett · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["karo", "geo"],
   hint: "Tipp: Zähle die Kästchen bis zur Achse. Prüfe mit einem Spiegel.",
   notes: [
     ["Grundsätze", "Das Heft gehört zur Grundlagen-Reihe und richtet sich an Kinder, die in der Geometrie viel Zeit, Handeln und Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Spiegel, Papier zum Falten und ein Geobrett sollten bereitliegen."],
@@ -56,7 +56,7 @@ const PAGES = [
  { t: "Geobrett", foot: "Erst die Nägel an den Ecken zählen: Der wievielte Nagel von links, der wievielte von oben?",
    tip: { l: ["Ich spanne ein Gummi um 4 Nägel."], vis: { geo: GEO([[1, 1], [1, 3], [3, 3], [3, 1]]) } },
    tasks: [
-    { lv: 1, mat: true, txt: "Spanne nach: Tippe die Nägel an den Ecken an.", cols: 1, items: [NACH([[0, 0], [0, 3], [3, 3], [3, 0]]), NACH([[0, 0], [4, 4], [4, 0]]), NACH([[0, 1], [0, 3], [4, 3], [4, 1]]), NACH([[0, 2], [4, 4], [4, 0]])] },
+    { lv: 1, mat: "geo", txt: "Spanne nach: Tippe die Nägel an den Ecken an.", cols: 1, items: [NACH([[0, 0], [0, 3], [3, 3], [3, 0]]), NACH([[0, 0], [4, 4], [4, 0]]), NACH([[0, 1], [0, 3], [4, 3], [4, 1]]), NACH([[0, 2], [4, 4], [4, 0]])] },
     { lv: 2, txt: "Spanne ein Quadrat und ein Dreieck.", cols: 2, items: [{ geo: GEOL([[1, 1], [1, 3], [3, 3], [3, 1]]), e: [], lab: "Quadrat spannen", html: "<span>Quadrat (wie im Beispiel oben)</span>" }, { geo: GEOL([[1, 2], [3, 4], [3, 0]]), html: "<span>Dreieck: Spitze oben in der Mitte, unten von ganz links nach ganz rechts</span>", lab: "Dreieck spannen" }] },
    ], more: "geo" },
  /* S. 6 */

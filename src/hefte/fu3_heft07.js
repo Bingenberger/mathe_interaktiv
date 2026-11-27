@@ -5,7 +5,7 @@ const HEFT = {
   id: "fu3heft07", nr: "7", klasse: 3, fuchs: "3", version: 1,
   title: "Raum-Füchse",
   sub: "Würfel, Gebäude, Spiegelbilder und Flächen erforschen",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["netz", "wb", "koe", "karo", "geo"],
   hint: "Der Fuchs-Tipp verrät dir keine Lösung. Er zeigt dir, wie du anfangen kannst. Steckwürfel, Spiegel und Karopapier helfen dir.",
   notes: [
     ["Leitideen", "Raum und Form (Raumvorstellung, Symmetrie, Körper); Größen und Messen (Umfang und Flächeninhalt)."],

@@ -5,7 +5,7 @@ const HEFT = {
   id: "k3heft27f", nr: "27 F", klasse: 3, version: 1,
   title: "Geld: Kommaschreibweise",
   sub: "Geld zählen, mit Komma schreiben, in Cent umwandeln, ergänzen · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["geld", "stt:geld"],
   hint: "Tipp: Vor dem Komma die Euro, hinter dem Komma immer zwei Ziffern für die Cent.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die bei Größen mehr Zeit und mehr Struktur brauchen. Rechengeld bleibt jederzeit erlaubt."],

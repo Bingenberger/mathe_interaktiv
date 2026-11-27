@@ -4,7 +4,7 @@ const HEFT = {
   id: "heft13f", nr: "13 F", version: 1,
   title: "Addieren mit Überschreiten",
   sub: "Erst die Zehner, dann bis zum Zehner, dann den Rest · in kleinen Schritten",
-  tool: "ze", toolLabel: "🧮<br>Material",
+  tool: ["ze", "rr", "ht"],
   hint: "Tipp: Erst die Zehner dazu. Dann bis zum Zehner. Dann den Rest.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Rechnen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede neue Aufgabenart beginnt mit einem gelösten Beispiel, danach werden die Hilfen schrittweise weniger. Material bleibt jederzeit erlaubt."],

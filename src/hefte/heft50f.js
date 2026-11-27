@@ -5,7 +5,7 @@ const HEFT = {
   id: "heft50f", nr: "50 F", version: 1,
   title: "Uhrzeit und Kalender",
   sub: "Volle und halbe Stunden, viertel nach und vor, Fünferschritte, Dauer und Monate · in kleinen Schritten",
-  tool: "uhr", toolLabel: "🕒<br>Lernuhr",
+  tool: "uhr",
   hint: "Tipp: Erst der kleine Zeiger (Stunde), dann der große Zeiger (Minuten).",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Sachrechnen und bei den Größen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Lernuhr und Kalender bleiben jederzeit erlaubt (die Lernuhr auch als Werkzeug in der App)."],

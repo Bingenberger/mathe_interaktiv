@@ -5,7 +5,7 @@ const HEFT = {
   id: "heft15f", nr: "15 F", version: 1,
   title: "Ergänzen und Unterschied",
   sub: "Wie viel fehlt? Wie groß ist der Unterschied? · in kleinen Schritten",
-  tool: "ze", toolLabel: "🧮<br>Material",
+  tool: ["ze", "rr", "ht"],
   hint: "Tipp: Wie viel fehlt? Springe am Rechenstrich und zähle die Sprünge zusammen.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Rechnen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede neue Aufgabenart beginnt mit einem gelösten Beispiel, danach werden die Hilfen schrittweise weniger. Material bleibt jederzeit erlaubt."],

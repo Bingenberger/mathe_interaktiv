@@ -5,7 +5,7 @@ const HEFT = {
   id: "k3heft29f", nr: "29 F", klasse: 3, version: 1,
   title: "Geld: Schriftlich rechnen und Sachsituationen",
   sub: "Komma unter Komma · Reicht das Geld? · Bistro · Ausflug · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["stt:geld", "geld"],
   hint: "Tipp: Euro unter Euro, Komma unter Komma, Cent unter Cent. Fang rechts an.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die bei Größen mehr Zeit und mehr Struktur brauchen. Rechengeld bleibt jederzeit erlaubt."],

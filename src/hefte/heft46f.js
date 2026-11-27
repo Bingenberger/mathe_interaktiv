@@ -4,7 +4,7 @@ const HEFT = {
   id: "heft46f", nr: "46 F", version: 1,
   title: "Meter",
   sub: "1 m = 100 cm, Körpermaße, cm oder m, Längen vergleichen und ordnen · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: "lin",
   hint: "Tipp: Ist es länger als mein Arm? Dann eher Meter.",
   notes: [
     ["Grundsätze", "Das Heft gehört zur Grundlagen-Reihe und richtet sich an Kinder, die bei Größen viel Zeit, Handeln und Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Ein Meterstab sollte herumgegeben werden."],

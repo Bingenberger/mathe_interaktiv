@@ -5,7 +5,7 @@ const HEFT = {
   id: "heft53f", nr: "53 F", version: 1,
   title: "Daten und Zufall",
   sub: "Strichlisten, Säulendiagramme, Kombinieren und Glücksrad · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: "wurf",
   hint: "Tipp: Zähle in Fünferbündeln: 5, 10 … dann einzeln weiter.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Sachrechnen und bei den Größen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Ein Glücksrad aus Pappe und ausgeschnittene Kleidungsstücke helfen."],
@@ -56,7 +56,7 @@ const PAGES = [
  { t: "Glücksrad", foot: "Mit einem Glücksrad aus Pappe ausprobieren. Auch das kleine Feld kann kommen, aber seltener.",
    tip: { l: ["Das große Feld kommt wohl häufiger."], vis: { rad: RAD([["b", 1], ["y", 3]]) } },
    tasks: [
-    { lv: 1, mat: true, txt: "Welche Farbe kommt wohl häufiger? Tippe an.", cols: 2, items: [WOHL([["b", 3], ["g", 1]], ["Blau", "Grün"], 0), WOHL([["y", 1], ["g", 2]], ["Gelb", "Grün"], 1), WOHL([["b", 1], ["y", 4]], ["Blau", "Gelb"], 1), WOHL([["g", 2], ["b", 1]], ["Grün", "Blau"], 0)] },
+    { lv: 1, mat: "wurf", txt: "Welche Farbe kommt wohl häufiger? Tippe an.", cols: 2, items: [WOHL([["b", 3], ["g", 1]], ["Blau", "Grün"], 0), WOHL([["y", 1], ["g", 2]], ["Gelb", "Grün"], 1), WOHL([["b", 1], ["y", 4]], ["Blau", "Gelb"], 1), WOHL([["g", 2], ["b", 1]], ["Grün", "Blau"], 0)] },
     { lv: 2, txt: "Male so an: Blau kommt wohl häufiger als Gelb.", cols: 1, items: [{ rad: RADL(4, "b", "y"), lab: "Rad anmalen" }] },
     { lv: 2, txt: "Kann Grün kommen? Tippe an.", cols: 1, items: [{ rad: RAD([["y", 1], ["b", 1]]), choice: { q: "", opts: ["ja", "nein"], ok: 1, hint: "Gibt es ein grünes Feld?" } }] },
    ], more: "rad" },

@@ -4,7 +4,7 @@ const HEFT = {
   id: "heft52f", nr: "52 F", version: 1,
   title: "Sachaufgaben mit Infotafeln",
   sub: "Angaben auf einer Tafel finden, passende Fragen, Frage – Lösung – Antwort · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["geld", "ze", "uhr"],
   hint: "Tipp: Was will ich wissen? Zeige die Angabe auf der Tafel mit dem Finger.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Sachrechnen und bei den Größen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Texte können mit dem Lautsprecher vorgelesen werden: Das Sachrechnen soll nicht am Lesen scheitern."],

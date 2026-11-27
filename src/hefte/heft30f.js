@@ -4,7 +4,7 @@ const HEFT = {
   id: "heft30f", nr: "30 F", version: 1,
   title: "Aufgabenfamilien und Sachaufgaben",
   sub: "Mal und geteilt in Familien, Einkaufen und Sachaufgaben · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["pf", "teil", "ze"],
   hint: "Tipp: Was ist gefragt? Male ein Bild oder lege mit Plättchen.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Rechnen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede neue Aufgabenart beginnt mit einem gelösten Beispiel, danach werden die Hilfen schrittweise weniger."],

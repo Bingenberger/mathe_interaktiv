@@ -5,7 +5,7 @@ const HEFT = {
   id: "heft33f", nr: "33 F", version: 1,
   title: "Körper und Würfelbauten",
   sub: "Würfel, Quader, Kugel, Zylinder, Ecken, Türme und Baupläne · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["wb", "koe"],
   hint: "Tipp: Nimm echte Körper oder Holzwürfel in die Hand.",
   notes: [
     ["Grundsätze", "Das Heft gehört zur Grundlagen-Reihe und richtet sich an Kinder, die in der Geometrie viel Zeit, Handeln und Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Echte Körper und Holzwürfel sollten immer bereitliegen."],
@@ -25,7 +25,7 @@ const PAGES = [
  { t: "Würfel, Quader, Kugel", foot: "Echte Körper in die Hand nehmen, fühlen und benennen.",
    tip: { l: ["Das sind Würfel, Quader und Kugel."], multi: [{ kp: { ...KOE("wuerfel"), cap: "Würfel" } }, { kp: { ...KOE("quader"), cap: "Quader" } }, { kp: { ...KOE("kugel"), cap: "Kugel" } }] },
    tasks: [
-    { lv: 1, mat: true, txt: "Wie heißt der Körper? Tippe an.", cols: 2, items: [WIE("kugel", "wuerfel"), WIE("wuerfel", "quader"), WIE("quader", "kugel"), WIE("wuerfel", "kugel"), WIE("kugel", "quader"), WIE("quader", "wuerfel")] },
+    { lv: 1, mat: "koe", txt: "Wie heißt der Körper? Tippe an.", cols: 2, items: [WIE("kugel", "wuerfel"), WIE("wuerfel", "quader"), WIE("quader", "kugel"), WIE("wuerfel", "kugel"), WIE("kugel", "quader"), WIE("quader", "wuerfel")] },
     { lv: 1, txt: "Wo ist der Würfel? Tippe ihn an.", cols: 1, items: [{ bw: BW(["quader", "wuerfel", "kugel"], 1), lab: "Wo ist der Würfel" }] },
     { lv: 1, txt: "Wo ist die Kugel? Tippe sie an.", cols: 1, items: [{ bw: BW(["wuerfel", "quader", "kugel"], 2), lab: "Wo ist die Kugel" }] },
    ], more: "koerper" },

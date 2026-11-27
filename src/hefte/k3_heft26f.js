@@ -4,7 +4,7 @@ const HEFT = {
   id: "k3heft26f", nr: "26 F", klasse: 3, version: 1,
   title: "Sachaufgaben: Tabellen und Skizzen",
   sub: "Tabellen lesen und ausfüllen, Skizzen nutzen · in kleinen Schritten",
-  tool: "ze", toolLabel: "🧮<br>Material",
+  tool: ["hze", "geld"],
   hint: "Tipp: Fahre mit dem Finger die Zeile entlang. Bei Skizzen: Wer ist größer?",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Sachrechnen mehr Zeit und mehr Struktur brauchen. Texte können vorgelesen werden."],

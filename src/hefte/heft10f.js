@@ -5,7 +5,7 @@ const HEFT = {
   id: "heft10f", nr: "10 F", version: 1,
   title: "Wiederholung Zehner und Einer",
   sub: "Zahlen bis 100 sehen, ordnen und mit Zehnern und Einern rechnen · in kleinen Schritten",
-  tool: "ze", toolLabel: "🧮<br>Material",
+  tool: ["ze", "stt:ze", "ht"],
   hint: "Tipp: Lege die Zahl mit Zehnern und Einern (Knopf „Material“).",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Rechnen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede neue Aufgabenart beginnt mit einem gelösten Beispiel, danach werden die Hilfen schrittweise weniger. Material bleibt jederzeit erlaubt."],

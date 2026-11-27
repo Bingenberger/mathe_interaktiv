@@ -5,7 +5,7 @@ const HEFT = {
   id: "k3heft31f", nr: "31 F", klasse: 3, version: 1,
   title: "Zeit: Zeitspannen und Fahrpläne",
   sub: "Wann? und Wie lange? · Dauer und Ende berechnen · Fahrplan · in kleinen Schritten",
-  tool: "uhr", toolLabel: "🕒<br>Lernuhr",
+  tool: "uhr",
   hint: "Tipp: Springe erst bis zur vollen Stunde, dann weiter.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die bei Größen mehr Zeit und mehr Struktur brauchen. Die Lernuhr ist als Werkzeug in der App jederzeit verfügbar."],

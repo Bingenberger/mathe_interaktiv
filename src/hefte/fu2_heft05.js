@@ -5,7 +5,7 @@ const HEFT = {
   id: "fu2heft05", nr: "5", klasse: 2, fuchs: "2", version: 1,
   title: "Alle Möglichkeiten und Zufall",
   sub: "Kombinieren, systematisch zählen und Wahrscheinlichkeiten vergleichen",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["wurf", "zk"],
   hint: "Hier geht es nicht um schnelles Rechnen, sondern ums Nachdenken, Entdecken und Erklären. Du darfst Fehler machen und neu anfangen.",
   notes: [
     ["Grundidee", "Die Kinder lösen kombinatorische Aufgaben zunächst handelnd oder zeichnerisch. Ziel ist der Übergang zum systematischen Vorgehen, mit dem sie begründen, dass sie alle Möglichkeiten gefunden haben. Im Bereich Zufall geht es um qualitative Vergleiche, nicht um Brüche."],

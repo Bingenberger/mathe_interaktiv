@@ -5,7 +5,7 @@ const HEFT = {
   id: "heft32f", nr: "32 F", version: 1,
   title: "Lage und Wege",
   sub: "Auf, unter, neben, vor, hinter, oben, unten, links, rechts · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["karo", "wb"],
   hint: "Tipp: Stelle es mit einem echten Ball nach und sprich dazu.",
   notes: [
     ["Grundsätze", "Das Heft gehört zur Grundlagen-Reihe und richtet sich an Kinder, die in der Geometrie viel Zeit, Handeln und Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Meist gibt es nur zwei Antworten zur Wahl."],
@@ -30,7 +30,7 @@ const PAGES = [
  { t: "Auf und unter", foot: "Mit einem echten Ball und einem Tisch (oder einer Kiste) nachstellen und dabei sprechen.",
    tip: { l: ["Der Ball liegt auf dem Tisch."], multi: [{ tisch: TISCH("auf") }, { tisch: TISCH("unter") }], r: ["Der Ball liegt unter dem Tisch."] },
    tasks: [
-    { lv: 1, mat: true, txt: "Wo ist der Ball? Tippe an.", cols: 2, items: [WO("unter", "auf"), WO("auf", "unter"), WO("auf", "unter"), WO("unter", "auf")] },
+    { lv: 1, mat: "hand", txt: "Wo ist der Ball? Tippe an.", cols: 2, items: [WO("unter", "auf"), WO("auf", "unter"), WO("auf", "unter"), WO("unter", "auf")] },
     { lv: 1, txt: "Lies und lege: Tippe auf einen gestrichelten Kreis.", cols: 2, items: [MAL("auf"), MAL("unter")] },
    ], more: "tisch" },
  /* S. 3 */

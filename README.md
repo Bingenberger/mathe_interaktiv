@@ -8,6 +8,9 @@ Interaktive Mathe-Hefte für Klasse 2 und 3: 53 Förderhefte Klasse 2 (1 F–53 
 
 - **Eine HTML-Datei pro Heft**, die ohne Internet läuft (Schrift, Bilder und Programm stecken in der Datei).
 - **Interaktives Material**: Plättchen, Zehnerstangen, Hundertertafel, Rechenstrich, Lernuhr, Rechengeld, Geobrett, Lineal u. v. m.
+- **Material-Knopf unten rechts** mit einer zum Heft passenden Auswahl (Reiter). In `HEFT.tool` steht ein Name oder eine Liste, z. B. `["hze", "stt", "tb"]`:
+  `zf` Plättchen/Zwanzigerfeld · `ze` Zehner und Einer · `hze` Hunderter, Zehner, Einer · `stt` Stellentafel (Varianten `stt:ze`, `stt:hze`, `stt:geld`, `stt:m`, `stt:km`, `stt:kg`) · `ht` Hundertertafel · `tb` Tausenderbuch · `rr` Rechenrahmen · `pf` Punktfeld mit Malwinkel · `teil` Verteilen/Aufteilen · `zk` Ziffernkarten · `geld` Rechengeld · `waage` Balkenwaage · `uhr` Lernuhr · `lin` verschiebbares Lineal · `geo` Geobrett · `karo` Kästchen und Spiegel · `wb` Würfel bauen · `netz` Würfelnetze falten · `koe` Körper drehen · `wurf` Zufall.
+  Der Knopf „Material“ an einer Aufgabe öffnet mit `mat: "name"` gezielt dieses Werkzeug; `mat: "hand"` zeigt nur den Hinweis „✋ echtes Material“.
 - **Sofortige Rückmeldung**, Tipps der Eule (Fuchshefte: Fuchs-Tipps), Zusatzaufgaben, Vorlesefunktion.
 - **Fuchshefte**: freie Begründungsfelder mit aufdeckbarer Fuchs-Erklärung (werden nicht bewertet, nur auf dem Gerät gespeichert).
 - **Speicherung nur im Browser** (`localStorage`), mehrere Kinderprofile pro Gerät, Export als CSV.

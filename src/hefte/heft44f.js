@@ -5,7 +5,7 @@ const HEFT = {
   id: "heft44f", nr: "44 F", version: 1,
   title: "Uhrzeiten",
   sub: "Volle und halbe Stunden, Minuten, Zeiger einstellen, Nachmittag und Zeitspannen · in kleinen Schritten",
-  tool: "uhr", toolLabel: "🕒<br>Lernuhr",
+  tool: "uhr",
   hint: "Tipp: Erst der kleine Zeiger (Stunde), dann der große Zeiger (Minuten).",
   notes: [
     ["Grundsätze", "Das Heft gehört zur Grundlagen-Reihe und richtet sich an Kinder, die bei Größen viel Zeit, Handeln und Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Eine Lernuhr bleibt jederzeit erlaubt (auch als Werkzeug in der App)."],

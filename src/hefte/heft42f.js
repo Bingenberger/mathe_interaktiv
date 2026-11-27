@@ -5,7 +5,7 @@ const HEFT = {
   id: "heft42f", nr: "42 F", version: 1,
   title: "Euro",
   sub: "Scheine und Münzen, Geld zählen und legen, bezahlen und Rückgeld · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: "geld",
   hint: "Tipp: Fang beim größten Schein an und zähle weiter.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die mehr Zeit und Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Echtes Rechengeld sollte immer bereitliegen."],

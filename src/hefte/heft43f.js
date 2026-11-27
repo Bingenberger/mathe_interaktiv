@@ -5,7 +5,7 @@ const HEFT = {
   id: "heft43f", nr: "43 F", version: 1,
   title: "Cent",
   sub: "Cent-Münzen zählen, bündeln, legen, 100 ct = 1 € und vergleichen · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: "geld",
   hint: "Tipp: Fang mit der größten Münze an und zähle weiter.",
   notes: [
     ["Grundsätze", "Das Heft gehört zur Grundlagen-Reihe und richtet sich an Kinder, die beim Sachrechnen und bei Größen viel Zeit, Handeln und Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu; oft gibt es nur zwei Antworten zur Wahl. Rechengeld bleibt jederzeit erlaubt."],

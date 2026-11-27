@@ -5,7 +5,7 @@ const HEFT = {
   id: "heft16f", nr: "16 F", version: 1,
   title: "Aufgabenfamilien und Sachaufgaben",
   sub: "Zahlenhäuser, Rechenmauern, Rechenzüge und Rechengeschichten · in kleinen Schritten",
-  tool: "ze", toolLabel: "🧮<br>Material",
+  tool: ["ze", "rr"],
   hint: "Tipp: Lege die Aufgabe mit Material oder spiele die Geschichte nach.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Rechnen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede neue Aufgabenart beginnt mit einem gelösten Beispiel, danach werden die Hilfen schrittweise weniger. Material bleibt jederzeit erlaubt."],
@@ -31,7 +31,7 @@ const PAGES = [
  { t: "Aufgabenfamilien", foot: "Die Plusaufgaben zuerst, dann die Minusaufgaben: Die Summe steht im Haus unten.",
    tip: { l: ["8 und 6 sind zusammen 14."], eq: "<div style='text-align:center'>8 + 6 = 14<br>6 + 8 = 14<br>14 − 8 = 6<br>14 − 6 = 8</div>", r: ["Mit drei Zahlen schreibe ich vier Aufgaben."] },
    tasks: [
-    { lv: 1, mat: true, txt: "Lege mit Plättchen. Rechne.", cols: 3, items: [[9, 4], [7, 8], [6, 5]].map(([a, b]) => FAM(a, b)) },
+    { lv: 1, mat: "zf", txt: "Lege mit Plättchen. Rechne.", cols: 3, items: [[9, 4], [7, 8], [6, 5]].map(([a, b]) => FAM(a, b)) },
     { lv: 1, txt: "Jetzt mit Zehnerzahlen.", cols: 3, items: [[30, 20], [40, 50], [60, 30]].map(([a, b]) => FAM(a, b)) },
     { lv: 1, txt: "Aufgabe und Tauschaufgabe", cols: 3, items: TAUSCH([[8, 5], [30, 40], [21, 13]]) },
    ], more: "fam" },

@@ -4,7 +4,7 @@ const HEFT = {
   id: "heft36f", nr: "36 F", version: 1,
   title: "Wahrnehmung und Muster",
   sub: "Was ändert sich? Formen und Muster fortsetzen, gedrehte Figuren · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["karo", "geo"],
   hint: "Tipp: Beschreibe laut, was sich ändert.",
   notes: [
     ["Grundsätze", "Das Heft gehört zur Grundlagen-Reihe und richtet sich an Kinder, die in der Geometrie viel Zeit, Handeln und Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu; meist gibt es nur zwei Antworten zur Wahl."],

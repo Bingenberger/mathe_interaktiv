@@ -5,7 +5,7 @@ const HEFT = {
   id: "k3heft32f", nr: "32 F", klasse: 3, version: 1,
   title: "Längen: mm, cm, m, km",
   sub: "Messen, zeichnen, umwandeln, Komma, Kilometer · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["lin", "stt:m", "stt:km"],
   hint: "Tipp: 1 cm = 10 mm, 1 m = 100 cm, 1 km = 1000 m. Bei Komma: immer zwei Ziffern für die cm.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die bei Größen mehr Zeit und mehr Struktur brauchen. Lineal, Meterstab und Maßband sollten bereitliegen."],

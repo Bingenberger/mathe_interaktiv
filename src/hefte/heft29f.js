@@ -4,7 +4,7 @@ const HEFT = {
   id: "heft29f", nr: "29 F", version: 1,
   title: "Aufteilen und Verteilen",
   sub: "Gerecht verteilen, aufteilen und Geteiltaufgaben mit der Malaufgabe lösen · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["teil", "pf", "ze"],
   hint: "Tipp: Welche Zahl mal … ergibt …? Die Malaufgabe hilft.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Rechnen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede neue Aufgabenart beginnt mit einem gelösten Beispiel, danach werden die Hilfen schrittweise weniger. Material bleibt jederzeit erlaubt."],
@@ -69,7 +69,7 @@ const PAGES = [
    tasks: [
     { lv: 1, txt: "Halbiere.", cols: 3, items: [8, 12, 18, 6, 16, 20].map((n, i) => DENN(n, 2, i === 0)) },
     { lv: 1, txt: "", cols: 3, items: GT([[30, 10], [70, 10], [50, 10], [90, 10], [20, 10], [100, 10]]) },
-    { lv: 1, mat: true, txt: "Lege mit Zehnerstreifen.", cols: 2, items: [4, 8].map(n => ({ str: STR(n), e: [`In ${10 * n} sind [${n}] Zehner. ${10 * n} : 10 = [${n}]`], small: true })) },
+    { lv: 1, mat: "ze", txt: "Lege mit Zehnerstreifen.", cols: 2, items: [4, 8].map(n => ({ str: STR(n), e: [`In ${10 * n} sind [${n}] Zehner. ${10 * n} : 10 = [${n}]`], small: true })) },
     { lv: 2, txt: "Geteilt-Tabelle", tables: [{ head: [":", "2", "10"], ex: [], rows: [["20", "10", "[2]"], ["40", "[20]", "[4]"]] }] },
     { lv: 1, txt: "Halbiere.", cols: 2, items: [14, 18].map(n => ({ e: [`Die Hälfte von ${n} ist [${n / 2}].`], small: true })) },
    ], more: "zwei" },

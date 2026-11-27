@@ -5,7 +5,7 @@ const HEFT = {
   id: "heft27f", nr: "27 F", version: 1,
   title: "Einmaleins mit 3 und 6",
   sub: "Blitzaufgaben, eine Reihe mehr oder weniger, 6 ist das Doppelte von 3 · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["pf", "teil"],
   hint: "Tipp: Welche Blitzaufgabe (⚡) hilft? Dann eine Reihe mehr oder weniger.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Rechnen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede neue Aufgabenart beginnt mit einem gelösten Beispiel, danach werden die Hilfen schrittweise weniger. Material bleibt jederzeit erlaubt."],

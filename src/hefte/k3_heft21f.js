@@ -4,7 +4,7 @@ const HEFT = {
   id: "k3heft21f", nr: "21 F", klasse: 3, version: 1,
   title: "Körper und Würfelnetze",
   sub: "Körper benennen, Ecken, Kanten, Flächen zählen, Würfelnetze, Spielwürfel · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["koe", "netz", "wb"],
   hint: "Tipp: Nimm den echten Körper in die Hand. Markiere jede gezählte Ecke.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die in der Geometrie mehr Zeit, mehr Handeln und mehr Struktur brauchen. Echte Körper, Knete, Stäbe und Karopapier sollten bereitliegen."],

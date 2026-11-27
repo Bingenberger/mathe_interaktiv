@@ -5,7 +5,7 @@ const HEFT = {
   id: "fu2heft08", nr: "8", klasse: 2, fuchs: "2", version: 1,
   title: "Größen und Sachsituationen",
   sub: "Geld, Zeit, Längen, Waagen, Diagramme und Schätzaufgaben",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["geld", "uhr", "lin", "waage"],
   hint: "Hier geht es nicht um schnelles Rechnen, sondern ums Nachdenken, Entdecken und Erklären. Du darfst Fehler machen und neu anfangen.",
   notes: [
     ["Grundidee", "Die Aufgaben verlangen weniger Rechenfertigkeit als das Erschließen von Sachsituationen: Was ist gefragt? Was brauche ich dazu? Gibt es mehrere Lösungen? Die Fermi-Aufgaben sind offen und sollten in Partnerarbeit mit anschließendem Vergleich der Annahmen bearbeitet werden."],

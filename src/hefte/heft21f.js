@@ -5,7 +5,7 @@ const HEFT = {
   id: "heft21f", nr: "21 F", version: 1,
   title: "Verteilen und Aufteilen",
   sub: "Gerecht verteilen und immer gleich viele einpacken · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["teil", "zf"],
   hint: "Tipp: Lege mit Plättchen. Verteile reihum: einer für jeden Teller.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Rechnen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede neue Aufgabenart beginnt mit einem gelösten Beispiel, danach werden die Hilfen schrittweise weniger."],

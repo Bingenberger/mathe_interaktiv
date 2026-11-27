@@ -5,7 +5,7 @@ const HEFT = {
   id: "heft48f", nr: "48 F", version: 1,
   title: "Geld und Einkaufen",
   sub: "Münzen und Scheine, Euro und Cent zählen, Rückgeld bis 20 € und bis 50 € · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: "geld",
   hint: "Tipp: Fang beim größten Wert an und zähle weiter.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Sachrechnen und bei den Größen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede neue Aufgabenart beginnt mit einem gelösten Beispiel. Rechengeld bleibt jederzeit erlaubt."],

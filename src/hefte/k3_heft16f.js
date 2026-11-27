@@ -5,7 +5,7 @@ const HEFT = {
   id: "k3heft16f", nr: "16 F", klasse: 3, version: 1,
   title: "Halbschriftlich multiplizieren",
   sub: "Zerlegen, Zehner mal, Einer mal, addieren · in kleinen Schritten",
-  tool: "ze", toolLabel: "🧮<br>Material",
+  tool: ["hze", "pf", "stt"],
   hint: "Tipp: Erst die Zehner mal, dann die Einer mal. Dann addieren.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Einmaleins mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede Seite beginnt mit einem gelösten Beispiel."],

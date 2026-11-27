@@ -164,6 +164,21 @@ module.exports = { TESTHOOKS };
   console.log(`== ${hid}: 1) Offline-Start, alle Seiten richtig lösen`);
   await page.fill(".start input", "Testkind");
   await page.click("text=Los geht's");
+  /* Material: jedes Werkzeug öffnen, einige Bedienelemente antippen, wieder schließen */
+  const tools = await page.evaluate(() => TLIST.map(t => t.n));
+  await page.click("#toolBtn");
+  for (let i = 0; i < tools.length; i++) {
+    await page.evaluate(i => { TCUR = i; drawTool(); }, i);
+    for (let k = 0; k < 6; k++) {
+      const els = await page.$$("#tool .tbody button:not([disabled]), #tool .tbody svg .tap");
+      if (!els.length) break;
+      const el = els[(k * 5 + 2) % els.length];
+      if (/schließen|weglegen/.test(await el.evaluate(e => e.textContent || ""))) continue;
+      await el.click({ timeout: 2000, force: true }).catch(() => {});
+    }
+    ok(await page.$eval("#tool .tbody", e => e.children.length > 0 && !/\bnull\b|undefined|NaN/.test(e.textContent)), `Material ${tools[i]}: wird angezeigt`);
+  }
+  await page.evaluate(() => { closeTool(); rulerOff(); });
   const nPages = await page.evaluate(() => PAGES.length);
   console.log(`   ${nPages} Seiten, ${await page.evaluate(() => TOTAL)} Wertungen (Lücken + Legeaufgaben), ${await page.evaluate(() => VKEYS.length)} Material-Aufgaben`);
   for (let p = 0; p < nPages; p++) {

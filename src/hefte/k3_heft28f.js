@@ -5,7 +5,7 @@ const HEFT = {
   id: "k3heft28f", nr: "28 F", klasse: 3, version: 1,
   title: "Geld: Rechnen mit Kommazahlen",
   sub: "Erst die Euro, dann die Cent · plus, minus, mal, geteilt · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["geld", "stt:geld"],
   hint: "Tipp: Rechne zuerst die Euro, dann die Cent. 100 ct tauschst du in 1 Euro.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die bei Größen mehr Zeit und mehr Struktur brauchen. Rechengeld bleibt jederzeit erlaubt."],

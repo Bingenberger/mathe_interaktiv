@@ -5,7 +5,7 @@ const HEFT = {
   id: "k3heft08f", nr: "8 F", klasse: 3, version: 1,
   title: "Schriftlich subtrahieren – Abziehen",
   sub: "Stellentafel, Einer zuerst, Wechseln · in kleinen Schritten",
-  tool: "ze", toolLabel: "🧮<br>Material",
+  tool: ["stt", "hze"],
   hint: "Tipp: Fang bei den Einern an. Geht es nicht, wechsle 1 Zehner in 10 Einer.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Rechnen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede neue Aufgabenart beginnt mit einem gelösten Beispiel, danach werden die Hilfen schrittweise weniger."],

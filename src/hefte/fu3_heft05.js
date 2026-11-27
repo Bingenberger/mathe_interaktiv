@@ -5,7 +5,7 @@ const HEFT = {
   id: "fu3heft05", nr: "5", klasse: 3, fuchs: "3", version: 1,
   title: "Alle Möglichkeiten und Zufall",
   sub: "Systematisch zählen, Chancen vergleichen, Daten prüfen",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["wurf", "zk", "geld"],
   hint: "Der Fuchs-Tipp verrät dir keine Lösung. Er zeigt dir, wie du anfangen kannst. Fuchs-Forscher arbeiten geschickt, ordentlich und begründen ihre Ideen.",
   notes: [
     ["Leitideen", "Daten und Zufall; Zahlen und Operationen (Kombinatorik als Anwendung der Multiplikation); Muster und Strukturen."],

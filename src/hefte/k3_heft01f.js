@@ -5,7 +5,7 @@ const HEFT = {
   id: "k3heft01f", nr: "1 F", klasse: 3, version: 1,
   title: "Wiederholung: Rechnen bis 100",
   sub: "Einer, Zehner, über den Zehner, Rechenstrich · in kleinen Schritten",
-  tool: "ze", toolLabel: "🧮<br>Material",
+  tool: ["ze", "rr", "ht"],
   hint: "Tipp: Erst die Zehner, dann die Einer. Lege mit Zehnerstangen und Einerwürfeln.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Rechnen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede neue Aufgabenart beginnt mit einem gelösten Beispiel, danach werden die Hilfen schrittweise weniger. Der Weg führt immer vom Material über das Bild und die Vorstellung zum Rechnen ohne Hilfe. Material bleibt jederzeit erlaubt. Lassen Sie die Kinder ihre Rechenwege laut beschreiben."],

@@ -4,7 +4,7 @@ const HEFT = {
   id: "k3heft13f", nr: "13 F", klasse: 3, version: 1,
   title: "Dividieren mit Rest",
   sub: "Verteilen, Rest bestimmen, Rest kontrollieren · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["teil", "pf"],
   hint: "Tipp: Welche Zahl der Reihe liegt knapp darunter? Der Rest muss kleiner sein als die Zahl, durch die du teilst.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Einmaleins mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede Seite beginnt mit einem gelösten Beispiel."],

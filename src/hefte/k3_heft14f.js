@@ -4,7 +4,7 @@ const HEFT = {
   id: "k3heft14f", nr: "14 F", klasse: 3, version: 1,
   title: "Multiplizieren mit 10, 100 und Zehnerzahlen",
   sub: "Zehner, Hunderter, Zehnerzahlen · in kleinen Schritten",
-  tool: "ze", toolLabel: "🧮<br>Material",
+  tool: ["hze", "stt"],
   hint: "Tipp: Sprich in Zehnern: 5 · 4 Zehner = 20 Zehner = 200.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Einmaleins mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede Seite beginnt mit einem gelösten Beispiel."],

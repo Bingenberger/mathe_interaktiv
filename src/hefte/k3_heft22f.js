@@ -5,7 +5,7 @@ const HEFT = {
   id: "k3heft22f", nr: "22 F", klasse: 3, version: 1,
   title: "Würfelgebäude, Baupläne und Ansichten",
   sub: "Würfel zählen, Baupläne, Türme, Ansichten von vorn · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: "wb",
   hint: "Tipp: Baue mit echten Würfeln nach. Unten im Plan ist vorn.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die in der Geometrie mehr Zeit, mehr Handeln und mehr Struktur brauchen. Holzwürfel und Winkelsteine sollten bereitliegen."],

@@ -5,7 +5,7 @@ const HEFT = {
   id: "k3heft03f", nr: "3 F", klasse: 3, version: 1,
   title: "Hundertertafel, Zahlenstrahl, Vergleichen",
   sub: "Nachbarn in der Tafel, Zählen, Zahlenstrahl, Vergleichen · in kleinen Schritten",
-  tool: "ht", toolLabel: "💯<br>Tafel",
+  tool: ["tb", "hze"],
   hint: "Tipp: Nach rechts 1 mehr, nach unten 10 mehr. Beim Vergleichen zuerst die Hunderter.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Rechnen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede neue Aufgabenart beginnt mit einem gelösten Beispiel, danach werden die Hilfen schrittweise weniger."],

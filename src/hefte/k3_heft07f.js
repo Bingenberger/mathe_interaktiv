@@ -5,7 +5,7 @@ const HEFT = {
   id: "k3heft07f", nr: "7 F", klasse: 3, version: 1,
   title: "Schriftlich addieren",
   sub: "Stellentafel, Einer zuerst, Übertrag · in kleinen Schritten",
-  tool: "ze", toolLabel: "🧮<br>Material",
+  tool: ["stt", "hze"],
   hint: "Tipp: Fang bei den Einern an. Denke an den Übertrag.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Rechnen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede neue Aufgabenart beginnt mit einem gelösten Beispiel, danach werden die Hilfen schrittweise weniger."],

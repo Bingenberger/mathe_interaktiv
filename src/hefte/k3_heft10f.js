@@ -4,7 +4,7 @@ const HEFT = {
   id: "k3heft10f", nr: "10 F", klasse: 3, version: 1,
   title: "Sachrechnen und Zahlenrätsel",
   sub: "Wichtiges markieren, Rechnung finden, Antwort schreiben · in kleinen Schritten",
-  tool: "ze", toolLabel: "🧮<br>Material",
+  tool: ["hze", "stt", "zk"],
   hint: "Tipp: 1. Lesen. 2. Wichtiges finden. 3. Rechnen. 4. Antworten.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Rechnen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Texte können mit dem Lautsprecher vorgelesen werden."],

@@ -5,7 +5,7 @@ const HEFT = {
   id: "heft49f", nr: "49 F", version: 1,
   title: "Euro und Cent bündeln",
   sub: "1 € bündeln und legen, Euro aus 50-Cent-Münzen, Euro und Cent bestimmen, vergleichen · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: "geld",
   hint: "Tipp: Schiebe immer so viele Münzen zusammen, bis es 1 € ist.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Sachrechnen und bei den Größen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Rechengeld bleibt jederzeit erlaubt."],

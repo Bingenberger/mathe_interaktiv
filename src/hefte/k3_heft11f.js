@@ -5,7 +5,7 @@ const HEFT = {
   id: "k3heft11f", nr: "11 F", klasse: 3, version: 1,
   title: "Einmaleins wiederholen",
   sub: "Blitzaufgaben, Nachbaraufgaben, Tauschaufgaben · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["pf", "teil"],
   hint: "Tipp: Fang bei einer Blitzaufgabe an (mal 1, 2, 5, 10) und rechne eine Reihe mehr oder weniger.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Einmaleins mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede Seite beginnt mit einem gelösten Beispiel."],

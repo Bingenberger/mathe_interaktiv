@@ -5,7 +5,7 @@ const HEFT = {
   id: "heft51f", nr: "51 F", version: 1,
   title: "Zentimeter und Millimeter",
   sub: "Messen ab 0, Gegenstände messen, Strecken zeichnen, Quadrat und Rechteck, 1 cm = 10 mm · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: "lin",
   hint: "Tipp: Das Lineal immer bei 0 anlegen.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Sachrechnen und bei den Größen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Ein echtes Lineal sollte bereitliegen."],

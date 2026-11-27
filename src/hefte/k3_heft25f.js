@@ -4,7 +4,7 @@ const HEFT = {
   id: "k3heft25f", nr: "25 F", klasse: 3, version: 1,
   title: "Sachaufgaben: Frage, Lösung, Antwort",
   sub: "Fragen erkennen, Rechnung wählen, Antwort schreiben · in kleinen Schritten",
-  tool: "ze", toolLabel: "🧮<br>Material",
+  tool: ["hze", "stt"],
   hint: "Tipp: Lies den Text zweimal. Was will ich wissen? Kommt etwas dazu oder geht etwas weg?",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Sachrechnen mehr Zeit und mehr Struktur brauchen. Texte können mit dem Lautsprecher vorgelesen werden: Das Sachrechnen soll nicht am Lesen scheitern."],

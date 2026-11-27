@@ -4,7 +4,7 @@ const HEFT = {
   id: "k3heft30f", nr: "30 F", klasse: 3, version: 1,
   title: "Zeit: Uhrzeiten, Stunden, Minuten, Sekunden",
   sub: "Volle, halbe und Viertelstunden · Minuten genau · Umwandeln · in kleinen Schritten",
-  tool: "uhr", toolLabel: "🕒<br>Lernuhr",
+  tool: "uhr",
   hint: "Tipp: Kurzer Zeiger = Stunden, langer Zeiger = Minuten. Von Zahl zu Zahl sind es 5 Minuten.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die bei Größen mehr Zeit und mehr Struktur brauchen. Die Lernuhr ist als Werkzeug in der App jederzeit verfügbar."],

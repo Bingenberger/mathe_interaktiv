@@ -5,7 +5,7 @@ const HEFT = {
   id: "heft4f", nr: "4 F", version: 1,
   title: "Hundertertafel",
   sub: "Zeilen, Spalten, Nachbarn, Ausschnitte und Wege · in kleinen Schritten",
-  tool: "ht", toolLabel: "🔢<br>Tafel",
+  tool: ["ht", "ze"],
   hint: "Tipp: Öffne die Hundertertafel (Knopf unten rechts) und schau nach.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Rechnen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede neue Aufgabenart beginnt mit einem gelösten Beispiel, danach werden die Hilfen schrittweise weniger. Material bleibt jederzeit erlaubt (Knopf „Tafel“: Hundertertafel mit Spielstein)."],

@@ -520,6 +520,54 @@ table.h100.mini td{width:38px;height:30px;font-size:16px}table.h100 td.leer{bord
 .gt.drei{gap:6px;padding:4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='50,3 13,78 87,78' fill='%23fdf3e6' stroke='%23333' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat;background-size:100% 100%}
 .gt.drei .gc{margin:0}.gt.drei .gc.ci{border-radius:50%;width:46px;height:46px;justify-self:center}
 @media (max-width:700px){.gt.drei .gc.ci{width:36px;height:36px}}
+/* Material-Auswahl (Knopf unten rechts) */
+#tool{max-height:calc(100vh - 96px);overflow:auto;width:min(480px,calc(100vw - 24px));box-sizing:border-box}
+#tool .ttabs{display:flex;flex-wrap:wrap;gap:4px;margin:-2px 0 10px}
+#tool .ttab{border:2px solid var(--line);background:#fff;border-radius:10px;padding:3px 8px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}
+#tool .ttab.on{background:var(--lila-d);border-color:var(--lila-d);color:#fff}
+#tool .thint{font-size:14px;color:var(--mute);margin:4px 0 6px}
+#tool .tmsg{min-height:20px;font-size:15px;color:var(--lila-d);font-weight:600;margin-top:6px}
+#tool .tbody svg{max-width:100%;height:auto}
+#tool .tpic{overflow-x:auto;max-width:100%}
+#tool .lbl{font-size:13px;color:var(--mute)}
+#tool .tpm{display:inline-flex;align-items:center;gap:4px;margin-right:8px}
+#tool .tpm .hbtn{min-height:34px;min-width:34px;padding:0 8px;justify-content:center}
+#tool .tpm b{min-width:24px;text-align:center;font-size:18px}
+#tool .tstt .sdots{grid-template-columns:repeat(5,10px)}#tool .tstt .sdots i{width:10px;height:10px}
+#tool .tstt .sthC{min-height:66px;align-items:flex-start}
+#tool .tbund{display:flex;gap:2px;justify-content:center;padding:3px 0;border-top:1px solid #ddd}
+#tool .tbund .hbtn{min-height:30px;padding:0 6px;font-size:13px}
+#tool .htt.big .hc{font-size:11px}
+#tool .tpg{align-self:center;font-size:16px}
+#tool .tpool{min-height:16px;margin-bottom:6px}
+#tool .tpool .sdots{grid-template-columns:repeat(10,12px)}
+#tool .tplates{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}
+#tool .tplate{min-width:74px;min-height:74px;border-radius:50%;border:3px solid #c9b48a;background:#fffaf0;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:10px}
+#tool .tplate.tgrp{border-radius:14px;border-style:dashed;border-color:#8a7fb0;background:#f6f3fb}
+#tool .tzktray{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+#tool .tzkrow{display:flex;gap:6px;min-height:62px;border:2px dashed var(--line);border-radius:12px;padding:6px;align-items:center}
+#tool .tzk{font:inherit;font-size:26px;font-weight:700;width:40px;height:50px;border:2px solid #333;border-radius:8px;background:#fff;cursor:pointer}
+#tool .tzk:disabled{opacity:.3;cursor:default}
+#tool .tgtray{min-height:44px;border:2px dashed var(--line);border-radius:12px;padding:6px}
+#tool .twl{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+#tool .twl .hbtn{min-height:36px;padding:2px 8px;font-size:14px}
+#tool .tcol i{display:inline-block;width:20px;height:20px;border-radius:4px}
+#tool .twbw{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+#tool .tplan{display:grid;grid-template-columns:repeat(3,46px);gap:3px}
+#tool .tplan button{height:46px;font:inherit;font-size:20px;font-weight:700;border:2px solid #8aa;background:#fff;border-radius:4px;cursor:pointer}
+#tool .tplan button.on{background:#c4dcf2;border-color:#2a4a6a}
+#tool .tviews{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;text-align:center;margin-top:6px}
+#tool .tkoe{display:flex;justify-content:center}
+#tool .tinfo{margin-top:8px;font-size:15px}#tool .tinfo summary{cursor:pointer;color:var(--lila-d)}
+#tool .tzuf{min-height:70px;display:flex;align-items:center;justify-content:center;margin:6px 0}
+#tool .tdie{font-size:64px;line-height:1}
+#tool .tcoin{display:inline-flex;width:76px;height:76px;border-radius:50%;background:#e8c860;border:3px solid #7a6a3a;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+#tool .ttal{border-collapse:collapse;margin-top:6px}#tool .ttal td,#tool .ttal th{padding:2px 10px;border-bottom:1px solid #e3e3e3;text-align:left}
+#trul{position:fixed;z-index:40;touch-action:none;cursor:grab;transform-origin:8px 15px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3))}
+#trul.drag{cursor:grabbing}#trul .lruler{margin-left:0!important}
+.matb.hand{cursor:default;background:#f6f3ea;border-color:#d8cfb8;color:#6b5d3e}.matb.hand:hover{background:#f6f3ea}
+#tool .tnz{min-height:34px;min-width:34px;padding:0 8px;justify-content:center}
+#tool .tsl{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}#tool .tsl input{flex:1}
 
 /* Fuchshefte (Forderhefte): oranges Farbschema */
 :root{--lila:#f0a868;--lila-d:#c25a12;--tip:#fdf0e4;--bg:#fbf6f1}
@@ -844,7 +892,7 @@ const HEFT = {
   id: "fu2heft05", nr: "5", klasse: 2, fuchs: "2", version: 1,
   title: "Alle Möglichkeiten und Zufall",
   sub: "Kombinieren, systematisch zählen und Wahrscheinlichkeiten vergleichen",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["wurf", "zk"],
   hint: "Hier geht es nicht um schnelles Rechnen, sondern ums Nachdenken, Entdecken und Erklären. Du darfst Fehler machen und neu anfangen.",
   notes: [
     ["Grundidee", "Die Kinder lösen kombinatorische Aufgaben zunächst handelnd oder zeichnerisch. Ziel ist der Übergang zum systematischen Vorgehen, mit dem sie begründen, dass sie alle Möglichkeiten gefunden haben. Im Bereich Zufall geht es um qualitative Vergleiche, nicht um Brüche."],
@@ -972,7 +1020,6 @@ const VERSION = HEFT.version || 1;
 const HNAME = HEFT.fuchs ? `Fuchsheft ${HEFT.nr}` : `Heft ${HEFT.nr}`;
 const HTITLE = `${HNAME} · ${HEFT.title}`;
 document.title = `${HTITLE} · interaktiv`;
-$("#toolBtn").innerHTML = HEFT.toolLabel || "🧮<br>Material";
 
 /* ---------------------------------------------------------- Kompilieren: jede Lücke bekommt einen festen Schlüssel */
 function parseLine(s) { const parts = []; const re = /\[([^\]]+)\]/g; let last = 0, m; while ((m = re.exec(s))) { if (m.index > last) parts.push({ t: s.slice(last, m.index) }); parts.push({ ans: m[1] }); last = re.lastIndex; } if (last < s.length) parts.push({ t: s.slice(last) }); return parts; }
@@ -2582,7 +2629,7 @@ function itemEl(it, tk) {
 function taskEl(tk, ti, pi) {
   const el = h("section", { class: "task" });
   el.append(h("div", { class: "thead" }, h("div", { class: `mk l${tk.lv}` }, String(ti + 1)), h("div", { class: "ttext" }, tk.txt || ""), tk.txt ? sayBtn(tk.txt) : null,
-    tk.mat ? h("button", { class: "matb", type: "button", title: "Material öffnen", onclick: openTool }, "🧮 Material") : null));
+    tk.mat === "hand" ? h("span", { class: "matb hand", title: "Diese Aufgabe machst du mit echtem Material." }, "✋ echtes Material") : tk.mat ? h("button", { class: "matb", type: "button", title: "Material öffnen", onclick: () => openTool(typeof tk.mat === "string" ? tk.mat : null) }, typeof tk.mat === "string" && TOOLDEF[tk.mat.split(":")[0]] ? `${TOOLDEF[tk.mat.split(":")[0]][0]} Material` : "🧮 Material") : null));
   if (tk.items) {
     const g = h("div", { class: "items" }); g.style.gridTemplateColumns = `repeat(${tk.cols || 3}, minmax(0, 1fr))`;
     tk.items.forEach(it => g.append(itemEl(it, tk)));
@@ -2969,90 +3016,511 @@ function teacher() {
       h("button", { class: "big", onclick: closeModal }, "Schließen"))));
 }
 
-/* ---------------------------------------------------------- Werkzeug (Knopf unten rechts) */
-function openTool() { $("#toolBtn").classList.add("hidden"); $("#tool").classList.remove("hidden"); drawTool(); }
+/* ---------------------------------------------------------- Material (Knopf unten rechts): je Heft eine passende Auswahl, HEFT.tool = "name" oder ["name", "name:variante", …] */
+const TOOLDEF = {
+  zf: ["🔴", "Plättchen und Zwanzigerfeld", "Plättchen"],
+  ze: ["🟨", "Zehner und Einer", "Zehner, Einer"],
+  hze: ["🟦", "Hunderter, Zehner und Einer", "H, Z, E"],
+  stt: ["🔢", "Stellentafel mit Plättchen", "Stellen­tafel"],
+  ht: ["💯", "Hundertertafel", "Hunderter­tafel"],
+  tb: ["📖", "Tausenderbuch", "Tausender­buch"],
+  rr: ["🧮", "Rechenrahmen", "Rechen­rahmen"],
+  pf: ["⚫", "Punktfeld mit Malwinkel", "Punktfeld"],
+  teil: ["🍽️", "Verteilen und Aufteilen", "Verteilen"],
+  zk: ["🃏", "Ziffernkarten", "Ziffern­karten"],
+  geld: ["💶", "Rechengeld", "Rechen­geld"],
+  waage: ["⚖️", "Balkenwaage", "Waage"],
+  uhr: ["🕒", "Lernuhr", "Lernuhr"],
+  lin: ["📏", "Lineal", "Lineal"],
+  geo: ["📌", "Geobrett", "Geobrett"],
+  karo: ["🟥", "Kästchen und Spiegel", "Spiegel"],
+  wb: ["🧊", "Würfel bauen", "Würfel bauen"],
+  koe: ["🔷", "Körper drehen und untersuchen", "Körper"],
+  wurf: ["🎲", "Zufall: Würfel, Münze, Glücksrad", "Zufall"],
+  netz: ["🟧", "Würfelnetze falten", "Würfel\u00adnetze"],
+};
+const TLIST = [].concat(HEFT.tool || "zf").map(x => { const [n, c = ""] = String(x).split(":"); return { n: TOOLDEF[n] ? n : "zf", c }; });
+let TCUR = 0;
+$("#toolBtn").innerHTML = HEFT.toolLabel || (TLIST.length > 1 ? "🧰<br>Material" : `${TOOLDEF[TLIST[0].n][0]}<br>${TOOLDEF[TLIST[0].n][2]}`);
+function openTool(x) {
+  if (typeof x === "string") { const [n, c = ""] = x.split(":"); let i = TLIST.findIndex(t => t.n === n && (!c || t.c === c)); if (i < 0 && TOOLDEF[n]) { TLIST.push({ n, c }); i = TLIST.length - 1; } if (i >= 0) TCUR = i; }
+  $("#toolBtn").classList.add("hidden"); $("#tool").classList.remove("hidden"); drawTool();
+}
 function closeTool() { $("#tool").classList.add("hidden"); $("#toolBtn").classList.remove("hidden"); }
-const toolHead = title => h("div", { class: "tt" }, h("span", {}, title), h("button", { class: "hbtn", onclick: closeTool }, "✕"));
-function drawTool() { ({ ze: drawToolZE, ht: drawToolHT, uhr: drawToolUhr }[HEFT.tool] || drawToolZF)(); }
-/* a) Plättchen + Zwanzigerfeld (Heft 1) */
-let TOOL = { cells: "_".repeat(20), rows: 2, show: false };
-function drawToolZF() {
+const TS = {};
+const tBtn = (txt, on, o = {}) => h("button", { class: "hbtn" + (o.pri ? " pri" : ""), type: "button", onclick: on, disabled: o.dis ? "disabled" : null, "aria-label": o.al || null }, txt);
+const tRow = (...k) => h("div", { class: "tb" }, ...k);
+const tHint = s => h("div", { class: "thint" }, s);
+const tCnt = (...k) => h("span", { class: "cnt" }, ...k);
+const tShow = (key, lab = "Zahl") => tBtn(TS[key].show ? `${lab} verstecken` : `${lab} zeigen`, () => { TS[key].show = !TS[key].show; drawTool(); });
+const tPM = (lab, val, on, lo, hi) => h("span", { class: "tpm" }, lab, " ", tBtn("−", () => on(val - 1), { dis: val <= lo, al: `${lab} weniger` }), h("b", {}, String(val)), tBtn("+", () => on(val + 1), { dis: val >= hi, al: `${lab} mehr` }));
+const tEuro = ct => HEFT.klasse >= 3 ? `${Math.floor(ct / 100)},${String(ct % 100).padStart(2, "0")} €` : ct >= 100 ? `${Math.floor(ct / 100)} €${ct % 100 ? ` ${ct % 100} ct` : ""}` : `${ct} ct`;
+const tUnits = (v, U) => { const p = []; let r = v; U.forEach(([u, f]) => { const q = Math.floor(r / f); r -= q * f; if (q) p.push(`${q} ${u}`); }); return p.join(" ") || `0 ${U[U.length - 1][0]}`; };
+const STTN = { ze: "Z E", hze: "H Z E", geld: "€ ct", m: "m cm mm", km: "km m", kg: "kg g" };
+const tVar = x => x.n === "stt" && STTN[x.c] ? ` (${STTN[x.c]})` : "";
+function drawTool() {
   const t = $("#tool"); t.innerHTML = "";
-  const f = h("div", { class: "field", role: "group", "aria-label": "Zwanzigerfeld zum Legen" });
-  [...TOOL.cells.slice(0, TOOL.rows * 10)].forEach((c, i) => {
-    const b = h("button", { class: `cell tap ${c === "_" ? "" : c}`, type: "button", "aria-label": `Feld ${i + 1}` }, c === "_" ? "" : h("i"));
-    b.addEventListener("click", () => { const nx = { "_": "r", r: "u", u: "_" }[c]; TOOL.cells = TOOL.cells.slice(0, i) + nx + TOOL.cells.slice(i + 1); drawTool(); });
-    f.append(b);
+  const cur = TLIST[TCUR] || TLIST[0], d = TOOLDEF[cur.n];
+  t.append(h("div", { class: "tt" }, h("span", {}, `${d[0]} ${d[1]}${tVar(cur)}`), h("button", { class: "hbtn", type: "button", "aria-label": "Material schließen", onclick: closeTool }, "✕")));
+  if (TLIST.length > 1) t.append(h("div", { class: "ttabs", role: "tablist" }, TLIST.map((x, i) => h("button", { class: "ttab" + (i === TCUR ? " on" : ""), type: "button", role: "tab", "aria-selected": String(i === TCUR), onclick: () => { TCUR = i; drawTool(); } }, `${TOOLDEF[x.n][0]} ${TOOLDEF[x.n][2]}${tVar(x)}`))));
+  const b = h("div", { class: "tbody t-" + cur.n }), ap = b.append.bind(b); b.append = (...k) => ap(...k.flat().filter(x => x != null && x !== false)); t.append(b);
+  TOOLFN[cur.n](b, cur.c);
+  if (cur.n === "lin") rulerOn(); else rulerOff();
+}
+
+/* a) Plättchen + Zwanzigerfeld */
+TS.zf = { cells: "_".repeat(20), rows: 2, show: false };
+function toolZF(b) {
+  const T = TS.zf, f = h("div", { class: "field", role: "group", "aria-label": "Zwanzigerfeld zum Legen" });
+  [...T.cells.slice(0, T.rows * 10)].forEach((c, i) => {
+    f.append(h("button", { class: `cell tap ${c === "_" ? "" : c}`, type: "button", "aria-label": `Feld ${i + 1}`, onclick: () => { T.cells = T.cells.slice(0, i) + { "_": "r", r: "u", u: "_" }[c] + T.cells.slice(i + 1); drawTool(); } }, c === "_" ? "" : h("i")));
   });
-  const cnt = [...TOOL.cells.slice(0, TOOL.rows * 10)];
-  const r = cnt.filter(x => x === "r").length, u = cnt.filter(x => x === "u").length;
-  t.append(toolHead("Plättchen legen"),
-    h("div", { style: "font-size:14px;color:var(--mute);margin-bottom:6px" }, "Tippe: leer → rot → blau → leer"),
-    f,
-    h("div", { class: "tb" },
-      h("button", { class: "hbtn", onclick: () => { TOOL.rows = TOOL.rows === 2 ? 1 : 2; drawTool(); } }, TOOL.rows === 2 ? "Zehnerfeld" : "Zwanzigerfeld"),
-      h("button", { class: "hbtn", onclick: () => { TOOL.cells = TOOL.cells.replace(/[ru]/g, m => m === "r" ? "u" : "r"); drawTool(); } }, "Umdrehen"),
-      h("button", { class: "hbtn", onclick: () => { TOOL.cells = "_".repeat(20); drawTool(); } }, "Leeren"),
-      h("button", { class: "hbtn", onclick: () => { TOOL.show = !TOOL.show; drawTool(); } }, TOOL.show ? "Zahl verstecken" : "Zahl zeigen"),
-      TOOL.show ? h("span", { class: "cnt" }, h("span", { style: "color:var(--red)" }, r), " + ", h("span", { style: "color:var(--blue)" }, u), " = ", r + u) : null));
+  const cnt = [...T.cells.slice(0, T.rows * 10)], r = cnt.filter(x => x === "r").length, u = cnt.filter(x => x === "u").length;
+  b.append(tHint("Tippe: leer → rot → blau → leer"), f,
+    tRow(tBtn(T.rows === 2 ? "Zehnerfeld" : "Zwanzigerfeld", () => { T.rows = T.rows === 2 ? 1 : 2; drawTool(); }),
+      tBtn("Umdrehen", () => { T.cells = T.cells.replace(/[ru]/g, m => m === "r" ? "u" : "r"); drawTool(); }),
+      tBtn("Leeren", () => { T.cells = "_".repeat(20); drawTool(); }), tShow("zf"),
+      T.show ? tCnt(h("span", { style: "color:var(--red)" }, r), " + ", h("span", { style: "color:var(--blue)" }, u), " = ", r + u) : null));
 }
-/* b) Zehner und Einer: Zehnerstreifen/Gläser und Einzelne, mit Bündeln und Entbündeln */
-let TZ = { z: 0, e: 0, show: false, rep: "str", msg: "" };
-function drawToolZE() {
-  const t = $("#tool"); t.innerHTML = "";
-  const set = (z, e, msg = "") => { TZ.z = Math.max(0, Math.min(10, z)); TZ.e = Math.max(0, Math.min(30, e)); TZ.msg = msg; drawTool(); };
-  const zc = h("div", { class: "tzz" }, h("div", { class: "lbl" }, TZ.rep === "str" ? "Zehner (Streifen antippen = weg)" : "Zehner (Glas antippen = weg)"));
-  if (TZ.rep === "str") {
+/* b) Zehner und Einer (Klasse 2): Zehnerstreifen oder Gläser und Einzelne, mit Bündeln und Entbündeln */
+TS.ze = { z: 0, e: 0, show: false, rep: "str", msg: "" };
+function toolZE(b) {
+  const T = TS.ze, set = (z, e, msg = "") => { T.z = Math.max(0, Math.min(10, z)); T.e = Math.max(0, Math.min(30, e)); T.msg = msg; drawTool(); };
+  const zc = h("div", { class: "tzz" }, h("div", { class: "lbl" }, T.rep === "str" ? "Zehner (Streifen antippen = weg)" : "Zehner (Glas antippen = weg)"));
+  if (T.rep === "str") {
     const stk = h("div", { class: "strips sm" });
-    for (let i = 0; i < TZ.z; i++) stk.append(h("button", { class: "strip s-g tap" + (i === 4 && TZ.z > 5 ? " gap" : ""), type: "button", "aria-label": "Zehnerstreifen wegnehmen", onclick: () => set(TZ.z - 1, TZ.e) }, Array.from({ length: 10 }, () => h("i"))));
+    for (let i = 0; i < T.z; i++) stk.append(h("button", { class: "strip s-g tap" + (i === 4 && T.z > 5 ? " gap" : ""), type: "button", "aria-label": "Zehnerstreifen wegnehmen", onclick: () => set(T.z - 1, T.e) }, Array.from({ length: 10 }, () => h("i"))));
     zc.append(stk);
-  } else if (TZ.z) zc.append(jarSVG(TZ.z, 0, [], () => set(TZ.z - 1, TZ.e)));
-  const ec = h("div", { class: "tze" }, h("div", { class: "lbl" }, "Einer (antippen = weg)"));
-  const dots = h("div", { class: "dots" });
-  for (let i = 0; i < TZ.e; i++) dots.append(h("button", { class: "dot", type: "button", "aria-label": "Einer wegnehmen", onclick: () => set(TZ.z, TZ.e - 1) }));
+  } else if (T.z) zc.append(jarSVG(T.z, 0, [], () => set(T.z - 1, T.e)));
+  const ec = h("div", { class: "tze" }, h("div", { class: "lbl" }, "Einer (antippen = weg)")), dots = h("div", { class: "dots" });
+  for (let i = 0; i < T.e; i++) dots.append(h("button", { class: "dot", type: "button", "aria-label": "Einer wegnehmen", onclick: () => set(T.z, T.e - 1) }));
   ec.append(dots);
-  const B = (txt, on, dis, pri) => h("button", { class: "hbtn" + (pri ? " pri" : ""), type: "button", onclick: on, disabled: dis ? "disabled" : null }, txt);
-  t.append(toolHead("Zehner und Einer legen"),
-    h("div", { class: "tz" }, zc, ec),
-    h("div", { class: "tb" },
-      B("+ Zehner", () => set(TZ.z + 1, TZ.e), TZ.z >= 10), B("+ Einer", () => set(TZ.z, TZ.e + 1), TZ.e >= 30),
-      B("Bündeln: 10 Einer → 1 Zehner", () => set(TZ.z + 1, TZ.e - 10, "10 Einer sind 1 Zehner!"), TZ.e < 10 || TZ.z >= 10, TZ.e >= 10 && TZ.z < 10),
-      B("1 Zehner → 10 Einer", () => set(TZ.z - 1, TZ.e + 10, "1 Zehner sind 10 Einer."), TZ.z < 1 || TZ.e > 20)),
-    h("div", { class: "tb" },
-      B(TZ.rep === "str" ? "Gläser zeigen" : "Streifen zeigen", () => { TZ.rep = TZ.rep === "str" ? "jar" : "str"; drawTool(); }),
-      B("Leeren", () => set(0, 0)),
-      B(TZ.show ? "Zahl verstecken" : "Zahl zeigen", () => { TZ.show = !TZ.show; drawTool(); }),
-      TZ.show ? h("span", { class: "cnt", style: "display:inline-flex;align-items:center;gap:8px", html: `${zeStatic(TZ.z, TZ.e)} → ${10 * TZ.z + TZ.e}` }) : null),
-    h("div", { class: "tmsg" }, TZ.msg || (TZ.e >= 10 ? "Du hast 10 Einer oder mehr. Du kannst bündeln!" : "")));
+  b.append(h("div", { class: "tz" }, zc, ec),
+    tRow(tBtn("+ Zehner", () => set(T.z + 1, T.e), { dis: T.z >= 10 }), tBtn("+ Einer", () => set(T.z, T.e + 1), { dis: T.e >= 30 }),
+      tBtn("Bündeln: 10 Einer → 1 Zehner", () => set(T.z + 1, T.e - 10, "10 Einer sind 1 Zehner!"), { dis: T.e < 10 || T.z >= 10, pri: T.e >= 10 && T.z < 10 }),
+      tBtn("1 Zehner → 10 Einer", () => set(T.z - 1, T.e + 10, "1 Zehner sind 10 Einer."), { dis: T.z < 1 || T.e > 20 })),
+    tRow(tBtn(T.rep === "str" ? "Gläser zeigen" : "Streifen zeigen", () => { T.rep = T.rep === "str" ? "jar" : "str"; drawTool(); }), tBtn("Leeren", () => set(0, 0)), tShow("ze"),
+      T.show ? h("span", { class: "cnt", style: "display:inline-flex;align-items:center;gap:8px", html: `${zeStatic(T.z, T.e)} → ${10 * T.z + T.e}` }) : null),
+    h("div", { class: "tmsg" }, T.msg || (T.e >= 10 ? "Du hast 10 Einer oder mehr. Du kannst bündeln!" : "")));
 }
-
-/* c) Hundertertafel mit Spielstein: Feld antippen = Stein setzen, Pfeile = gehen */
-let TH = { pos: null, trail: [], hide: false };
-function drawToolHT() {
-  const t = $("#tool"); t.innerHTML = "";
-  const g = h("div", { class: "htt" });
-  for (let n = 1; n <= 100; n++) {
-    const on = TH.pos === n, tr = TH.trail.includes(n);
-    g.append(h("button", { class: "hc" + (on ? " on" : tr ? " tr" : "") + (n % 10 === 5 ? " c5" : "") + (n > 40 && n <= 50 ? " r5" : ""), type: "button", "aria-label": String(n), onclick: () => { TH.pos = n; TH.trail = [n]; drawTool(); } }, TH.hide && !on && !tr ? "" : String(n)));
+/* c) Hunderterplatten, Zehnerstangen, Einerwürfel (Zahlenraum bis 1000) */
+TS.hze = { h: 0, z: 0, e: 0, show: false, msg: "" };
+function toolHZE(b) {
+  const T = TS.hze, set = (x, z, e, msg = "") => { T.h = Math.max(0, Math.min(10, x)); T.z = Math.max(0, Math.min(30, z)); T.e = Math.max(0, Math.min(30, e)); T.msg = msg; drawTool(); };
+  const n = 100 * T.h + 10 * T.z + T.e;
+  b.append(tHint("Tippe eine Platte, Stange oder einen Würfel an: Er kommt weg."),
+    h("div", { class: "tpic" }, zebSVG(T.z, T.e, 0, 0, 0, 0, it => it.t === "h" ? set(T.h - 1, T.z, T.e) : it.t === "z" ? set(T.h, T.z - 1, T.e) : set(T.h, T.z, T.e - 1), T.h)),
+    tRow(tBtn("+ Hunderter", () => set(T.h + 1, T.z, T.e), { dis: T.h >= 10 }), tBtn("+ Zehner", () => set(T.h, T.z + 1, T.e), { dis: T.z >= 30 }), tBtn("+ Einer", () => set(T.h, T.z, T.e + 1), { dis: T.e >= 30 })),
+    tRow(tBtn("10 Einer → 1 Zehner", () => set(T.h, T.z + 1, T.e - 10, "10 Einer sind 1 Zehner."), { dis: T.e < 10 || T.z >= 30, pri: T.e >= 10 }),
+      tBtn("10 Zehner → 1 Hunderter", () => set(T.h + 1, T.z - 10, T.e, "10 Zehner sind 1 Hunderter."), { dis: T.z < 10 || T.h >= 10, pri: T.z >= 10 }),
+      tBtn("1 Zehner → 10 Einer", () => set(T.h, T.z - 1, T.e + 10, "1 Zehner sind 10 Einer."), { dis: T.z < 1 || T.e > 20 }),
+      tBtn("1 Hunderter → 10 Zehner", () => set(T.h - 1, T.z + 10, T.e, "1 Hunderter sind 10 Zehner."), { dis: T.h < 1 || T.z > 20 })),
+    tRow(tBtn("Leeren", () => set(0, 0, 0)), tShow("hze"),
+      T.show ? h("span", { class: "cnt", style: "display:inline-flex;align-items:center;gap:8px", html: `<table class="ze"><tr><th>H</th><th>Z</th><th>E</th></tr><tr><td>${T.h}</td><td>${T.z}</td><td>${T.e}</td></tr></table> → ${n}` }) : null),
+    h("div", { class: "tmsg" }, T.msg || (T.e >= 10 || T.z >= 10 ? "Du kannst bündeln!" : "")));
+}
+/* d) Stellentafel mit Plättchen, auch für Größen; Bündeln und Entbündeln */
+const STTP = {
+  "": () => HEFT.klasse >= 3 ? [["T", 1000], ["H", 100], ["Z", 10], ["E", 1]] : [["H", 100], ["Z", 10], ["E", 1]],
+  ze: () => [["Z", 10], ["E", 1]], hze: () => [["H", 100], ["Z", 10], ["E", 1]],
+  geld: () => [["10 €", 1000], ["1 €", 100], ["10 ct", 10], ["1 ct", 1]],
+  m: () => [["m", 1000], ["10 cm", 100], ["1 cm", 10], ["mm", 1]],
+  km: () => [["km", 1000], ["100 m", 100], ["10 m", 10], ["1 m", 1]],
+  kg: () => [["kg", 1000], ["100 g", 100], ["10 g", 10], ["1 g", 1]],
+};
+const sttFmt = (c, v) => c === "geld" ? tEuro(v) : c === "m" ? `${tUnits(v, [["m", 1000], ["cm", 10], ["mm", 1]])} = ${v} mm` : c === "km" ? `${tUnits(v, [["km", 1000], ["m", 1]])} = ${v} m` : c === "kg" ? `${tUnits(v, [["kg", 1000], ["g", 1]])} = ${v} g` : String(v);
+TS.stt = { show: false, msg: "" };
+function toolSTT(b, c) {
+  const C = (STTP[c] || STTP[""])(), T = TS.stt, k = "d" + c, d = T[k] || (T[k] = C.map(() => 0)), M = 25;
+  const g = h("div", { class: "sthT tstt", style: `grid-template-columns:repeat(${C.length},minmax(58px,1fr))` });
+  const set = (msg = "") => { T.msg = msg; drawTool(); };
+  C.forEach(([l]) => g.append(h("div", { class: "sthH" }, l)));
+  C.forEach(([l], i) => g.append(h("button", { class: "sthC tap", type: "button", "aria-label": `${l}: ${d[i]} Plättchen, antippen für eins mehr`, onclick: () => { if (d[i] < M) d[i]++; set(); } }, dotsBox(d[i], "#c0392b"))));
+  C.forEach(([l], i) => g.append(h("button", { class: "sthM", type: "button", "aria-label": `${l}: eins weniger`, onclick: () => { d[i] = Math.max(0, d[i] - 1); set(); } }, "−")));
+  C.forEach(([l], i) => g.append(h("div", { class: "tbund" },
+    i > 0 ? h("button", { class: "hbtn" + (d[i] >= 10 ? " pri" : ""), type: "button", disabled: d[i] < 10 || d[i - 1] >= M ? "disabled" : null, title: "10 Plättchen bündeln: 1 Plättchen eine Spalte weiter links", onclick: () => { d[i] -= 10; d[i - 1]++; set(`10 Plättchen bei ${l} sind 1 Plättchen bei ${C[i - 1][0]}.`); } }, "⬅ 10") : null,
+    i < C.length - 1 ? h("button", { class: "hbtn", type: "button", disabled: d[i] < 1 || d[i + 1] > M - 10 ? "disabled" : null, title: "1 Plättchen entbündeln: 10 Plättchen eine Spalte weiter rechts", onclick: () => { d[i]--; d[i + 1] += 10; set(`1 Plättchen bei ${l} sind 10 Plättchen bei ${C[i + 1][0]}.`); } }, "1 ➡") : null)));
+  const v = C.reduce((a, [, f], i) => a + f * d[i], 0);
+  b.append(tHint("Tippe in eine Spalte: ein Plättchen mehr. „−“ nimmt eins weg. „⬅ 10“ bündelt, „1 ➡“ entbündelt."), h("div", { class: "tpic" }, g),
+    tRow(tBtn("Leeren", () => { d.fill(0); set(); }), tShow("stt"), T.show ? tCnt(sttFmt(c, v)) : null),
+    h("div", { class: "tmsg" }, T.msg || (d.some(x => x >= 10) ? "In einer Spalte liegen 10 oder mehr Plättchen. Du kannst bündeln!" : "")));
+}
+/* e) Hundertertafel / Tausenderbuch mit Spielstein */
+TS.ht = { pos: null, trail: [], hide: false, base: 0 };
+function toolHT(b, big) {
+  const T = TS.ht, max = big ? 1000 : 100;
+  if (!big && T.base) { T.base = 0; if (T.pos > 100) { T.pos = null; T.trail = []; } }
+  const g = h("div", { class: "htt" + (big ? " big" : "") });
+  for (let k = 1; k <= 100; k++) { const n = T.base + k, on = T.pos === n, tr = T.trail.includes(n);
+    g.append(h("button", { class: "hc" + (on ? " on" : tr ? " tr" : "") + (k % 10 === 5 ? " c5" : "") + (k > 40 && k <= 50 ? " r5" : ""), type: "button", "aria-label": String(n), onclick: () => { T.pos = n; T.trail = [n]; drawTool(); } }, T.hide && !on && !tr ? "" : String(n))); }
+  const go = d => { if (!T.pos) return; const n = T.pos + d; if (n < 1 || n > max) return; T.pos = n; T.trail.push(n); T.base = Math.floor((n - 1) / 100) * 100; drawTool(); };
+  const page = d => { T.base = Math.max(0, Math.min(900, T.base + d)); drawTool(); };
+  b.append(tHint("Tippe ein Feld an: Dort steht dein Spielstein. Dann gehe mit den Pfeilen."),
+    big ? tRow(tBtn("◀ Seite", () => page(-100), { dis: !T.base }), h("b", { class: "tpg" }, `${T.base + 1} bis ${T.base + 100}`), tBtn("Seite ▶", () => page(100), { dis: T.base >= 900 })) : null,
+    g, tRow([["←", -1], ["→", 1], ["↑", -10], ["↓", 10], ...(big ? [["− 100", -100], ["+ 100", 100]] : [])].map(([a, d]) => tBtn(a, () => go(d), { dis: !T.pos })),
+      tBtn(T.hide ? "Zahlen zeigen" : "Zahlen verdecken", () => { T.hide = !T.hide; drawTool(); }), tBtn("Leeren", () => { T.pos = null; T.trail = []; drawTool(); }), T.pos ? tCnt(String(T.pos)) : null));
+}
+/* f) Rechenrahmen (Zwanziger- oder Hunderterrahmen) */
+TS.rr = { c: Array(10).fill(0), rows: 10, show: false };
+function toolRR(b) {
+  const T = TS.rr, rows = T.rows, W = 300, RH = 22, H = rows * RH + 10, R = 8.5, D = 17.4, X0 = 22, X1 = W - 22;
+  const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, width: W, class: "trr", role: "group", "aria-label": "Rechenrahmen: Kugel antippen schiebt bis dorthin" });
+  svg.append(sv("rect", { x: 2, y: 1, width: 10, height: H - 2, rx: 3, fill: "#c9a46a", stroke: "#8a6a3a" }), sv("rect", { x: W - 12, y: 1, width: 10, height: H - 2, rx: 3, fill: "#c9a46a", stroke: "#8a6a3a" }));
+  for (let r = 0; r < rows; r++) {
+    const y = 5 + r * RH + RH / 2;
+    svg.append(sv("line", { x1: 12, y1: y, x2: W - 12, y2: y, stroke: "#9a8a70", "stroke-width": 1.4 }));
+    for (let i = 0; i < 10; i++) {
+      const left = i < T.c[r], x = left ? X0 + i * D : X1 - (9 - i) * D, blue = (i < 5) !== (r >= 5);
+      const g = sv("g", { class: "rb tap" });
+      g.append(sv("circle", { cx: x, cy: y, r: R, fill: blue ? "#3f5f9f" : "#e0b43c", stroke: "#333", "stroke-width": 1.2 }), sv("circle", { cx: x - 2.6, cy: y - 2.6, r: 2.2, fill: "#fff", opacity: .45 }));
+      g.addEventListener("click", () => { T.c[r] = i < T.c[r] ? i : i + 1; drawTool(); });
+      svg.append(g);
+    }
   }
-  const go = d => { if (!TH.pos) return; const n = TH.pos + d; if (n < 1 || n > 100) return; TH.pos = n; TH.trail.push(n); drawTool(); };
-  t.append(toolHead("Hundertertafel"),
-    h("div", { style: "font-size:14px;color:var(--mute);margin-bottom:6px" }, "Tippe ein Feld an: Dort steht dein Spielstein. Dann gehe mit den Pfeilen."), g,
-    h("div", { class: "tb" }, [["←", -1], ["→", 1], ["↑", -10], ["↓", 10]].map(([a, d]) => h("button", { class: "hbtn", type: "button", onclick: () => go(d), disabled: TH.pos ? null : "disabled" }, a)),
-      h("button", { class: "hbtn", type: "button", onclick: () => { TH.hide = !TH.hide; drawTool(); } }, TH.hide ? "Zahlen zeigen" : "Zahlen verdecken"),
-      h("button", { class: "hbtn", type: "button", onclick: () => { TH.pos = null; TH.trail = []; drawTool(); } }, "Leeren"),
-      TH.pos ? h("span", { class: "cnt" }, String(TH.pos)) : null));
+  const n = T.c.slice(0, rows).reduce((a, x) => a + x, 0);
+  b.append(tHint("Tippe eine Kugel an: Sie rutscht mit allen Kugeln davor nach links. Gezählt wird links."), svg,
+    tRow(tBtn(rows === 10 ? "Zwanzigerrahmen" : "Hunderterrahmen", () => { T.rows = rows === 10 ? 2 : 10; for (let r = T.rows; r < 10; r++) T.c[r] = 0; drawTool(); }),
+      tBtn("Leeren", () => { T.c.fill(0); drawTool(); }), tShow("rr"), T.show ? tCnt(String(n)) : null));
 }
-
-/* d) Lernuhr */
-let TU = { h: 3, m: 0, hand: "m" };
-function drawToolUhr() {
-  const t = $("#tool"); t.innerHTML = "";
-  const set = n => { if (TU.hand === "h") TU.h = n; else { const nm = (n % 12) * 5; if (TU.m >= 45 && nm <= 15) TU.h = TU.h % 12 + 1; if (TU.m <= 15 && nm >= 45 && TU.m !== nm) TU.h = (TU.h + 10) % 12 + 1; TU.m = nm; } drawTool(); };
-  t.append(toolHead("Lernuhr"), clockSVG(TU.h, TU.m, { size: 200, onNum: set, min: true }),
-    h("div", { class: "tb" }, h("button", { class: "hbtn" + (TU.hand === "h" ? " pri" : ""), onclick: () => { TU.hand = "h"; drawTool(); } }, "kleiner Zeiger"), h("button", { class: "hbtn" + (TU.hand === "m" ? " pri" : ""), onclick: () => { TU.hand = "m"; drawTool(); } }, "großer Zeiger"),
-      h("span", { class: "cnt" }, `${TU.h}.${String(TU.m).padStart(2, "0")} Uhr`)));
+/* g) Hunderterpunktfeld mit Malwinkel, Zerlegen und Tauschaufgabe */
+TS.pf = { r: 0, c: 0, s: 0, show: false };
+function toolPF(b) {
+  const T = TS.pf, G = 22, P = 16, X = i => P + i * G + (i >= 5 ? 6 : 0) + G / 2, B = i => i ? X(i - 1) + G / 2 + (i === 5 ? 3 : 0) : P, W = X(9) + G / 2 + P;
+  const svg = sv("svg", { viewBox: `0 0 ${W} ${W}`, width: W, class: "tpf", role: "group", "aria-label": "Hunderterpunktfeld: Punkt antippen legt den Malwinkel an" });
+  for (let r = 0; r < 10; r++) for (let c = 0; c < 10; c++) {
+    const inn = r < T.r && c < T.c, two = inn && T.s && r >= T.s;
+    const g = sv("g", { class: "tap" });
+    g.append(sv("rect", { x: X(c) - G / 2, y: X(r) - G / 2, width: G, height: G, fill: "transparent" }), sv("circle", { cx: X(c), cy: X(r), r: 7.5, fill: inn ? (two ? "#3f72af" : "#c0392b") : "#cfd3d6" }));
+    g.addEventListener("click", () => { T.r = r + 1; T.c = c + 1; if (T.s >= T.r) T.s = 0; drawTool(); });
+    svg.append(g);
+  }
+  if (T.r) {
+    const xe = B(T.c), ye = B(T.r);
+    svg.append(sv("path", { d: `M${xe} 3 V${ye} H3`, fill: "none", stroke: "#333", "stroke-width": 5, "stroke-linejoin": "round", "pointer-events": "none" }));
+    if (T.s) svg.append(sv("line", { x1: 3, y1: B(T.s), x2: xe, y2: B(T.s), stroke: "#333", "stroke-width": 2.5, "stroke-dasharray": "6 4", "pointer-events": "none" }));
+  }
+  const p = T.r * T.c, txt = !T.r ? "" : T.s ? `${T.s} · ${T.c} + ${T.r - T.s} · ${T.c} = ${T.s * T.c} + ${(T.r - T.s) * T.c} = ${p}` : `${T.r} · ${T.c} = ${p}`;
+  b.append(tHint("Tippe einen Punkt an: Der Malwinkel zeigt so viele Reihen mit je so vielen Punkten."), svg,
+    tRow(tBtn("Tauschaufgabe", () => { [T.r, T.c] = [T.c, T.r]; T.s = 0; drawTool(); }, { dis: !T.r }),
+      T.s ? null : tBtn("✂ Zerlegen", () => { T.s = T.r > 5 ? 5 : Math.floor(T.r / 2); drawTool(); }, { dis: T.r < 2 }),
+      T.s ? tBtn("Linie ↑", () => { T.s--; drawTool(); }, { dis: T.s <= 1 }) : null, T.s ? tBtn("Linie ↓", () => { T.s++; drawTool(); }, { dis: T.s >= T.r - 1 }) : null,
+      T.s ? tBtn("nicht zerlegen", () => { T.s = 0; drawTool(); }) : null,
+      tBtn("Leeren", () => { T.r = T.c = T.s = 0; drawTool(); })),
+    tRow(tShow("pf", "Aufgabe"), T.show && T.r ? tCnt(txt) : null));
 }
+/* h) Verteilen (auf Teller) und Aufteilen (in Gruppen), mit Rest */
+TS.teil = { n: 12, k: 3, mode: "ver", pl: [0, 0, 0], pool: 12, show: false, msg: "" };
+const teilReset = () => { const T = TS.teil; T.pool = T.n; T.pl = T.mode === "ver" ? Array(T.k).fill(0) : []; T.msg = ""; };
+function toolTeil(b) {
+  const T = TS.teil, ver = T.mode === "ver";
+  const plates = h("div", { class: "tplates" }, T.pl.map((v, i) => h("button", { class: ver ? "tplate" : "tplate tgrp", type: "button", "aria-label": ver ? `Teller ${i + 1}: ${v} Plättchen, antippen legt eins dazu` : `Gruppe ${i + 1}, antippen löst sie auf`,
+    onclick: () => { if (ver) { if (T.pool) { T.pl[i]++; T.pool--; T.msg = ""; } else T.msg = "Es liegen keine Plättchen mehr bereit."; } else { T.pool += v; T.pl.splice(i, 1); T.msg = ""; } drawTool(); } }, dotsBox(v, "#c0392b"))));
+  if (!ver && !T.pl.length) plates.append(h("span", { class: "thint" }, `Noch keine Gruppe. Tippe auf „Gruppe mit ${T.k} bilden“.`));
+  const one = () => { if (ver) { if (T.pool >= T.k) { T.pl = T.pl.map(x => x + 1); T.pool -= T.k; T.msg = ""; } else T.msg = T.pool ? `Es sind nur noch ${T.pool} übrig. Das reicht nicht für jeden Teller: Das ist der Rest.` : "Alles verteilt!"; }
+    else { if (T.pool >= T.k) { T.pl.push(T.k); T.pool -= T.k; T.msg = ""; } else T.msg = T.pool ? `Es sind nur noch ${T.pool} übrig. Das reicht nicht für eine ganze Gruppe: Das ist der Rest.` : "Alles aufgeteilt!"; } drawTool(); };
+  const fair = T.pl.length && T.pl.every(x => x === T.pl[0]), done = T.pool < T.k || (ver && !T.pool);
+  const res = !T.show ? null : !done ? "Noch nicht fertig." : ver && !fair ? "Nicht gerecht: Die Teller haben verschieden viele." : `${T.n} : ${T.k} = ${ver ? T.pl[0] : T.pl.length}${T.pool ? ` Rest ${T.pool}` : ""}`;
+  b.append(tRow(tBtn("Verteilen", () => { T.mode = "ver"; teilReset(); drawTool(); }, { pri: ver }), tBtn("Aufteilen", () => { T.mode = "auf"; teilReset(); drawTool(); }, { pri: !ver })),
+    tRow(tPM("Plättchen:", T.n, v => { T.n = v; teilReset(); drawTool(); }, 1, 60), tPM(ver ? "Teller:" : "je Gruppe:", T.k, v => { T.k = v; teilReset(); drawTool(); }, 1, 10)),
+    h("div", { class: "lbl" }, `Bereit: ${T.pool}`), h("div", { class: "tpool" }, dotsBox(T.pool, "#c0392b")),
+    tHint(ver ? "Tippe einen Teller an: ein Plättchen kommt darauf. Oder: „Jedem eins“." : `Tippe auf „Gruppe mit ${T.k} bilden“. Eine Gruppe antippen löst sie wieder auf.`), plates,
+    tRow(tBtn(ver ? "Jedem eins" : `Gruppe mit ${T.k} bilden`, one, { pri: true }), tBtn("Neu", () => { teilReset(); drawTool(); }), tShow("teil", "Aufgabe"), res ? tCnt(res) : null),
+    h("div", { class: "tmsg" }, T.msg));
+}
+/* i) Ziffernkarten: Zahlen legen und gefundene Zahlen merken */
+TS.zk = { row: [], list: [], multi: false, msg: "" };
+function toolZK(b) {
+  const T = TS.zk, num = T.row.join(""), bad = T.row.length > 1 && T.row[0] === 0;
+  const tray = h("div", { class: "tzktray" }, range(0, 9).map(d => h("button", { class: "tzk", type: "button", disabled: (!T.multi && T.row.includes(d)) || T.row.length >= 4 ? "disabled" : null, "aria-label": `Karte ${d} legen`, onclick: () => { T.row.push(d); T.msg = ""; drawTool(); } }, String(d))));
+  const row = h("div", { class: "tzkrow" }, T.row.length ? T.row.map((d, i) => h("button", { class: "tzk", type: "button", "aria-label": `Karte ${d} zurücklegen`, onclick: () => { T.row.splice(i, 1); drawTool(); } }, String(d))) : h("span", { class: "thint" }, "Tippe Karten an, um eine Zahl zu legen."));
+  b.append(tray, row, tRow(tBtn("Zahl merken", () => { const n = +num; if (T.list.includes(n)) T.msg = `${n} hast du schon.`; else { T.list.push(n); T.list.sort((a, c) => a - c); T.msg = ""; } drawTool(); }, { dis: !T.row.length || bad, pri: T.row.length && !bad }),
+    tBtn("Karten zurück", () => { T.row = []; drawTool(); }), tBtn(T.multi ? "Jede Karte nur einmal" : "Karten mehrfach", () => { T.multi = !T.multi; T.row = []; drawTool(); })),
+    h("div", { class: "tmsg" }, bad ? "Eine Zahl fängt nicht mit 0 an." : T.msg),
+    h("div", {}, h("b", {}, `Gemerkt (${T.list.length}): `), T.list.join(", ") || "–", " ", T.list.length ? tBtn("Liste leeren", () => { T.list = []; drawTool(); }) : null));
+}
+/* j) Rechengeld mit Wechseln und Bündeln */
+const GVALS = [10000, 5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5, 2, 1];
+const GWECHSEL = { 10000: [5000, 5000], 5000: [2000, 2000, 1000], 2000: [1000, 1000], 1000: [500, 500], 500: [200, 200, 100], 200: [100, 100], 100: [50, 50], 50: [20, 20, 10], 20: [10, 10], 10: [5, 5], 5: [2, 2, 1], 2: [1, 1] };
+TS.geld = { v: [], mode: "weg", show: false, msg: "" };
+function toolGeld(b) {
+  const T = TS.geld, sum = T.v.reduce((a, x) => a + x, 0), srt = () => T.v.sort((a, c) => c - a);
+  const tap = i => { const v = T.v[i];
+    if (T.mode === "weg") { T.v.splice(i, 1); T.msg = ""; }
+    else if (!GWECHSEL[v]) T.msg = "1 ct kann man nicht wechseln.";
+    else if (T.v.length + GWECHSEL[v].length - 1 > 60) T.msg = "Das sind zu viele Stücke.";
+    else { T.v.splice(i, 1, ...GWECHSEL[v]); T.msg = `${GLAB(v)} = ${GWECHSEL[v].map(GLAB).join(" + ")}`; }
+    srt(); drawTool(); };
+  const tray = h("div", { class: "gtray tgtray" }, T.v.length ? T.v.map((v, i) => h("button", { class: "gpb", type: "button", "aria-label": `${GLAB(v)} ${T.mode === "weg" ? "wegnehmen" : "wechseln"}`, onclick: () => tap(i) }, geldPiece(v))) : h("span", { class: "thint" }, "Noch leer. Tippe unten Geld an."));
+  const pal = h("div", { class: "gpal" }, GVALS.map(v => h("button", { class: "gpb", type: "button", "aria-label": `${GLAB(v)} dazulegen`, onclick: () => { if (T.v.length < 60) { T.v.push(v); srt(); T.msg = ""; } drawTool(); } }, geldPiece(v))));
+  b.append(tray, h("div", { class: "glbl" }, "Tippe an, was du dazulegen willst:"), pal,
+    tRow(tBtn("Antippen: wegnehmen", () => { T.mode = "weg"; drawTool(); }, { pri: T.mode === "weg" }), tBtn("Antippen: wechseln", () => { T.mode = "wech"; drawTool(); }, { pri: T.mode !== "weg" }),
+      tBtn("Bündeln", () => { let s = sum; T.v = []; GVALS.forEach(v => { while (s >= v) { T.v.push(v); s -= v; } }); T.msg = "So sind es möglichst wenige Scheine und Münzen."; drawTool(); }, { dis: !T.v.length }),
+      tBtn("Leeren", () => { T.v = []; T.msg = ""; drawTool(); })),
+    tRow(tShow("geld", "Betrag"), T.show ? tCnt(tEuro(sum)) : null), h("div", { class: "tmsg" }, T.msg));
+}
+/* k) Balkenwaage mit Gewichtsstücken und Geheimnis-Paketen */
+const WVALS = [1000, 500, 200, 100, 50, 20, 10, 5, 2, 1];
+const WOBJ = [["🍎", "Apfel", 150], ["🧈", "Butter", 250], ["🍫", "Schokolade", 100], ["📕", "Buch", 600], ["🥛", "Milch", 1000], ["🍉", "Melone", 2500], ["🥔", "Kartoffeln", 1500], ["🧀", "Käse", 400], ["🍌", "Banane", 120], ["🍯", "Honig", 500], ["🥕", "Möhren", 750], ["🍞", "Brot", 1250]];
+const tGr = g => g >= 1000 ? (g % 1000 ? `${Math.floor(g / 1000)} kg ${g % 1000} g` : `${g / 1000} kg`) : `${g} g`;
+TS.waage = { L: [], R: [], obj: null, side: "R", show: false };
+function toolWaage(b) {
+  const T = TS.waage, sm = a => a.reduce((x, y) => x + y, 0), wl = sm(T.L) + (T.obj ? T.obj[2] : 0), wr = sm(T.R), d = Math.sign(wl - wr), th = -d * 9 * Math.PI / 180;
+  const W = 320, Hh = 190, cx = 160, cy = 46, L = 112, svg = sv("svg", { viewBox: `0 0 ${W} ${Hh}`, width: W, class: "twaage", role: "img", "aria-label": d ? (d > 0 ? "Links ist schwerer" : "Rechts ist schwerer") : "Gleichgewicht" });
+  svg.append(sv("path", { d: `M${cx - 30} ${Hh - 4} L${cx} ${cy} L${cx + 30} ${Hh - 4} Z`, fill: "#b9a27a", stroke: "#6d5a3a", "stroke-width": 1.5 }));
+  const ends = [[cx - L * Math.cos(th), cy - L * Math.sin(th)], [cx + L * Math.cos(th), cy + L * Math.sin(th)]];
+  svg.append(sv("line", { x1: ends[0][0], y1: ends[0][1], x2: ends[1][0], y2: ends[1][1], stroke: "#6d5a3a", "stroke-width": 6, "stroke-linecap": "round" }), sv("circle", { cx, cy, r: 5, fill: "#333" }));
+  [[T.L, ends[0], "L"], [T.R, ends[1], "R"]].forEach(([arr, [ex, ey], sd]) => {
+    const py = ey + 70;
+    svg.append(sv("line", { x1: ex, y1: ey, x2: ex - 40, y2: py, stroke: "#777" }), sv("line", { x1: ex, y1: ey, x2: ex + 40, y2: py, stroke: "#777" }), sv("path", { d: `M${ex - 48} ${py} Q${ex} ${py + 22} ${ex + 48} ${py} Z`, fill: "#d8d0c0", stroke: "#777" }));
+    const items = (sd === "L" && T.obj ? [{ o: T.obj }] : []).concat(arr.map((v, i) => ({ v, i })));
+    items.forEach((it, k) => { const col = k % 4, rw = Math.floor(k / 4), x = ex - 46 + col * 23.5, y = py - 19 - rw * 19, g = sv("g", { class: "tap" });
+      if (it.o) g.append(sv("text", { x: x + 12, y: y + 16, "font-size": 24, "text-anchor": "middle" }, it.o[0]));
+      else g.append(sv("rect", { x, y: y + 1, width: 23, height: 17, rx: 3, fill: it.v >= 1000 ? "#7d8a96" : it.v >= 100 ? "#a3adb6" : "#c9a74a", stroke: "#444", "stroke-width": .8 }), sv("text", { x: x + 11.5, y: y + 12.5, "font-size": 7.5, "text-anchor": "middle", fill: "#111", "font-weight": 700 }, it.v >= 1000 ? `${it.v / 1000}kg` : `${it.v}g`));
+      g.addEventListener("click", () => { if (it.o) T.obj = null; else (sd === "L" ? T.L : T.R).splice(it.i, 1); drawTool(); });
+      svg.append(g); });
+  });
+  const msg = d ? (d > 0 ? "Links ist schwerer." : "Rechts ist schwerer.") : wl ? (T.obj ? `Gleichgewicht! ${T.obj[1]} wiegt ${tGr(T.obj[2])}.` : "Gleichgewicht: Beide Seiten sind gleich schwer.") : "";
+  b.append(tHint("Lege Gewichtsstücke auf eine Schale. Antippen auf der Waage nimmt sie wieder herunter."), svg,
+    tRow(tBtn("auf die linke Schale", () => { T.side = "L"; drawTool(); }, { pri: T.side === "L" }), tBtn("auf die rechte Schale", () => { T.side = "R"; drawTool(); }, { pri: T.side === "R" })),
+    h("div", { class: "twl" }, WVALS.map(v => h("button", { class: "hbtn", type: "button", onclick: () => { const a = T.side === "L" ? T.L : T.R; if (a.length < 16) { a.push(v); a.sort((x, y) => y - x); } drawTool(); } }, tGr(v)))),
+    tRow(tBtn("🎁 Geheimnis-Paket links", () => { let o; do o = WOBJ[rnd(0, WOBJ.length - 1)]; while (T.obj && o === T.obj); T.obj = o; T.L = []; T.R = []; drawTool(); }),
+      tBtn("Leeren", () => { T.L = []; T.R = []; T.obj = null; drawTool(); }), tShow("waage", "Gewichte")),
+    T.show ? h("div", {}, `links: ${T.obj ? (sm(T.L) ? "? + " + tGr(sm(T.L)) : "?") : tGr(sm(T.L))} · rechts: ${tGr(wr)}`) : null,
+    h("div", { class: "tmsg" }, msg));
+}
+/* l) Lernuhr */
+TS.uhr = { h: 3, m: 0, hand: "m" };
+function toolUhr(b) {
+  const T = TS.uhr, add = d => { const t = (((T.h % 12) * 60 + T.m + d) % 720 + 720) % 720; T.h = Math.floor(t / 60) || 12; T.m = t % 60; drawTool(); };
+  const set = n => { if (T.hand === "h") T.h = n; else { const nm = (n % 12) * 5; if (T.m >= 45 && nm <= 15) T.h = T.h % 12 + 1; if (T.m <= 15 && nm >= 45 && T.m !== nm) T.h = (T.h + 10) % 12 + 1; T.m = nm; } drawTool(); };
+  const mm = String(T.m).padStart(2, "0");
+  b.append(clockSVG(T.h, T.m, { size: 200, onNum: set, min: true }),
+    tRow(tBtn("kleiner Zeiger", () => { T.hand = "h"; drawTool(); }, { pri: T.hand === "h" }), tBtn("großer Zeiger", () => { T.hand = "m"; drawTool(); }, { pri: T.hand === "m" }), tCnt(`${T.h}.${mm} Uhr`)),
+    tRow(tBtn("− 5 min", () => add(-5)), tBtn("− 1 min", () => add(-1)), tBtn("+ 1 min", () => add(1)), tBtn("+ 5 min", () => add(5)), tBtn("+ 1 Std", () => add(60))),
+    tHint(`Wähle einen Zeiger und tippe eine Zahl an. Die Uhr zeigt ${T.h}.${mm} Uhr oder ${T.h === 12 ? 0 : T.h + 12}.${mm} Uhr.`));
+}
+/* m) Lineal, das frei über die Seite gezogen wird (gleicher Maßstab wie die Bilder im Heft) */
+TS.lin = { x: 30, y: 160, rot: 0, cm: 15 };
+function rulerOn() {
+  const T = TS.lin; let r = $("#trul");
+  if (!r) {
+    r = h("div", { id: "trul", role: "img", "aria-label": "Lineal zum Verschieben" }); document.body.append(r);
+    let st = null;
+    r.addEventListener("pointerdown", e => { st = { x: e.clientX - T.x, y: e.clientY - T.y }; r.setPointerCapture(e.pointerId); r.classList.add("drag"); e.preventDefault(); });
+    r.addEventListener("pointermove", e => { if (!st) return; T.x = Math.max(-200, Math.min(innerWidth - 40, e.clientX - st.x)); T.y = Math.max(0, Math.min(innerHeight - 30, e.clientY - st.y)); r.style.left = T.x + "px"; r.style.top = T.y + "px"; });
+    const end = () => { st = null; r.classList.remove("drag"); };
+    r.addEventListener("pointerup", end); r.addEventListener("pointercancel", end);
+  }
+  r.innerHTML = ""; r.append(rulerSVG(T.cm)); r.style.left = T.x + "px"; r.style.top = T.y + "px"; r.style.transform = `rotate(${T.rot}deg)`;
+}
+function rulerOff() { const r = $("#trul"); if (r) r.remove(); }
+function toolLin(b) {
+  const T = TS.lin;
+  b.append(tHint("Das Lineal liegt jetzt auf der Seite. Ziehe es mit dem Finger oder der Maus an den Stift oder die Strecke. Lege die rote 0 genau an den Anfang."),
+    tRow(tBtn(T.rot ? "waagerecht legen" : "senkrecht legen", () => { T.rot = T.rot ? 0 : 90; drawTool(); }), tBtn(T.cm === 15 ? "langes Lineal (20 cm)" : "kurzes Lineal (15 cm)", () => { T.cm = T.cm === 15 ? 20 : 15; drawTool(); }),
+      tBtn("Fenster schließen", closeTool, { pri: true }), tBtn("Lineal weglegen", () => { rulerOff(); TCUR = TLIST.findIndex(t => t.n !== "lin"); if (TCUR < 0) { TCUR = 0; closeTool(); } else drawTool(); })),
+    tHint("Das Bildschirm-Lineal passt zu den Bildern in diesem Heft. Echte Dinge misst du mit deinem richtigen Lineal."));
+}
+/* n) Geobrett mit Gummis und Spiegelachse */
+const GBC = ["#c0392b", "#1f5fae", "#2e7d32", "#e08a00", "#8e44ad"];
+TS.geo = { b: [{ p: [], c: false }], n: 5, ax: 0, mir: false };
+function toolGeo(b) {
+  const T = TS.geo, n = T.n, P = 22, W = 264, st = (W - 2 * P) / (n - 1), X = i => P + i * st;
+  const svg = sv("svg", { viewBox: `0 0 ${W} ${W}`, width: W, class: "tgeo", role: "group", "aria-label": `Geobrett ${n} mal ${n}: Nägel antippen spannt ein Gummi` });
+  svg.append(sv("rect", { x: 2, y: 2, width: W - 4, height: W - 4, rx: 12, fill: "#e9d3a6", stroke: "#a9875a", "stroke-width": 2 }));
+  const mir = ([x, y]) => T.ax === 1 ? [n - 1 - x, y] : [x, n - 1 - y];
+  const band = (bd, k, dash) => { if (!bd.p.length) return; const pts = bd.p.map(([x, y]) => `${X(x)},${X(y)}`).join(" ");
+    svg.append(sv(bd.c ? "polygon" : "polyline", { points: pts, fill: bd.c ? GBC[k % 5] : "none", "fill-opacity": bd.c ? (dash ? .08 : .18) : 0, stroke: GBC[k % 5], "stroke-width": dash ? 2.5 : 4, "stroke-dasharray": dash ? "6 4" : "none", "stroke-linejoin": "round", "pointer-events": "none" })); };
+  if (T.ax) { const m = X((n - 1) / 2); svg.append(sv("line", { ...(T.ax === 1 ? { x1: m, y1: 6, x2: m, y2: W - 6 } : { x1: 6, y1: m, x2: W - 6, y2: m }), stroke: "#333", "stroke-width": 2, "stroke-dasharray": "8 5" })); }
+  T.b.forEach((bd, k) => band(bd, k));
+  if (T.ax && T.mir) T.b.forEach((bd, k) => band({ p: bd.p.map(mir), c: bd.c }, k, true));
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const g = sv("g", { class: "tap" }); g.append(sv("circle", { cx: X(x), cy: X(y), r: 13, fill: "transparent" }), sv("circle", { cx: X(x), cy: X(y), r: 5, fill: "#666", stroke: "#333" }));
+    g.addEventListener("click", () => { let bd = T.b[T.b.length - 1]; if (bd.c) { bd = { p: [], c: false }; T.b.push(bd); }
+      const f = bd.p[0], l = bd.p[bd.p.length - 1];
+      if (f && bd.p.length >= 3 && f[0] === x && f[1] === y) bd.c = true; else if (!l || l[0] !== x || l[1] !== y) bd.p.push([x, y]);
+      drawTool(); });
+    svg.append(g);
+  }
+  const cur = T.b[T.b.length - 1];
+  b.append(tHint("Tippe Nägel nacheinander an. Tippe zum Schluss wieder den ersten Nagel an: Dann ist das Gummi zu."), svg,
+    tRow(tBtn("Neues Gummi", () => { T.b.push({ p: [], c: false }); drawTool(); }, { dis: !cur.p.length || T.b.length >= 5 }),
+      tBtn("Zurück", () => { if (cur.c) cur.c = false; else if (cur.p.length) cur.p.pop(); else if (T.b.length > 1) T.b.pop(); drawTool(); }),
+      tBtn("Leeren", () => { T.b = [{ p: [], c: false }]; drawTool(); }),
+      tBtn(n === 5 ? "großes Brett (7 × 7)" : "kleines Brett (5 × 5)", () => { T.n = n === 5 ? 7 : 5; T.b = [{ p: [], c: false }]; drawTool(); })),
+    tRow(tBtn(["Spiegelachse: keine", "Spiegelachse: senkrecht", "Spiegelachse: waagerecht"][T.ax], () => { T.ax = (T.ax + 1) % 3; drawTool(); }),
+      T.ax ? tBtn(T.mir ? "Spiegelbild verstecken" : "Spiegelbild zeigen", () => { T.mir = !T.mir; drawTool(); }) : null));
+}
+/* o) Kästchen anmalen und spiegeln */
+const KAC = ["#c0392b", "#1f5fae", "#2e9d4a", "#f1b400"];
+TS.karo = { c: {}, col: 0, ax: 1, mir: false, msg: "" };
+function toolKaro(b) {
+  const T = TS.karo, R = 8, C = 10, Q = 26, W = C * Q + 4, Hh = R * Q + 4;
+  const mir = (r, c) => T.ax === 1 ? [r, C - 1 - c] : [R - 1 - r, c];
+  const svg = sv("svg", { viewBox: `0 0 ${W} ${Hh}`, width: W, class: "tkaro", role: "group", "aria-label": "Kästchen antippen zum Anmalen" });
+  for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+    const k = `${r},${c}`, v = T.c[k], g = sv("g", { class: "tap" });
+    g.append(sv("rect", { x: 2 + c * Q, y: 2 + r * Q, width: Q, height: Q, fill: v != null ? KAC[v] : "#fff", stroke: "#9bb", "stroke-width": .8 }));
+    if (T.ax && T.mir) { const [mr, mc] = mir(r, c), mv = T.c[`${mr},${mc}`]; if (mv != null && v !== mv) g.append(sv("rect", { x: 5 + c * Q, y: 5 + r * Q, width: Q - 6, height: Q - 6, fill: KAC[mv], "fill-opacity": .3, stroke: KAC[mv], "stroke-width": 1.5, "stroke-dasharray": "3 2" })); }
+    g.addEventListener("click", () => { if (T.c[k] === T.col) delete T.c[k]; else T.c[k] = T.col; T.msg = ""; drawTool(); });
+    svg.append(g);
+  }
+  if (T.ax) svg.append(sv("line", T.ax === 1 ? { x1: 2 + C / 2 * Q, y1: 0, x2: 2 + C / 2 * Q, y2: Hh, stroke: "#222", "stroke-width": 3 } : { x1: 0, y1: 2 + R / 2 * Q, x2: W, y2: 2 + R / 2 * Q, stroke: "#222", "stroke-width": 3 }));
+  const check = () => { let miss = 0; for (const k in T.c) { const [r, c] = k.split(",").map(Number), [mr, mc] = mir(r, c); if (T.c[`${mr},${mc}`] !== T.c[k]) miss++; }
+    T.msg = !Object.keys(T.c).length ? "Male zuerst Kästchen an." : miss ? `Noch nicht symmetrisch: ${miss} Kästchen haben kein passendes Spiegelbild.` : "Symmetrisch! Jedes Kästchen hat sein Spiegelbild."; drawTool(); };
+  b.append(tHint("Wähle eine Farbe und tippe Kästchen an. Noch einmal antippen macht es wieder weiß."), svg,
+    tRow(...KAC.map((col, i) => h("button", { class: "hbtn tcol" + (T.col === i ? " pri" : ""), type: "button", "aria-label": "Farbe wählen", style: `--c:${col}`, onclick: () => { T.col = i; drawTool(); } }, h("i", { style: `background:${col}` }))),
+      tBtn("Leeren", () => { T.c = {}; T.msg = ""; drawTool(); })),
+    tRow(tBtn(["Spiegelachse: keine", "Spiegelachse: senkrecht", "Spiegelachse: waagerecht"][T.ax], () => { T.ax = (T.ax + 1) % 3; T.msg = ""; drawTool(); }),
+      T.ax ? tBtn(T.mir ? "Spiegelbild verstecken" : "Spiegelbild zeigen", () => { T.mir = !T.mir; drawTool(); }) : null, T.ax ? tBtn("Prüfen", check) : null),
+    h("div", { class: "tmsg" }, T.msg));
+}
+/* p) Würfelgebäude nach Bauplan bauen, mit Ansichten */
+TS.wb = { g: Array(9).fill(0), del: false, views: false };
+function toolWB(b) {
+  const T = TS.wb, R = 3, C = 3, s = 24, dx = 12, dy = 9, MH = 5, W = C * s + R * dx + 8, Hh = MH * s + R * dy + 8, at = (r, c) => T.g[r * C + c];
+  const iso = sv("svg", { viewBox: `0 0 ${W} ${Hh}`, width: W * 1.6, class: "twb", role: "img", "aria-label": `Würfelgebäude aus ${T.g.reduce((a, x) => a + x, 0)} Würfeln` });
+  for (let r = 0; r < R; r++) { const o = R - 1 - r; iso.append(sv("path", { d: `M${4 + o * dx} ${Hh - 4 - o * dy} h${C * s} l${dx} ${-dy} h${-C * s} Z`, fill: "#eef3e6", stroke: "#b8c4a8", "stroke-width": .6 })); }
+  for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) for (let k = 0; k < at(r, c); k++) {
+    const o = R - 1 - r, x = 4 + c * s + o * dx, y = Hh - 4 - o * dy - (k + 1) * s;
+    iso.append(sv("path", { d: `M${x} ${y} h${s} v${s} h${-s} Z`, fill: "#8fb8e0", stroke: "#2a4a6a", "stroke-width": .8 }),
+      sv("path", { d: `M${x} ${y} l${dx} ${-dy} h${s} l${-dx} ${dy} Z`, fill: "#c4dcf2", stroke: "#2a4a6a", "stroke-width": .8 }),
+      sv("path", { d: `M${x + s} ${y} l${dx} ${-dy} v${s} l${-dx} ${dy} Z`, fill: "#5f8fbf", stroke: "#2a4a6a", "stroke-width": .8 }));
+  }
+  const plan = h("div", { class: "tplan" }, range(0, R * C - 1).map(i => h("button", { type: "button", class: T.g[i] ? "on" : "", "aria-label": `Feld ${i + 1}: ${T.g[i]} Würfel`, onclick: () => { T.g[i] = Math.max(0, Math.min(MH, T.g[i] + (T.del ? -1 : 1))); drawTool(); } }, T.g[i] ? String(T.g[i]) : "")));
+  const view = (hs, lab) => { const q = 10, sw = sv("svg", { viewBox: `0 0 ${hs.length * q + 2} ${MH * q + 2}`, width: (hs.length * q + 2) * 2, role: "img", "aria-label": `Ansicht ${lab}` });
+    hs.forEach((v, i) => { for (let k = 0; k < v; k++) sw.append(sv("rect", { x: 1 + i * q, y: 1 + (MH - 1 - k) * q, width: q, height: q, fill: "#8fb8e0", stroke: "#2a4a6a", "stroke-width": .6 })); });
+    sw.append(sv("line", { x1: 0, y1: MH * q + 1, x2: hs.length * q + 2, y2: MH * q + 1, stroke: "#333" })); return h("div", {}, sw, h("div", {}, lab)); };
+  const top = () => { const q = 10, sw = sv("svg", { viewBox: `0 0 ${C * q + 2} ${R * q + 2}`, width: (C * q + 2) * 2, role: "img", "aria-label": "Ansicht von oben" });
+    for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) sw.append(sv("rect", { x: 1 + c * q, y: 1 + r * q, width: q, height: q, fill: at(r, c) ? "#c4dcf2" : "#fff", stroke: at(r, c) ? "#2a4a6a" : "#ccc", "stroke-width": .6 }));
+    return h("div", {}, sw, h("div", {}, "von oben")); };
+  const vorn = range(0, C - 1).map(c => Math.max(...range(0, R - 1).map(r => at(r, c)))), rechts = range(0, R - 1).reverse().map(r => Math.max(...range(0, C - 1).map(c => at(r, c))));
+  b.append(tHint(T.del ? "Tippe ein Feld im Bauplan an: Ein Würfel kommt weg." : "Tippe ein Feld im Bauplan an: Ein Würfel kommt dazu. Die Zahl sagt, wie hoch der Turm ist."),
+    h("div", { class: "twbw" }, h("div", {}, h("div", { class: "lbl" }, "hinten"), plan, h("div", { class: "lbl" }, "vorn")), iso),
+    tRow(tBtn("Antippen: Würfel dazu", () => { T.del = false; drawTool(); }, { pri: !T.del }), tBtn("Antippen: Würfel weg", () => { T.del = true; drawTool(); }, { pri: T.del }),
+      tBtn("Leeren", () => { T.g.fill(0); drawTool(); }), tCnt(`${T.g.reduce((a, x) => a + x, 0)} Würfel`)),
+    tRow(tBtn(T.views ? "Ansichten verstecken" : "Ansichten zeigen", () => { T.views = !T.views; drawTool(); })),
+    T.views ? h("div", { class: "tviews" }, view(vorn, "von vorn"), view(rechts, "von rechts"), top()) : null);
+}
+/* q) Körper drehen, Ecken antippen und zählen */
+const KOEI = {
+  wuerfel: ["Würfel", "8 Ecken · 12 Kanten · 6 Flächen (alle sind gleich große Quadrate)"], quader: ["Quader", "8 Ecken · 12 Kanten · 6 Flächen (Rechtecke, gegenüber gleich groß)"],
+  pyramide: ["Pyramide", "5 Ecken · 8 Kanten · 5 Flächen (1 Quadrat, 4 Dreiecke)"], prisma: ["Dreiecksprisma", "6 Ecken · 9 Kanten · 5 Flächen (2 Dreiecke, 3 Rechtecke)"],
+  zylinder: ["Zylinder", "keine Ecken · 2 gebogene Kanten · 3 Flächen (2 Kreise, 1 gewölbte Fläche) · er kann stehen und rollen"],
+  kegel: ["Kegel", "1 Spitze · 1 gebogene Kante · 2 Flächen (1 Kreis, 1 gewölbte Fläche) · er kann stehen und rollen"], kugel: ["Kugel", "keine Ecken · keine Kanten · 1 gewölbte Fläche · sie rollt immer"],
+};
+function koeModel(k) {
+  const ring = (y, r, n = 28) => range(0, n - 1).map(i => [r * Math.cos(2 * Math.PI * i / n), y, r * Math.sin(2 * Math.PI * i / n)]);
+  if (k === "wuerfel" || k === "quader") { const [a, bb, c] = k === "wuerfel" ? [1, 1, 1] : [1.5, .75, .85], v = [[-a, -bb, -c], [a, -bb, -c], [a, bb, -c], [-a, bb, -c], [-a, -bb, c], [a, -bb, c], [a, bb, c], [-a, bb, c]];
+    return { v, f: [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [3, 2, 6, 7], [0, 3, 7, 4], [1, 2, 6, 5]].map(p => ({ p })), ecken: true }; }
+  if (k === "pyramide") return { v: [[-1, -.9, -1], [1, -.9, -1], [1, -.9, 1], [-1, -.9, 1], [0, 1.1, 0]], f: [[0, 1, 2, 3], [0, 1, 4], [1, 2, 4], [2, 3, 4], [3, 0, 4]].map(p => ({ p })), ecken: true };
+  if (k === "prisma") return { v: [[-1.3, -.8, -.6], [-1.3, -.8, .6], [-1.3, .8, 0], [1.3, -.8, -.6], [1.3, -.8, .6], [1.3, .8, 0]], f: [[0, 1, 2], [3, 4, 5], [0, 1, 4, 3], [1, 2, 5, 4], [2, 0, 3, 5]].map(p => ({ p })), ecken: true };
+  if (k === "zylinder") { const n = 28, v = [...ring(-1, .85, n), ...ring(1, .85, n)]; return { v, f: [{ p: range(0, n - 1) }, { p: range(n, 2 * n - 1) }, ...range(0, n - 1).map(i => ({ p: [i, (i + 1) % n, n + (i + 1) % n, n + i], soft: true }))] }; }
+  if (k === "kegel") { const n = 28, v = [...ring(-.9, 1, n), [0, 1.2, 0]]; return { v, f: [{ p: range(0, n - 1) }, ...range(0, n - 1).map(i => ({ p: [i, (i + 1) % n, n], soft: true }))] }; }
+  return null;
+}
+TS.koe = { k: "wuerfel", ax: -.45, ay: .6, see: true, cnt: false, mk: [] };
+function toolKoe(b) {
+  const T = TS.koe, W = 260, Hh = 220, sc = 58, wrap = h("div", { class: "tkoe" });
+  const svg = sv("svg", { viewBox: `0 0 ${W} ${Hh}`, width: W, role: "img", "aria-label": `${KOEI[T.k][0]}, zum Drehen ziehen`, style: "touch-action:none;cursor:grab" });
+  const draw = () => {
+    svg.innerHTML = ""; const M = koeModel(T.k);
+    if (!M) { const d = sv("defs"), g = sv("radialGradient", { id: "tkg", cx: "35%", cy: "35%" }); g.append(sv("stop", { offset: "0%", "stop-color": "#fff" }), sv("stop", { offset: "100%", "stop-color": "#e9879a" })); d.append(g);
+      svg.append(d, sv("circle", { cx: W / 2, cy: Hh / 2, r: 80, fill: "url(#tkg)", stroke: "#333", "stroke-width": 1.5 }), sv("ellipse", { cx: W / 2, cy: Hh / 2, rx: 80, ry: Math.abs(80 * Math.sin(T.ax)), fill: "none", stroke: "#b56", "stroke-dasharray": "4 4" })); return; }
+    const ca = Math.cos(T.ay), sa = Math.sin(T.ay), cb = Math.cos(T.ax), sb = Math.sin(T.ax);
+    const P = M.v.map(([x, y, z]) => { const x1 = x * ca + z * sa, z1 = -x * sa + z * ca, y1 = y * cb - z1 * sb, z2 = y * sb + z1 * cb; return [W / 2 + sc * x1, Hh / 2 - sc * y1, z2]; });
+    M.f.map(f => ({ ...f, z: f.p.reduce((a, i) => a + P[i][2], 0) / f.p.length })).sort((a, c) => a.z - c.z).forEach(f => {
+      const [A, B, C] = f.p.slice(0, 3).map(i => P[i]), nz = Math.abs((B[0] - A[0]) * (C[1] - A[1]) - (B[1] - A[1]) * (C[0] - A[0])) / (Math.hypot(B[0] - A[0], B[1] - A[1]) * Math.hypot(C[0] - A[0], C[1] - A[1]) || 1);
+      const fill = `hsl(${{ wuerfel: 210, quader: 45, pyramide: 28, prisma: 150, zylinder: 275, kegel: 120 }[T.k]},60%,${48 + 30 * (1 - nz)}%)`;
+      svg.append(sv("polygon", { points: f.p.map(i => `${P[i][0]},${P[i][1]}`).join(" "), fill, "fill-opacity": T.see ? .55 : 1, stroke: f.soft ? fill : "#223", "stroke-width": f.soft ? .6 : 1.6, "stroke-opacity": f.soft ? (T.see ? .3 : 1) : 1, "stroke-linejoin": "round" }));
+    });
+    if (T.cnt && M.ecken) P.forEach((p, i) => { const on = T.mk.includes(i), g = sv("g", { class: "tap" }); g.append(sv("circle", { cx: p[0], cy: p[1], r: 14, fill: "transparent" }), sv("circle", { cx: p[0], cy: p[1], r: on ? 7 : 5, fill: on ? "#c0392b" : "#fff", stroke: "#c0392b", "stroke-width": 2 }));
+      g.addEventListener("pointerdown", e => e.stopPropagation()); g.addEventListener("click", () => { T.mk = on ? T.mk.filter(x => x !== i) : [...T.mk, i]; drawTool(); }); svg.append(g); });
+  };
+  let st = null;
+  svg.addEventListener("pointerdown", e => { st = [e.clientX, e.clientY]; svg.setPointerCapture(e.pointerId); });
+  svg.addEventListener("pointermove", e => { if (!st) return; T.ay += (e.clientX - st[0]) * .012; T.ax += (e.clientY - st[1]) * .012; st = [e.clientX, e.clientY]; draw(); });
+  svg.addEventListener("pointerup", () => { st = null; }); svg.addEventListener("pointercancel", () => { st = null; });
+  draw(); wrap.append(svg);
+  const M = koeModel(T.k), turn = (a, c) => { T.ax += a; T.ay += c; draw(); };
+  b.append(tRow(...Object.entries(KOEI).map(([k, [n]]) => h("button", { class: "hbtn" + (T.k === k ? " pri" : ""), type: "button", onclick: () => { T.k = k; T.mk = []; drawTool(); } }, n))),
+    tHint("Ziehe am Körper, dann dreht er sich."), wrap,
+    tRow(tBtn("⟲", () => turn(0, -.3), { al: "nach links drehen" }), tBtn("⟳", () => turn(0, .3), { al: "nach rechts drehen" }), tBtn("⤒", () => turn(-.3, 0), { al: "nach oben kippen" }), tBtn("⤓", () => turn(.3, 0), { al: "nach unten kippen" }),
+      M ? tBtn(T.see ? "nicht durchsichtig" : "durchsichtig", () => { T.see = !T.see; drawTool(); }) : null),
+    M && M.ecken ? tRow(tBtn(T.cnt ? "Ecken zählen beenden" : "Ecken zählen", () => { T.cnt = !T.cnt; T.mk = []; drawTool(); }), T.cnt ? tCnt(`${T.mk.length} Ecken angetippt`) : null) : null,
+    h("details", { class: "tinfo" }, h("summary", {}, "Lösung: Ecken, Kanten, Flächen"), KOEI[T.k][1]));
+}
+/* r) Zufall: Würfel, zwei Würfel, Münze, Glücksrad – mit Strichliste */
+const RADC = [["rot", "#e74c3c"], ["blau", "#3f72af"], ["gelb", "#f1c40f"], ["grün", "#4caf50"]];
+TS.wurf = { m: "w1", cnt: {}, last: null, rad: [3, 1, 0, 0], ang: 0, show: false };
+function tallySVG(k) { const g5 = Math.ceil(k / 5), svg = sv("svg", { viewBox: `0 0 ${Math.max(1, g5) * 24} 20`, width: Math.max(1, g5) * 24, height: 20, role: "img", "aria-label": `${k} Striche` });
+  for (let g = 0; g < g5; g++) { const m = Math.min(5, k - 5 * g), x0 = g * 24 + 3; for (let i = 0; i < Math.min(4, m); i++) svg.append(sv("line", { x1: x0 + i * 4.5, y1: 2, x2: x0 + i * 4.5, y2: 18, stroke: "#222", "stroke-width": 1.6 })); if (m === 5) svg.append(sv("line", { x1: x0 - 2, y1: 15, x2: x0 + 15.5, y2: 5, stroke: "#222", "stroke-width": 1.6 })); }
+  return svg; }
+function toolWurf(b) {
+  const T = TS.wurf, fields = T.rad.flatMap((n, i) => Array(n).fill(i));
+  const outs = T.m === "w1" ? range(1, 6) : T.m === "w2" ? range(2, 12) : T.m === "mu" ? ["Kopf", "Zahl"] : RADC.filter((_, i) => T.rad[i]).map(c => c[0]);
+  const one = () => { let k; if (T.m === "w1") { k = rnd(1, 6); T.last = [k]; } else if (T.m === "w2") { const a = rnd(1, 6), c = rnd(1, 6); T.last = [a, c]; k = a + c; } else if (T.m === "mu") { k = rnd(0, 1) ? "Kopf" : "Zahl"; T.last = k; }
+    else { const f = rnd(0, fields.length - 1); k = RADC[fields[f]][0]; T.last = f; T.ang = 360 * 3 - (f + .5) * 360 / fields.length; } T.cnt[k] = (T.cnt[k] || 0) + 1; };
+  const go = n => { if (T.m === "rad" && !fields.length) return; for (let i = 0; i < n; i++) one(); drawTool(); };
+  const mode = (m, lab) => tBtn(lab, () => { T.m = m; T.cnt = {}; T.last = null; drawTool(); }, { pri: T.m === m });
+  const face = n => h("span", { class: "tdie" }, ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"][n - 1]);
+  let pic = null;
+  if (T.m === "rad") { const R = 70, svg = sv("svg", { viewBox: "0 0 170 160", width: 170, role: "img", "aria-label": "Glücksrad" }), g = sv("g", { transform: `rotate(${T.ang} 85 85)` }), N = fields.length || 1;
+    fields.forEach((ci, i) => { const a0 = 2 * Math.PI * i / N - Math.PI / 2, a1 = 2 * Math.PI * (i + 1) / N - Math.PI / 2; g.append(N === 1 ? sv("circle", { cx: 85, cy: 85, r: R, fill: RADC[ci][1], stroke: "#333" }) : sv("path", { d: `M85 85 L${85 + R * Math.cos(a0)} ${85 + R * Math.sin(a0)} A${R} ${R} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${85 + R * Math.cos(a1)} ${85 + R * Math.sin(a1)} Z`, fill: RADC[ci][1], stroke: "#333" })); });
+    svg.append(g, sv("path", { d: "M85 22 L78 4 L92 4 Z", fill: "#222" }), sv("circle", { cx: 85, cy: 85, r: 5, fill: "#222" })); pic = svg; }
+  else if (T.last != null) pic = T.m === "mu" ? h("span", { class: "tcoin" }, T.last) : h("span", {}, T.last.map(face), T.m === "w2" ? h("b", { style: "font-size:22px;margin-left:8px" }, `= ${T.last[0] + T.last[1]}`) : null);
+  const tab = h("table", { class: "ttal" }, h("tr", {}, h("th", {}, "Ergebnis"), h("th", {}, "Strichliste"), T.show ? h("th", {}, "Anzahl") : null),
+    outs.map(o => h("tr", {}, h("td", {}, String(o)), h("td", {}, tallySVG(T.cnt[o] || 0)), T.show ? h("td", {}, String(T.cnt[o] || 0)) : null)));
+  const tot = Object.values(T.cnt).reduce((a, x) => a + x, 0);
+  b.append(tRow(mode("w1", "1 Würfel"), mode("w2", "2 Würfel"), mode("mu", "Münze"), mode("rad", "Glücksrad")),
+    T.m === "rad" ? tRow(...RADC.map(([n], i) => tPM(`${n}:`, T.rad[i], v => { T.rad[i] = v; T.cnt = {}; T.last = null; drawTool(); }, 0, 8))) : null,
+    h("div", { class: "tzuf" }, pic || tHint("Noch nicht geworfen.")),
+    tRow(tBtn(T.m === "rad" ? "Drehen" : T.m === "mu" ? "Werfen" : "Würfeln", () => go(1), { pri: true }), tBtn("10-mal", () => go(10)), tBtn("Liste leeren", () => { T.cnt = {}; T.last = null; drawTool(); }), tShow("wurf", "Anzahl"), h("span", {}, `${tot}-mal`)),
+    tab);
+}
+/* s) Würfelnetze falten */
+const NETZE = [["XXX..", "..XXX"], [".X..", "XXXX", "..X."], ["XX..", ".XXX", "...X"], ["XXX", "XXX"], ["X...", "XXXX", "X..."], ["XX..", ".XXX", ".X.."], ["XXXXX", "..X.."], [".X..", "XXXX", ".X.."], ["XX..", ".XX.", "..XX"], ["X...", "XXXX", "...X"], ["XXXX", "XX.."], ["XX..", ".XXX", "..X."], ["X...", "XXXX", "..X."], ["X...", "XXXX", ".X.."], ["XXX.", "..XX", "...X"]];
+const NCOL = ["#e74c3c", "#3f72af", "#f1c40f", "#4caf50", "#9b59b6", "#f39c12"];
+function netzTree(rows) {
+  const cells = []; rows.forEach((r, y) => [...r].forEach((ch, x) => { if (ch === "X") cells.push([x, y]); }));
+  const nb = c => cells.map((d, j) => Math.abs(d[0] - c[0]) + Math.abs(d[1] - c[1]) === 1 ? j : -1).filter(j => j >= 0);
+  const root = cells.map((c, i) => [nb(c).length, i]).sort((a, b) => b[0] - a[0])[0][1];
+  const par = Array(cells.length).fill(-2); par[root] = -1; const q = [root], order = [];
+  while (q.length) { const i = q.shift(); order.push(i); nb(cells[i]).forEach(j => { if (par[j] === -2) { par[j] = i; q.push(j); } }); }
+  return { cells, par, order };
+}
+const mMul = (A, B) => A.map((r, i) => B[0].map((_, j) => r.reduce((a, _, k) => a + A[i][k] * B[k][j], 0)));
+const mT = (x, y, z) => [[1, 0, 0, x], [0, 1, 0, y], [0, 0, 1, z], [0, 0, 0, 1]];
+const mRX = a => [[1, 0, 0, 0], [0, Math.cos(a), -Math.sin(a), 0], [0, Math.sin(a), Math.cos(a), 0], [0, 0, 0, 1]];
+const mRY = a => [[Math.cos(a), 0, Math.sin(a), 0], [0, 1, 0, 0], [-Math.sin(a), 0, Math.cos(a), 0], [0, 0, 0, 1]];
+const mAp = (M, [x, y, z]) => [0, 1, 2].map(i => M[i][0] * x + M[i][1] * y + M[i][2] * z + M[i][3]);
+TS.netz = { i: 0, t: 0, ax: .9, ay: .35, tm: null };
+function toolNetz(b) {
+  const T = TS.netz, N = netzTree(NETZE[T.i]), a = T.t * Math.PI / 2, W = 280, Hh = 230;
+  const F = []; N.order.forEach(i => { const p = N.par[i]; if (p < 0) { F[i] = mT(-N.cells[i][0], -N.cells[i][1], 0); return; }
+    const [dx, dy] = [N.cells[i][0] - N.cells[p][0], N.cells[i][1] - N.cells[p][1]], P = F[p], cx = N.cells[p][0], cy = N.cells[p][1];
+    const hinge = dx === 1 ? mMul(mT(cx + 1, 0, 0), mMul(mRY(-a), mT(-(cx + 1), 0, 0))) : dx === -1 ? mMul(mT(cx, 0, 0), mMul(mRY(a), mT(-cx, 0, 0))) : dy === 1 ? mMul(mT(0, cy + 1, 0), mMul(mRX(a), mT(0, -(cy + 1), 0))) : mMul(mT(0, cy, 0), mMul(mRX(-a), mT(0, -cy, 0)));
+    F[i] = mMul(P, hinge); });
+  const quads = N.cells.map(([x, y], i) => [[x, y, 0], [x + 1, y, 0], [x + 1, y + 1, 0], [x, y + 1, 0]].map(v => mAp(F[i], v)));
+  const all = quads.flat(), mid = [0, 1, 2].map(k => all.reduce((s, v) => s + v[k], 0) / all.length);
+  const ca = Math.cos(T.ay), sa = Math.sin(T.ay), cb = Math.cos(T.ax), sb = Math.sin(T.ax), sc = T.t > .5 ? 52 : 34;
+  const pr = ([x, y, z]) => { x -= mid[0]; y -= mid[1]; z -= mid[2]; const x1 = x * ca - y * sa, y1 = x * sa + y * ca, y2 = y1 * cb - z * sb, z2 = y1 * sb + z * cb; return [W / 2 + sc * x1, Hh / 2 + sc * y2, z2]; };
+  const svg = sv("svg", { viewBox: `0 0 ${W} ${Hh}`, width: W, role: "img", "aria-label": `Netz ${String.fromCharCode(65 + T.i)}, ${Math.round(T.t * 100)} Prozent gefaltet` });
+  quads.map((q, i) => { const P = q.map(pr); return { P, i, z: P.reduce((s, v) => s + v[2], 0) / 4 }; }).sort((u, v) => u.z - v.z)
+    .forEach(({ P, i }) => svg.append(sv("polygon", { points: P.map(v => `${v[0]},${v[1]}`).join(" "), fill: NCOL[i % 6], "fill-opacity": .78, stroke: "#222", "stroke-width": 1.5, "stroke-linejoin": "round" })));
+  let msg = "";
+  if (T.t >= 1) { const cs = quads.map(q => q.reduce((s, v) => s.map((x, k) => x + v[k] / 4), [0, 0, 0]).map(x => Math.round(x * 2)).join(",")); msg = new Set(cs).size === 6 ? "Das Netz schließt sich: Es ist ein Würfel!" : "Kein Würfel: Zwei Flächen liegen aufeinander, eine Seite bleibt offen."; }
+  const stop = () => { clearInterval(T.tm); T.tm = null; };
+  const play = () => { if (T.tm) return; T.t = 0; T.tm = setInterval(() => { T.t = Math.min(1, T.t + .05); if (T.t >= 1) stop(); if ($("#tool .t-netz") && !$("#tool").classList.contains("hidden")) drawTool(); else stop(); }, 60); };
+  const sl = h("input", { type: "range", min: 0, max: 100, value: Math.round(T.t * 100), "aria-label": "Falten", oninput: e => { T.t = e.target.value / 100; drawTool(); } });
+  b.append(tHint("Wähle ein Netz. Denke zuerst nach: Wird es ein Würfel? Dann falte es."),
+    tRow(...NETZE.map((_, i) => h("button", { class: "hbtn tnz" + (T.i === i ? " pri" : ""), type: "button", onclick: () => { T.i = i; T.t = 0; drawTool(); } }, String.fromCharCode(65 + i)))),
+    h("div", { class: "tkoe" }, svg),
+    h("div", { class: "tsl" }, "flach ", sl, " gefaltet"),
+    tRow(tBtn("Falten ▶", play, { pri: true }), tBtn("Aufklappen", () => { T.t = 0; drawTool(); }), tBtn("⟲", () => { T.ay -= .35; drawTool(); }, { al: "drehen" }), tBtn("⟳", () => { T.ay += .35; drawTool(); }, { al: "drehen" }), tBtn("⤒", () => { T.ax += .25; drawTool(); }, { al: "kippen" }), tBtn("⤓", () => { T.ax -= .25; drawTool(); }, { al: "kippen" })),
+    h("div", { class: "tmsg" }, msg));
+}
+const TOOLFN = { zf: toolZF, ze: toolZE, hze: toolHZE, stt: toolSTT, ht: b => toolHT(b, false), tb: b => toolHT(b, true), rr: toolRR, pf: toolPF, teil: toolTeil, zk: toolZK, geld: toolGeld, waage: toolWaage, uhr: toolUhr, lin: toolLin, geo: toolGeo, karo: toolKaro, wb: toolWB, koe: toolKoe, wurf: toolWurf, netz: toolNetz };
 
 /* ---------------------------------------------------------- Start, Profile */
 function addProfile(st) { const id = st.uid || st.name; const ps = profiles().filter(p => p.id !== id); ps.unshift({ id, name: st.name }); store.set(PKEY, JSON.stringify(ps)); }

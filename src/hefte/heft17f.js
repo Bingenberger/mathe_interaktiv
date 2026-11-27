@@ -5,7 +5,7 @@ const HEFT = {
   id: "heft17f", nr: "17 F", version: 1,
   title: "Gleich viele, Plus und Mal",
   sub: "Gleich viele erkennen, Gruppen zählen, plus rechnen und „mal“ sagen · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["zf", "pf"],
   hint: "Tipp: Zähle zuerst die Gruppen. Dann zähle, wie viele in einer Gruppe sind.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Rechnen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede neue Aufgabenart beginnt mit einem gelösten Beispiel, danach werden die Hilfen schrittweise weniger. Material bleibt jederzeit erlaubt (Knopf „Plättchen“)."],
@@ -29,7 +29,7 @@ const PAGES = [
  { t: "Gleich viele?", foot: "Erst mit Plättchen auf echten Tellern legen.",
    tip: { l: ["Auf jedem Teller sind 2 Äpfel."], vis: { grp: GRP("teller", APF, [2, 2, 2]) }, r: ["Alle Teller haben gleich viele."] },
    tasks: [
-    { lv: 1, mat: true, txt: "Sind auf jedem Teller gleich viele Äpfel? Tippe an.", cols: 2, items: [[3, 3, 3], [3, 1, 3], [4, 5], [3, 3]].map(n => GLEICH("teller", APF, n)) },
+    { lv: 1, mat: "teil", txt: "Sind auf jedem Teller gleich viele Äpfel? Tippe an.", cols: 2, items: [[3, 3, 3], [3, 1, 3], [4, 5], [3, 3]].map(n => GLEICH("teller", APF, n)) },
     { lv: 1, txt: "Gleich viele? Tippe an.", cols: 2, items: [[3, 3], [3, 1, 3]].map(n => GLEICH("teller", APF, n)) },
     { lv: 2, txt: "Gleich viele? Tippe an.", cols: 2, items: [[4, 4, 4], [5, 5, 4]].map(n => GLEICH("teller", APF, n)) },
    ], more: "gleich" },

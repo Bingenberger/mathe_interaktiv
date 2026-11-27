@@ -4,7 +4,7 @@ const HEFT = {
   id: "k3heft33f", nr: "33 F", klasse: 3, version: 1,
   title: "Gewichte: Kilogramm und Gramm",
   sub: "Vergleichen, kg und g, schätzen, Sachaufgaben · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["waage", "stt:kg"],
   hint: "Tipp: 1 kg = 1000 g. Schwer geht an der Waage nach unten.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die bei Größen mehr Zeit und mehr Struktur brauchen. Eine Balkenwaage und 1-kg-Packungen sollten bereitliegen."],

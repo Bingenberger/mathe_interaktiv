@@ -4,7 +4,7 @@ const HEFT = {
   id: "k3heft35f", nr: "35 F", klasse: 3, version: 1,
   title: "Daten, Zufall und Kombinieren",
   sub: "Strichlisten, Diagramme, sicher – möglich – unmöglich, Möglichkeiten finden · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: "wurf",
   hint: "Tipp: Zähle in Fünferbündeln. Bei Zufall: Welche Kugeln sind im Glas?",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Sachrechnen mehr Zeit und mehr Struktur brauchen. Echte Kugeln im Säckchen und ein Glücksrad aus Pappe helfen."],

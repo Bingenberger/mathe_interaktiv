@@ -5,7 +5,7 @@ const HEFT = {
   id: "heft9f", nr: "9 F", version: 1,
   title: "Der Hunderter-Rechenrahmen",
   sub: "Zahlen sehen, einstellen und damit rechnen · in kleinen Schritten",
-  tool: "ze", toolLabel: "🧮<br>Material",
+  tool: ["rr", "ze"],
   hint: "Tipp: Stelle die Aufgabe am Rechenrahmen ein. Erst die Reihe voll machen, dann weiter.",
   notes: [
     ["Zielgruppe und Aufbau", "Das Heft richtet sich an Kinder mit Schwierigkeiten beim Rechnen. Es führt in kleinen Schritten vom Zahlenraum bis 10 über 20 und die Zehnerzahlen zu den Zahlen bis 100 und erst danach zum Rechnen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede neue Aufgabenart beginnt mit einem gelösten Beispiel."],

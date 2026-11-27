@@ -5,7 +5,7 @@ const HEFT = {
   id: "heft8f", nr: "8 F", version: 1,
   title: "Rechnen mit Überschreiten",
   sub: "Erst bis zum Zehner, dann weiter · in kleinen Schritten",
-  tool: "ze", toolLabel: "🧮<br>Material",
+  tool: ["ze", "rr", "ht"],
   hint: "Tipp: Erst bis zum Zehner, dann weiter.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Rechnen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede neue Aufgabenart beginnt mit einem gelösten Beispiel, danach werden die Hilfen schrittweise weniger. Material bleibt jederzeit erlaubt."],

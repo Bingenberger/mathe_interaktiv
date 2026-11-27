@@ -4,7 +4,7 @@ const HEFT = {
   id: "heft23f", nr: "23 F", version: 1,
   title: "Mal und Geteilt mit Geld",
   sub: "Geteilt- und Malaufgabe, Preise am Stand · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["geld", "pf", "teil"],
   hint: "Tipp: Welche Zahl mal … ist …? Die Malaufgabe hilft.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Rechnen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede neue Aufgabenart beginnt mit einem gelösten Beispiel, danach werden die Hilfen schrittweise weniger. Material bleibt jederzeit erlaubt (Rechengeld)."],
@@ -30,7 +30,7 @@ const PAGES = [
    tip: { l: ["6 Äpfel. Immer 2 in eine Tüte.", "6 : 2 = 3"], vis: { grp: GRP("tuete", APFEL, [2, 2, 2]) }, r: ["3 Tüten mit je 2 Äpfeln.", "3 · 2 = 6"] },
    tasks: [
     { lv: 1, txt: "Kreise ein. Rechne geteilt und mal.", cols: 1, items: [KREIS(6, 2, APFEL), KREIS(4, 2, APFEL), KREIS(10, 5, EI), KREIS(9, 3, EI)] },
-    { lv: 1, mat: true, txt: "Lege mit Plättchen. Rechne geteilt und mal.", cols: 3, items: [[8, 2], [10, 2], [15, 5]].map(([n, k]) => GM(n, k)) },
+    { lv: 1, mat: "teil", txt: "Lege mit Plättchen. Rechne geteilt und mal.", cols: 3, items: [[8, 2], [10, 2], [15, 5]].map(([n, k]) => GM(n, k)) },
     { lv: 1, txt: "Rechne geteilt und mal.", cols: 3, items: [[12, 2], [20, 5], [20, 10]].map(([n, k]) => GM(n, k)) },
    ], more: "gm" },
  /* S. 3 */

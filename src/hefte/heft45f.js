@@ -5,7 +5,7 @@ const HEFT = {
   id: "heft45f", nr: "45 F", version: 1,
   title: "Längen messen",
   sub: "Länger und kürzer, am Lineal ablesen, messen und Strecken zeichnen · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: "lin",
   hint: "Tipp: Lege das Lineal immer bei 0 an.",
   notes: [
     ["Grundsätze", "Das Heft gehört zur Grundlagen-Reihe und richtet sich an Kinder, die bei Größen viel Zeit, Handeln und Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Echtes Lineal und echte Stifte sollten bereitliegen."],

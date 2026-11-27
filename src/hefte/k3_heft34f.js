@@ -4,7 +4,7 @@ const HEFT = {
   id: "k3heft34f", nr: "34 F", klasse: 3, version: 1,
   title: "Sachrechnen mit Größen",
   sub: "Bauernhof: Schilder lesen, mit Geld, Zeit, Längen und Gewichten rechnen · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["geld", "uhr", "waage"],
   hint: "Tipp: Lies das Schild genau. Achte auf die Einheiten: €, ct, h, min, m, cm, kg, g.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Sachrechnen mehr Zeit und mehr Struktur brauchen. Texte können vorgelesen werden."],

@@ -5,7 +5,7 @@ const HEFT = {
   id: "heft47f", nr: "47 F", version: 1,
   title: "Sachaufgaben und Kombinieren",
   sub: "Rechenfragen, plus oder minus, Frage – Lösung – Antwort, Strichlisten, Streifenbilder und Kombinieren · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["ze", "rr", "geld"],
   hint: "Tipp: Spiele die Geschichte mit Plättchen nach.",
   notes: [
     ["Grundsätze", "Das Heft gehört zur Grundlagen-Reihe und richtet sich an Kinder, die beim Sachrechnen viel Zeit, Handeln und Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu; oft gibt es nur zwei Antworten zur Wahl. Texte können mit dem Lautsprecher vorgelesen werden."],

@@ -12,7 +12,7 @@ const HEFT = {
   id: "heft2f", nr: "2 F", version: 1,
   title: "Zehnerzahlen und Bündeln",
   sub: "Zehner bündeln, Zehnerzahlen kennen und damit rechnen · in kleinen Schritten",
-  tool: "ze", toolLabel: "🧮<br>Material",
+  tool: ["ze", "stt:ze"],
   hint: "Tipp: Nimm das Material (Knopf unten rechts) und lege die Aufgabe mit Zehnern.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Rechnen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede neue Aufgabenart beginnt mit einem gelösten Beispiel, danach werden die Hilfen schrittweise weniger. Der Weg führt vom Material über das Bild und die Vorstellung zum Rechnen ohne Hilfe. Material bleibt jederzeit erlaubt (Knopf „Material“: Zehner und Einer legen, bündeln, entbündeln)."],

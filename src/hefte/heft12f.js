@@ -4,7 +4,7 @@ const HEFT = {
   id: "heft12f", nr: "12 F", version: 1,
   title: "Subtrahieren ohne Überschreiten",
   sub: "Erst die Zehner weg, dann die Einer · in kleinen Schritten",
-  tool: "ze", toolLabel: "🧮<br>Material",
+  tool: ["ze", "rr", "ht"],
   hint: "Tipp: Zerlege die zweite Zahl. Erst die Zehner weg, dann die Einer.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Rechnen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede neue Aufgabenart beginnt mit einem gelösten Beispiel, danach werden die Hilfen schrittweise weniger. Material bleibt jederzeit erlaubt."],

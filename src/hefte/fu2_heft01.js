@@ -5,7 +5,7 @@ const HEFT = {
   id: "fu2heft01", nr: "1", klasse: 2, fuchs: "2", version: 1,
   title: "Zahlen-Detektive",
   sub: "Ziffern, Stellenwerte und Zahlenrätsel im Zahlenraum bis 100",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["stt:ze", "ht", "zk", "ze"],
   hint: "Hier geht es nicht um schnelles Rechnen, sondern ums Nachdenken, Entdecken und Erklären. Du darfst Fehler machen und neu anfangen.",
   notes: [
     ["Grundidee", "Das Heft vertieft das Stellenwertverständnis, ohne den Zahlenraum zu erweitern. Die Kinder arbeiten mit Ziffern, Stellenwerttafel, Hundertertafel und Zahlenstrahl und müssen dabei systematisch vorgehen, Vollständigkeit begründen und Aussagen prüfen."],

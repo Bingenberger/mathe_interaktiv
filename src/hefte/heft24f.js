@@ -4,7 +4,7 @@ const HEFT = {
   id: "heft24f", nr: "24 F", version: 1,
   title: "Malaufgaben verstehen",
   sub: "Gleich große Gruppen, plus und mal, Einmaleins mit 2, 10 und 5 · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["pf", "zf", "ze"],
   hint: "Tipp: Erst: Wie oft? Dann: Wie viele?",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Rechnen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede neue Aufgabenart beginnt mit einem gelösten Beispiel, danach werden die Hilfen schrittweise weniger. Material bleibt jederzeit erlaubt."],
@@ -44,7 +44,7 @@ const PAGES = [
    tip: { l: ["Ich sage es so:"], vis: { grp: GRP("tuete", KEK, [2, 2, 2, 2]) }, r: ["4 Tüten mit je 2 Keksen."] },
    tasks: [
     { lv: 1, txt: "Wie viele Gruppen? Wie viele in jeder Gruppe?", cols: 2, items: [JE("tuete", KEK, 4, 2, true), JE("schachtel", STE, 3, 5), JE("schachtel", EIE, 2, 6, false, "Kartons"), JE("teller", APF, 5, 3)] },
-    { lv: 1, mat: true, txt: "Lege mit Plättchen: 3 Gruppen mit je 4 Plättchen. Zeige es deinem Partner.", cols: 1, items: [LEG("teller", PLA, 3, 4, "3 Gruppen mit je 4 Plättchen")] },
+    { lv: 1, mat: "zf", txt: "Lege mit Plättchen: 3 Gruppen mit je 4 Plättchen. Zeige es deinem Partner.", cols: 1, items: [LEG("teller", PLA, 3, 4, "3 Gruppen mit je 4 Plättchen")] },
     { lv: 1, txt: "Ergänze.", cols: 2, items: [JE("glas", KUG, 2, 4), JE("teller", APF, 6, 2)] },
     { lv: 1, txt: "Lege: 2 Tüten mit je 5 Keksen.", cols: 1, items: [LEG("tuete", KEK, 2, 5, "2 Tüten mit je 5 Keksen")] },
    ], more: "je" },
@@ -105,7 +105,7 @@ const PAGES = [
     { lv: 1, txt: "", cols: 3, items: [4, 7, 2].map(n => ({ e: [`${n} Zehner = [${10 * n}]`, `${n} · 10 = [${10 * n}]`] })) },
     { lv: 1, txt: "Zähle in 10er-Schritten.", cols: 1, items: [{ reihe: range(1, 10).map(i => i < 2 ? String(10 * i) : `[${10 * i}]`), lab: "10er-Schritte" }] },
     { lv: 2, txt: "Ergänze.", cols: 2, items: ERG([30, 60, 90, 50], 10) },
-    { lv: 1, mat: true, txt: "Lege mit Zehnerstreifen und rechne: 4 · 10 und 8 · 10.", cols: 2, items: [4, 8].map(n => ({ str: STR(n), e: [`${n} · 10 = [${10 * n}]`] })) },
+    { lv: 1, mat: "ze", txt: "Lege mit Zehnerstreifen und rechne: 4 · 10 und 8 · 10.", cols: 2, items: [4, 8].map(n => ({ str: STR(n), e: [`${n} · 10 = [${10 * n}]`] })) },
    ], more: "r10" },
  /* S. 11 */
  { t: "Einmaleins mit 5",

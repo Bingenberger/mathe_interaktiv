@@ -5,7 +5,7 @@ const HEFT = {
   id: "fu3heft01", nr: "1", klasse: 3, fuchs: "3", version: 1,
   title: "Zahlen-Detektive",
   sub: "Zahlen bis 1000 entdecken, ordnen und begründen",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["stt", "tb", "zk", "hze"],
   hint: "Der Fuchs-Tipp verrät dir keine Lösung. Er zeigt dir, wie du anfangen kannst. Fuchs-Forscher arbeiten geschickt, ordentlich und begründen ihre Ideen.",
   notes: [
     ["Leitideen", "Zahlen und Operationen (Zahldarstellungen und Zahlbeziehungen verstehen); Muster und Strukturen."],

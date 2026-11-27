@@ -5,7 +5,7 @@ const HEFT = {
   id: "heft39f", nr: "39 F", version: 1,
   title: "Würfelnetze und Baupläne",
   sub: "Würfelnetze, Würfel zählen, Baupläne und Winkelsteine · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["wb", "netz", "koe"],
   hint: "Tipp: Baue mit echten Würfeln nach.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die in der Geometrie mehr Zeit, mehr Handeln und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Holzwürfel und Karopapier sollten bereitliegen."],
@@ -34,7 +34,7 @@ const PAGES = [
  { t: "Würfelnetze", foot: "Netze auf Karopapier zeichnen, ausschneiden und falten. Immer nur zwei Netze vergleichen.",
    tip: { l: ["Ein Würfel hat 6 Flächen.", "Ein Würfelnetz hat 6 Quadrate."], vis: { netz: NETZ(KREUZ) }, r: ["Ich falte es zu einem Würfel."] },
    tasks: [
-    { lv: 1, mat: true, txt: "Welches Netz wird ein Würfel? Tippe an.", cols: 1, items: [NETZWAHL(KREUZ, N_REIHE6, true), NETZWAHL(N_BLOCK, N_TREPPE, false), NETZWAHL(N_KREUZ2, N_FALSCH, true)] },
+    { lv: 1, mat: "netz", txt: "Welches Netz wird ein Würfel? Tippe an.", cols: 1, items: [NETZWAHL(KREUZ, N_REIHE6, true), NETZWAHL(N_BLOCK, N_TREPPE, false), NETZWAHL(N_KREUZ2, N_FALSCH, true)] },
     { lv: 2, txt: "Und hier?", cols: 1, items: [NETZWAHL(N_L, N_X, true)] },
    ], more: "netz" },
  /* S. 3 */

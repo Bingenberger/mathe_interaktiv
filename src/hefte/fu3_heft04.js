@@ -5,7 +5,7 @@ const HEFT = {
   id: "fu3heft04", nr: "4", klasse: 3, fuchs: "3", version: 1,
   title: "Mal-Forscher und Teiler",
   sub: "Multiplizieren, dividieren und Zahleigenschaften entdecken",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["pf", "teil"],
   hint: "Der Fuchs-Tipp verrät dir keine Lösung. Er zeigt dir, wie du anfangen kannst. Fuchs-Forscher arbeiten geschickt, ordentlich und begründen ihre Ideen.",
   notes: [
     ["Leitideen", "Zahlen und Operationen (Multiplikation/Division verstehen, Rechengesetze nutzen); Muster und Strukturen (Teilbarkeit, Zahleigenschaften)."],

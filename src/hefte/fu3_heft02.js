@@ -5,7 +5,7 @@ const HEFT = {
   id: "fu3heft02", nr: "2", klasse: 3, fuchs: "3", version: 1,
   title: "Rechen-Forscher Plus und Minus",
   sub: "Rechenwege vergleichen, Muster entdecken, Ergebnisse begründen",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["hze", "stt", "zk"],
   hint: "Der Fuchs-Tipp verrät dir keine Lösung. Er zeigt dir, wie du anfangen kannst. Fuchs-Forscher arbeiten geschickt, ordentlich und begründen ihre Ideen.",
   notes: [
     ["Leitideen", "Zahlen und Operationen (Rechenoperationen verstehen, Rechenstrategien flexibel nutzen); Muster und Strukturen."],

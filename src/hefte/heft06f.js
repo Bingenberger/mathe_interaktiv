@@ -5,7 +5,7 @@ const HEFT = {
   id: "heft6f", nr: "6 F", version: 1,
   title: "Rechnen ohne Überschreiten",
   sub: "Zehner und Einer dazu und weg · in kleinen Schritten",
-  tool: "ze", toolLabel: "🧮<br>Material",
+  tool: ["ze", "rr", "ht"],
   hint: "Tipp: Zehner oder Einer? Lege die Aufgabe mit dem Material (Knopf unten rechts).",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Rechnen mehr Zeit und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Jede neue Aufgabenart beginnt mit einem gelösten Beispiel, danach werden die Hilfen schrittweise weniger. Material bleibt jederzeit erlaubt."],

@@ -4,7 +4,7 @@ const HEFT = {
   id: "heft40f", nr: "40 F", version: 1,
   title: "Flächen und Geobrett",
   sub: "Dreieck, Kreis, Quadrat, Rechteck, nachzeichnen, auslegen und spannen · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["geo", "karo"],
   hint: "Tipp: Zähle die Ecken. Vergleiche die Seiten.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die in der Geometrie mehr Zeit, mehr Handeln und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu."],
@@ -64,7 +64,7 @@ const PAGES = [
  { t: "Plättchen legen", foot: "Plättchen direkt auf die Figur legen.",
    tip: { l: ["Die Linien zeigen die Plättchen."], vis: { fig: { polys: [[[10, 10], [60, 10], [60, 60], [10, 60]], [[60, 10], [110, 60], [60, 60]]], outline: [[10, 10], [60, 10], [110, 60], [10, 60]], w: 120, h: 70 } } },
    tasks: [
-    { lv: 1, mat: true, txt: "Lege mit Plättchen auf die Figur. Wie viele brauchst du?", cols: 2, items: [LEGE(HAUS, "Haus", 2, 2), LEGE(RAUTE, "Raute", 0, 4)] },
+    { lv: 1, mat: "hand", txt: "Lege mit Plättchen auf die Figur. Wie viele brauchst du?", cols: 2, items: [LEGE(HAUS, "Haus", 2, 2), LEGE(RAUTE, "Raute", 0, 4)] },
     { lv: 2, txt: "Lege nach.", cols: 1, items: [{ e: ["Ein großes Quadrat und ein großes Dreieck: zusammen [2] Plättchen."], small: true }, { e: ["4 kleine Quadrate ergeben ein großes [Quadrat]."], small: true }, { e: ["2 große Dreiecke: Das sind [2] Plättchen."], small: true }] },
    ], more: "geo" },
  /* S. 7 */

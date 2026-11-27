@@ -5,7 +5,7 @@ const HEFT = {
   id: "heft34f", nr: "34 F", version: 1,
   title: "Flächen",
   sub: "Kreis, Dreieck, Quadrat, Rechteck, Ansichten und Auslegen · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["geo", "karo"],
   hint: "Tipp: Zähle die Ecken. Vergleiche die Seiten.",
   notes: [
     ["Grundsätze", "Das Heft gehört zur Grundlagen-Reihe und richtet sich an Kinder, die in der Geometrie viel Zeit, Handeln und Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu; meist gibt es nur zwei Antworten zur Wahl."],
@@ -59,13 +59,13 @@ const PAGES = [
  { t: "Von vorn", foot: "Nachbauen und auf Augenhöhe anschauen. Nur zwei Bilder zur Wahl; das falsche ist seitenverkehrt.",
    tip: { l: ["Ich schaue von vorn.", "Ich sehe die Türme nebeneinander."], multi: [{ turm: TURM([1, 2]) }, { bw: { ...BW([{ flat: [1, 2] }], 0), mode: "show" } }], ops: ["von vorn:"] },
    tasks: [
-    { lv: 1, mat: true, txt: "Was siehst du von vorn? Tippe an.", cols: 1, items: [VORN2([1, 4, 1], [1, 4, 1], [1, 4, 0], true), VORN2([3, 2, 1], [1, 2, 3], [3, 2, 1], false), VORN2([2, 2, 1], [2, 2, 1], [1, 2, 2], true), VORN2([1, 2, 3], [3, 2, 1], [1, 2, 3], false)] },
+    { lv: 1, mat: "wb", txt: "Was siehst du von vorn? Tippe an.", cols: 1, items: [VORN2([1, 4, 1], [1, 4, 1], [1, 4, 0], true), VORN2([3, 2, 1], [1, 2, 3], [3, 2, 1], false), VORN2([2, 2, 1], [2, 2, 1], [1, 2, 2], true), VORN2([1, 2, 3], [3, 2, 1], [1, 2, 3], false)] },
    ], more: "vorn" },
  /* S. 6 */
  { t: "Auslegen mit Hilfslinien", foot: "Plättchen: Quadrat 4 cm × 4 cm, Dreieck = halbes Quadrat.",
    tip: { l: ["Ich lege die Plättchen genau auf die gestrichelten Linien."], eq: `<svg viewBox="0 0 120 50" width="150"><path d="M10 8 L50 45 L10 45Z" fill="#fff" stroke="#333"/><rect x="70" y="8" width="37" height="37" fill="#fff" stroke="#333"/></svg><br>Dreieck · Quadrat` },
    tasks: [
-    { lv: 1, mat: true, txt: "Lege die Plättchen auf die Figur (auf Papier). Wie viele brauchst du?", cols: 2, items: [LEG(PFEIL, 1, 2), LEG(HAUS, 2, 2)] },
+    { lv: 1, mat: "hand", txt: "Lege die Plättchen auf die Figur (auf Papier). Wie viele brauchst du?", cols: 2, items: [LEG(PFEIL, 1, 2), LEG(HAUS, 2, 2)] },
     { lv: 2, txt: "Lege aus. Wie viele Dreiecke brauchst du?", cols: 2, items: [LEG(RAUTE, 0, 4)] },
     { lv: 1, txt: "Lege aus. Zwei Dreiecke ergeben ein Quadrat.", cols: 2, items: [LEG(QUAD2, 0, 2), LEG(RECHT2, 2, 0)] },
    ], more: "vorn" },

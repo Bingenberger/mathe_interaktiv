@@ -4,7 +4,7 @@ const HEFT = {
   id: "heft41f", nr: "41 F", version: 1,
   title: "Symmetrie und Spiegelbilder",
   sub: "Symmetrisch oder nicht, Spiegelbilder, Buchstaben, Faltschnitt und Falten · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["karo", "geo"],
   hint: "Tipp: Stelle einen Spiegel auf die Linie.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die in der Geometrie mehr Zeit, mehr Handeln und mehr Struktur brauchen. Pro Seite kommt höchstens ein neuer Gedanke dazu. Spiegel, Papier und Schere sollten bereitliegen."],
@@ -66,7 +66,7 @@ const PAGES = [
  /* S. 7 */
  { t: "Falten", foot: "Lehrkraft faltet jeden Schritt vor. Kanten gut nachstreichen.",
    tasks: [
-    { lv: 1, mat: true, txt: "Falte einen Hund. Mache Schritt für Schritt.", cols: 2, items: [["1. Falte die Ecke oben nach unten.", "📄"], ["2. Falte die beiden Ecken nach unten.", "🔻"], ["3. Falte die Spitze ein Stück nach oben.", "🔺"], ["4. Male ein Gesicht.", "🐶"]].map(([t, ic]) => ({ html: `<div style="font-size:40px">${ic}</div><div style="font-size:17px">${t}</div>`, choice: { q: "", opts: ["geschafft ✔"], ok: 0 } })) },
+    { lv: 1, mat: "hand", txt: "Falte einen Hund. Mache Schritt für Schritt.", cols: 2, items: [["1. Falte die Ecke oben nach unten.", "📄"], ["2. Falte die beiden Ecken nach unten.", "🔻"], ["3. Falte die Spitze ein Stück nach oben.", "🔺"], ["4. Male ein Gesicht.", "🐶"]].map(([t, ic]) => ({ html: `<div style="font-size:40px">${ic}</div><div style="font-size:17px">${t}</div>`, choice: { q: "", opts: ["geschafft ✔"], ok: 0 } })) },
     { lv: 1, txt: "Faltest du an der Linie, passen beide Hälften aufeinander? Tippe an.", cols: 3, items: [JN(F_DREI, 1), JN(F_HAUS, 1), JN(F_L, 0)] },
    ], more: "sym" },
  /* S. 8 */

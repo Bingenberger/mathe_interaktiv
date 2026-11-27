@@ -4,7 +4,7 @@ const HEFT = {
   id: "k3heft24f", nr: "24 F", klasse: 3, version: 1,
   title: "Symmetrie und Muster",
   sub: "Symmetrisch oder nicht, Achsen einzeichnen, Spiegelbilder, Falten, Muster · in kleinen Schritten",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["karo", "geo"],
   hint: "Tipp: Stelle einen Spiegel auf die Linie. Zähle die Kästchen bis zur Achse.",
   notes: [
     ["Grundsätze", "Das Heft richtet sich an Kinder, die in der Geometrie mehr Zeit, mehr Handeln und mehr Struktur brauchen. Spiegel, Papier und Schere sollten bereitliegen."],

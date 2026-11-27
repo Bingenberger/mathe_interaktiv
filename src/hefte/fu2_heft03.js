@@ -5,7 +5,7 @@ const HEFT = {
   id: "fu2heft03", nr: "3", klasse: 2, fuchs: "2", version: 1,
   title: "Mauern und Dreiecke",
   sub: "Zahlenmauern und Rechendreiecke erforschen",
-  tool: "zf", toolLabel: "🔴🔵<br>Plättchen",
+  tool: ["ze", "zf"],
   hint: "Hier geht es nicht um schnelles Rechnen, sondern ums Nachdenken, Entdecken und Erklären. Du darfst Fehler machen und neu anfangen.",
   notes: [
     ["Grundidee", "Zahlenmauern und Rechendreiecke sind substanzielle Aufgabenformate: Sie verbinden Rechenübung mit Entdecken. Die Seiten führen vom Lösen mit Lücken über das operative Verändern („Was passiert, wenn …?“) zum Verallgemeinern (Deckstein = a + 2b + c; Außensumme = 2 · Innensumme)."],
