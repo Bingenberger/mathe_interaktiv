@@ -71,7 +71,7 @@ async function solvePage(page, smile = 0) {
       for (let r = 0; r < t.length; r++) { const cur = await box.evaluate((b, r) => S.fld[VKEYS.filter(k => k.startsWith(CUR + "."))[[...document.querySelectorAll("#main .task .vis.need")].indexOf(b)]], r); const now = cur ? (cur[r] === "a" ? 10 : +cur[r]) : null;
         const st = now ?? (await page.evaluate(i => rrStruct(VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]].start || 0, VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]].rows), i))[r];
         if (st !== t[r]) await box.locator("g.rb").nth(r * 10 + (t[r] > st ? t[r] - 1 : t[r])).click(); } }
-    if (sp.t === "pk") { const okl = await page.evaluate(i => VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]].ok, i); for (const o of okl) await box.locator(".pko", { hasText: new RegExp("^" + o + "$") }).click(); }
+    if (sp.t === "pk") { const okl = await page.evaluate(i => VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]].ok, i); for (const o of okl) await box.locator(".pko", { hasText: new RegExp("^" + String(o).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$") }).click(); }
     if (sp.t === "perl") { await box.locator("circle.pb.tap").last().click(); }
     if (sp.t === "grp") { const g = await page.evaluate(i => { const s = VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]]; return [s.target, s.start]; }, i);
       for (let j = 0; j < g[0].length; j++) for (let k = g[1][j]; k < g[0][j]; k++) await box.locator(".gcol").nth(j).locator('button[aria-label="eins dazu"]').click(); }
@@ -125,6 +125,12 @@ async function solvePage(page, smile = 0) {
     if (sp.t === "kombi") { const [T, B] = await page.evaluate(i => { const s = VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]]; return [s.top.length, s.bot.length]; }, i);
       let k = 0; for (let a = 0; a < T; a++) for (let b = 0; b < B; b++) { for (let x = 0; x <= a; x++) await box.locator(`button[aria-label="Möglichkeit ${k + 1} oben"]`).click(); for (let x = 0; x <= b; x++) await box.locator(`button[aria-label="Möglichkeit ${k + 1} unten"]`).click(); k++; } }
     if (sp.t === "rad") { const n = await page.evaluate(i => VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]].n, i); for (let k = 0; k < n; k++) { await box.locator(`path.rseg[data-i="${k}"]`).dispatchEvent("click"); if (k === n - 1) await box.locator(`path.rseg[data-i="${k}"]`).dispatchEvent("click"); } }
+    if (sp.t === "zeb") { const z = await page.evaluate(i => VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]], i);
+      if (z.mode === "add") { for (let k = 0; k < (z.ah || 0); k++) await box.locator("button", { hasText: "+ Hunderter" }).click(); for (let k = 0; k < z.az; k++) await box.locator("button", { hasText: "+ Zehner" }).click(); for (let k = 0; k < z.ae; k++) await box.locator("button", { hasText: "+ Einer" }).click(); }
+      else { for (let k = 0; k < (z.xh || 0); k++) await box.locator('g.zbi[data-t="h"]').nth(0).dispatchEvent("click"); for (let k = 0; k < z.xz; k++) await box.locator('g.zbi[data-t="z"]').nth(0).dispatchEvent("click"); for (let k = 0; k < z.xe; k++) await box.locator('g.zbi[data-t="e"]').nth(0).dispatchEvent("click"); } }
+    if (sp.t === "sth" || sp.t === "skz") { const d = await page.evaluate(i => { const s = VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]]; return digitsOf(s.n, s._t === "skz" ? "HZE" : s.cols); }, i);
+      if (sp.t === "sth") { for (let c = 0; c < d.length; c++) for (let k = 0; k < d[c]; k++) await box.locator("button.sthC").nth(c).click(); }
+      else { const L = ["+ □", "+ |", "+ •"]; for (let c = 0; c < 3; c++) for (let k = 0; k < d[c]; k++) await box.locator("button", { hasText: L[c] }).click(); } }
     if (TESTHOOKS[sp.t]) await TESTHOOKS[sp.t](page, box, sp);
     ok(await box.evaluate(b => b.classList.contains("ok")), `  Material ${i + 1} (${sp.t}/${sp.mode || "bündeln"}) richtig erkannt`);
   }

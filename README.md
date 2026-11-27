@@ -1,6 +1,6 @@
-# Mathe Klasse 2 · Interaktive Förderhefte
+# Mathe interaktiv · Klasse 2 und 3
 
-53 interaktive Förderhefte Mathematik für Klasse 2 (Heft 1 F bis 53 F): Zahlen bis 100, Plus und Minus, Mal und Geteilt, Geometrie, Größen, Sachrechnen sowie Daten und Zufall.
+Interaktive Mathe-Hefte für Klasse 2 und 3: 53 Förderhefte Klasse 2 (1 F–53 F), 35 Förderhefte Klasse 3 (1 F–35 F), Fuchshefte (Forderhefte) folgen.
 
 **Übersichtsseite:** `index.html` – über GitHub Pages: <https://bingenberger.github.io/mathe_interaktiv/>
 

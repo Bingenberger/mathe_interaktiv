@@ -11,6 +11,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SRC, DIST = ROOT / "src", ROOT / "dist"
 
+KLASSEN = [("k2", "Klasse 2", "Förderhefte (F)"), ("k3", "Klasse 3", "Förderhefte (F)"), ("fu", "Fuchshefte", "Forderhefte für Klasse 2 und 3")]
+GROUPS_K3 = [
+    (1, 10, "Addieren und Subtrahieren bis 1000", "Zahlen bis 1000, Stellentafel, Nachbarzahlen, im Kopf und schriftlich rechnen", "🔢"),
+    (11, 19, "Multiplizieren und Dividieren", "Einmaleins, Dividieren mit Rest, mal 10 und 100, halbschriftlich", "✖️"),
+    (20, 24, "Geometrie", "Wahrnehmung, Körper, Würfelgebäude, Pläne und Flächen, Symmetrie", "🔷"),
+    (25, 35, "Sachrechnen und Größen", "Sachaufgaben, Geld mit Komma, Zeit, Längen, Gewichte, Daten und Zufall", "📏"),
+]
 GROUPS = [
     (1, 10, "Zahlen bis 100", "Zehner und Einer, Hundertertafel, Zahlenstrahl, Rechenstrich, Rechenrahmen", "🔢"),
     (11, 16, "Plus und Minus", "Addieren und Subtrahieren mit und ohne Überschreiten, Ergänzen, Aufgabenfamilien", "➕"),
@@ -30,18 +37,19 @@ def collect():
     hefte = []
     pilot = ROOT / "heft1f_interaktiv.html"
     if pilot.exists():
-        hefte.append({"n": 1, "nr": "1 F", "title": "Wiederholung bis 20", "sub": "Zahlen bis 20, Plus und Minus, Verdoppeln und Halbieren · Pilotheft",
+        hefte.append({"kl": "k2", "n": 1, "nr": "1 F", "title": "Wiederholung bis 20", "sub": "Zahlen bis 20, Plus und Minus, Verdoppeln und Halbieren · Pilotheft",
                       "html": pilot.name, "zip": "dist/heft1f_scorm.zip" if (DIST / "heft1f_scorm.zip").exists() else None, "kb": pilot.stat().st_size // 1024})
-    for f in sorted((SRC / "hefte").glob("heft*.js")):
+    for f in sorted((SRC / "hefte").glob("*.js")):
         js = f.read_text(encoding="utf-8")
+        kl = "fu" if f.name.startswith("fu") else "k3" if f.name.startswith("k3_") else "k2"
         hid, nr = field(js, "id"), field(js, "nr")
         html = DIST / f"{hid}_interaktiv.html"
         if not html.exists():
             continue
         z = DIST / f"{hid}_scorm.zip"
-        hefte.append({"n": int(re.match(r"\d+", nr).group()), "nr": nr, "title": field(js, "title"), "sub": field(js, "sub"),
+        hefte.append({"kl": kl, "fuchs": field(js, "fuchs"), "n": int(re.match(r"\d+", nr).group()), "nr": nr, "title": field(js, "title"), "sub": field(js, "sub"),
                       "html": f"dist/{html.name}", "zip": f"dist/{z.name}" if z.exists() else None, "kb": html.stat().st_size // 1024})
-    return sorted(hefte, key=lambda h: h["n"])
+    return sorted(hefte, key=lambda h: (h["kl"], h.get("fuchs") or "", h["n"]))
 
 
 def card(h):
@@ -49,7 +57,7 @@ def card(h):
     z = (f'<a class="btn ghost" href="{h["zip"]}" download title="SCORM-1.2-Paket für Moodle">'
          f'<span aria-hidden="true">🎓</span> SCORM</a>') if h["zip"] else ""
     return f'''<article class="card" data-q="{escape((h["nr"] + " " + h["title"] + " " + h["sub"]).lower())}">
-  <div class="num">{h["n"]}<small>F</small></div>
+  <div class="num{' fx' if h['kl'] == 'fu' else ''}">{'🦊' if h['kl'] == 'fu' else ''}{h["n"]}<small>{'' if h['kl'] == 'fu' else 'F'}</small></div>
   <div class="body">
     <h3>{escape(h["title"])}</h3>
     <p>{sub}</p>
@@ -67,14 +75,23 @@ def build_index():
     owl = (SRC / "assets" / "owl.svg").read_text(encoding="utf-8").replace("{w}", "92").replace("{h}", "110")
     fonts = (SRC / "assets" / "fonts.css").read_text(encoding="utf-8")
     sections, nav = [], []
-    for a, b, name, desc, ic in GROUPS:
-        hs = [h for h in hefte if a <= h["n"] <= b]
+    tabs = []
+    for kid, kname, ksub in KLASSEN:
+      kh = [h for h in hefte if h["kl"] == kid]
+      if not kh:
+        continue
+      tabs.append(f'<button class="tab" type="button" data-k="{kid}">{escape(kname)} <small>{len(kh)}</small></button>')
+      groups = GROUPS if kid == "k2" else GROUPS_K3 if kid == "k3" else [(0, 99, "Fuchshefte Klasse 2", "Knobeln, forschen, entdecken", "🦊", "2"), (0, 99, "Fuchshefte Klasse 3", "Knobeln, forschen, entdecken", "🦊", "3")]
+      for g in groups:
+        a, b, name, desc, ic = g[:5]
+        hs = [h for h in kh if a <= h["n"] <= b and (len(g) < 6 or h.get("fuchs") == g[5])]
         if not hs:
             continue
-        sid = re.sub(r"[^a-z]+", "-", name.lower()).strip("-")
-        nav.append(f'<a href="#{sid}"><span aria-hidden="true">{ic}</span> {escape(name)}</a>')
-        sections.append(f'''<section class="grp" id="{sid}">
-  <header><span class="gi" aria-hidden="true">{ic}</span><div><h2>{escape(name)} <span class="cnt">Heft {a}–{b} F</span></h2><p>{escape(desc)}</p></div></header>
+        sid = kid + "-" + re.sub(r"[^a-z]+", "-", name.lower()).strip("-")
+        nav.append(f'<a href="#{sid}" data-k="{kid}"><span aria-hidden="true">{ic}</span> {escape(name)}</a>')
+        rng = "" if kid == "fu" else f'<span class="cnt">Heft {a}–{b} F</span>'
+        sections.append(f'''<section class="grp" id="{sid}" data-k="{kid}">
+  <header><span class="gi" aria-hidden="true">{ic}</span><div><h2>{escape(name)} {rng}</h2><p>{escape(desc)}</p></div></header>
   <div class="grid">
 {chr(10).join(card(h) for h in hs)}
   </div>
@@ -85,8 +102,8 @@ def build_index():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mathe Klasse 2 · Interaktive Förderhefte</title>
-<meta name="description" content="{len(hefte)} interaktive Förderhefte Mathematik für Klasse 2: im Browser starten, offline nutzen, als SCORM-Paket in Moodle einbinden.">
+<title>Mathe interaktiv · Förder- und Forderhefte Klasse 2 und 3</title>
+<meta name="description" content="{len(hefte)} interaktive Mathe-Hefte für Klasse 2 und 3: im Browser starten, offline nutzen, als SCORM-Paket in Moodle einbinden.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦉</text></svg>">
 <style>
 {fonts}
@@ -111,6 +128,11 @@ a{{color:inherit}}
 .search:focus-within{{border-color:var(--lila)}}
 .search input{{flex:1;border:0;outline:0;background:none;font:inherit;font-size:17px;padding:10px 0;color:inherit;min-width:0}}
 nav.jump{{display:flex;gap:6px;flex-wrap:wrap}}
+.tabs{{display:flex;gap:6px;flex:0 0 auto}}
+.tab{{font:inherit;font-weight:700;font-size:16px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:inherit;cursor:pointer}}
+.tab small{{font-weight:400;color:var(--mute)}}
+.tab.on{{background:var(--lila-d);border-color:var(--lila-d);color:#fff}}.tab.on small{{color:#eee}}
+.num.fx{{background:#f0904a;font-size:20px}}
 nav.jump a{{text-decoration:none;font-size:14px;padding:6px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);white-space:nowrap}}
 nav.jump a:hover{{border-color:var(--lila)}}
 main{{padding:10px 0 40px}}
@@ -150,12 +172,13 @@ footer{{border-top:1px solid var(--line);color:var(--mute);font-size:14px;paddin
 <div class="hero"><div class="wrap">
   {owl}
   <div>
-    <h1>Mathe Klasse 2 · Interaktive Förderhefte</h1>
-    <p>{len(hefte)} Förderhefte zum Üben am Tablet oder Computer: mit Tipps der Eule, Material zum Antippen und sofortiger Rückmeldung.</p>
+    <h1>Mathe interaktiv · Klasse 2 und 3</h1>
+    <p>{len(hefte)} Hefte zum Üben am Tablet oder Computer: mit Tipps der Eule, Material zum Antippen und sofortiger Rückmeldung.</p>
     <ul class="facts"><li>📴 läuft offline</li><li>💾 speichert nur im Browser</li><li>👧🧒 mehrere Kinder pro Gerät</li><li>🎓 SCORM für Moodle</li></ul>
   </div>
 </div></div>
 <div class="bar"><div class="wrap">
+  <div class="tabs" role="tablist">{"".join(tabs)}</div>
   <label class="search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Heft suchen, z. B. „Einmaleins“ oder „Uhr“" aria-label="Heft suchen"></label>
   <nav class="jump" aria-label="Themen">{"".join(nav)}</nav>
 </div></div>
@@ -168,15 +191,20 @@ footer{{border-top:1px solid var(--line);color:var(--mute);font-size:14px;paddin
   <div><h3>🎓 SCORM-Paket</h3><p>Zum Hochladen in Moodle (Aktivität „Lernpaket“). Fortschritt und Punkte landen dann in der Bewertung.</p></div>
 </div>
 </main>
-<footer><div class="wrap">Interaktive Umsetzung der Förderhefte Mathematik Klasse 2 · Lösungen und Hinweise für Lehrkräfte stecken in jedem Heft (Lehrkraft-Bereich).</div></footer>
+<footer><div class="wrap">Interaktive Umsetzung der Förder- und Forderhefte Mathematik Klasse 2 und 3 · Lösungen und Hinweise für Lehrkräfte stecken in jedem Heft (Lehrkraft-Bereich).</div></footer>
 <script>
 const q = document.getElementById("q"), cards = [...document.querySelectorAll(".card")], grps = [...document.querySelectorAll(".grp")];
-q.addEventListener("input", () => {{
-  const t = q.value.trim().toLowerCase().split(/\\s+/).filter(Boolean);
+let K = (location.hash.match(/^#(k2|k3|fu)/) || [, "k2"])[1];
+const apply = () => {{
+  const t = q.value.trim().toLowerCase().split(/\\s+/).filter(Boolean), all = t.length > 0;
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.k === K && !all));
+  document.querySelectorAll("nav.jump a").forEach(a => a.hidden = all || a.dataset.k !== K);
   cards.forEach(c => c.hidden = !t.every(w => c.dataset.q.includes(w)));
-  grps.forEach(g => g.hidden = !g.querySelector(".card:not([hidden])"));
-  document.getElementById("empty").style.display = cards.some(c => !c.hidden) ? "none" : "block";
-}});
+  grps.forEach(g => g.hidden = (!all && g.dataset.k !== K) || !g.querySelector(".card:not([hidden])"));
+  document.getElementById("empty").style.display = grps.some(g => !g.hidden) ? "none" : "block";
+}};
+document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => {{ K = b.dataset.k; q.value = ""; history.replaceState(null, "", "#" + K); apply(); }}));
+q.addEventListener("input", apply); apply();
 </script>
 </body>
 </html>
