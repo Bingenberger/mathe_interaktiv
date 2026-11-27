@@ -1,0 +1,8 @@
+/* Fuchshefte (Forderhefte): oranges Farbschema */
+:root{--lila:#f0a868;--lila-d:#c25a12;--tip:#fdf0e4;--bg:#fbf6f1}
+.mk.l2::after,.mk.l3::after{content:"🐾";position:absolute;font-size:11px;right:-14px;top:-4px}
+.mk.l3::after{content:"🐾🐾";right:-26px}
+.mk{position:relative}
+.mk.l3{clip-path:none;border-radius:6px;padding-top:0;height:auto}
+.mk.l2{margin-right:12px}.mk.l3{margin-right:24px}
+.mk{background:#d9782f}th,.zt th,.tabw th{background:#fbe7d4}

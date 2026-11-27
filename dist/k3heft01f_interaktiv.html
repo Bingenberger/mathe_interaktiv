@@ -506,6 +506,21 @@ button.sthC{cursor:pointer;font:inherit}
 .splan{border-collapse:collapse;background:#f4faf2}.splan th{padding:2px 8px;font-size:15px;color:var(--mute)}.splan td{width:62px;height:54px;border:1.5px solid #7a8f99;text-align:center;font-size:24px;line-height:1}.splan td small{display:block;font-size:10px;color:#555}
 .sac.scom{font-size:20px;font-weight:700;border-color:transparent;padding:0}
 
+/* Freie Begründungen (Fuchshefte) */
+.nwrap{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+textarea.note{width:100%;font:inherit;font-size:17px;padding:8px 10px;border:2px dashed var(--line);border-radius:10px;background:var(--card);color:inherit;resize:vertical;min-height:3.2em}
+textarea.note:focus{outline:none;border-color:var(--lila);border-style:solid}
+.nbtn{font:inherit;font-size:14px;padding:5px 12px;border-radius:999px;border:1.5px solid var(--lila);background:var(--card);color:inherit;cursor:pointer}
+.nbtn:disabled{opacity:.45;cursor:default}
+.nlos{background:var(--tip);border-radius:10px;padding:8px 10px;font-size:15px}
+table.h100{border-collapse:collapse;margin:4px auto;font-size:13px;max-width:100%}
+table.h100 td{border:1px solid #9aa;width:30px;height:24px;text-align:center;padding:0;color:#222;background:#fff}
+table.h100.mini td{width:38px;height:30px;font-size:16px}table.h100 td.leer{border:none;background:none}
+@media (max-width:480px){table.h100 td{width:auto;font-size:11px;height:22px}}
+.gt.drei{gap:6px;padding:4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='50,3 13,78 87,78' fill='%23fdf3e6' stroke='%23333' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat;background-size:100% 100%}
+.gt.drei .gc{margin:0}.gt.drei .gc.ci{border-radius:50%;width:46px;height:46px;justify-self:center}
+@media (max-width:700px){.gt.drei .gc.ci{width:36px;height:36px}}
+
 </style>
 </head>
 <body>
@@ -578,6 +593,9 @@ let ANYG = 0;
 const ANY = (sol, n = sol.length) => { const g = "~any" + (++ANYG) + "=" + sol.join("/"); return Array.from({ length: n }, () => `[${g}]`); };
 /** Zahlen anmalen: PK(Auswahl, richtige) */
 const PK = (opts, ok) => ({ opts, ok, mode: "lay" });
+/** Rechendreieck: RDREI([oben, links, rechts] innen, Maske "iiiaaa" (innen oben/links/rechts, außen links/rechts/unten), "g" vorgegeben / "b" Lücke) */
+const RDREI = (inn, mask) => { const [t, l, r] = inn, v = [t, l, r, t + l, t + r, l + r], pos = [[0, 2], [2, 1], [2, 3], [1, 0], [1, 4], [3, 2]];
+  return { gt: v.map((x, i) => [...pos[i], mask[i] === "g" ? String(x) : `[${x}]`, i < 3 ? "ci" : "co"]), gtk: "drei", lab: `Rechendreieck ${inn.join(", ")}` }; };
 /** Rechenmauer: MAUER([unten …], Maske je Reihe von oben, "g" vorgegeben / "b" Lücke), z. B. MAUER([5, 3, 4], ["b", "bg", "ggg"]) */
 const MAUER = (base, mask) => { const rows = [base]; while (rows[0].length > 1) rows.unshift(rows[0].slice(1).map((v, i) => v + rows[0][i])); return { mauer: rows.map((r, ri) => r.map((v, i) => mask[ri][i] === "g" ? String(v) : `[${v}]`)), lab: `Rechenmauer ${base.join(", ")}` }; };
 /** Perlenketten: PERL(oben, unten) – die Perlen, die mehr sind, einkreisen (antippen) */
@@ -986,7 +1004,7 @@ const MORE = {
 
 const HEFT_ID = HEFT.id;
 const VERSION = HEFT.version || 1;
-const HNAME = `Heft ${HEFT.nr}`;
+const HNAME = HEFT.fuchs ? `Fuchsheft ${HEFT.nr}` : `Heft ${HEFT.nr}`;
 const HTITLE = `${HNAME} · ${HEFT.title}`;
 document.title = `${HTITLE} · interaktiv`;
 $("#toolBtn").innerHTML = HEFT.toolLabel || "🧮<br>Material";
@@ -1002,8 +1020,8 @@ const ZEN = ["Zehner", "Einer", "Zahl"];
 function compileItem(it, base, reg) {
   let lines = it.e || (it.haus ? it.haus.rows : []);
   if (it.reihe) lines = [it.reihe.join(" ")];
-  if (it.gt) lines = it.gt.map(c => c[2]);
-  if (it.mauer) lines = it.mauer.flat();
+  if (it.gt) lines = [...it.gt.map(c => c[2]), ...(it.e || [])];
+  if (it.mauer) lines = [...it.mauer.flat(), ...(it.e || [])];
   if (it.sa) { const m = saModel(it.sa), cells = [], meta = []; it._sam = m;
     const push = (s, kind, col, row) => { cells.push(s); meta.push({ kind, col, row }); };
     if (it.sa.method === "ab") for (let i = 0; i < m.C; i++) push(m.top[i] == null ? "" : `[${m.top[i]}]`, "top", i);
@@ -1020,9 +1038,10 @@ function compileItem(it, base, reg) {
     if (p.ans === undefined) return;
     p.key = `${base}.${li}.${k}`;
     const lab = it.lab ? it.lab + ": " : "";
-    LABEL[p.key] = it.zs && it.zs.jumps && li >= it.zs.flags.length + it.zs.under.length && li < it._zsN ? `${it.lab}: Sprung (▢)` : it.rs && li < it._zsN ? `${it.lab || "Rechenstrich"}: ${li < it.rs.pts.length ? "Stelle " + (li + 1) : "Sprung " + (li - it.rs.pts.length + 1)} (▢)` : it.rs ? `${it.lab || "Rechenstrich"}: ${lineText(ln, p.key)}` : it.zs && li < it._zsN ? `${it.lab}: ${li < it.zs.flags.length ? "Fähnchen" : "Kästchen"} (▢)` : it.zs ? `${it.lab}: ${lineText(ln, p.key)}` : it.gt ? `${it.lab || "Hundertertafel"}: Zeile ${it.gt[li][0] + 1}, Feld ${it.gt[li][1] + 1}` : li >= zeFrom && zeFrom >= 0 ? `${lab}${ZEN[li - zeFrom]}` : it.f && ln.length === 1 && !it.lab ? `Feld ablesen (${it.f.s.length} Punkte)` : lab + lineText(ln, p.key);
+    LABEL[p.key] = it.zs && it.zs.jumps && li >= it.zs.flags.length + it.zs.under.length && li < it._zsN ? `${it.lab}: Sprung (▢)` : it.rs && li < it._zsN ? `${it.lab || "Rechenstrich"}: ${li < it.rs.pts.length ? "Stelle " + (li + 1) : "Sprung " + (li - it.rs.pts.length + 1)} (▢)` : it.rs ? `${it.lab || "Rechenstrich"}: ${lineText(ln, p.key)}` : it.zs && li < it._zsN ? `${it.lab}: ${li < it.zs.flags.length ? "Fähnchen" : "Kästchen"} (▢)` : it.zs ? `${it.lab}: ${lineText(ln, p.key)}` : it.gt && li < it.gt.length ? `${it.lab || "Hundertertafel"}: Zeile ${it.gt[li][0] + 1}, Feld ${it.gt[li][1] + 1}` : li >= zeFrom && zeFrom >= 0 ? `${lab}${ZEN[li - zeFrom]}` : it.f && ln.length === 1 && !it.lab ? `Feld ablesen (${it.f.s.length} Punkte)` : lab + lineText(ln, p.key);
     reg(p.key, p.ans, it.ex);
   }));
+  if (it.note) it._nkey = `${base}.n`;
   if (it.choice) { it._key = `${base}.c`; LABEL[it._key] = it.choice.q; reg(it._key, String(it.choice.ok), false); if (it.choice.any) ANYC.add(it._key); }
   (it.multi || []).forEach((o, j) => {
     const t = VTYPES.find(t => o[t]); if (!t) return;
@@ -1133,7 +1152,7 @@ let S = null;        // Zustand des aktuellen Kindes
 let CUR = 0;         // aktuelle Seite
 function newState(name, uid) {
   return { heft: HEFT_ID, version: VERSION, name, uid: uid || null, created: new Date().toISOString(), updated: null, page: 0,
-    v: {}, st: {}, att: {}, wrong: {}, fld: {}, fok: {}, choice: {}, free: {}, blitz: {}, selbst: {}, time: {}, more: {}, sent: null, done: false };
+    v: {}, st: {}, att: {}, wrong: {}, fld: {}, fok: {}, choice: {}, free: {}, note: {}, blitz: {}, selbst: {}, time: {}, more: {}, sent: null, done: false };
 }
 function profiles() { try { return JSON.parse(store.get(PKEY) || "[]"); } catch (e) { return []; } }
 function stateKey(id) { return `${HEFT_ID}:v${VERSION}:${id}`; }
@@ -1641,11 +1660,11 @@ function zeCountEl(spec, ex) {
 
 /* ---------------------------------------------------------- Hundertertafel-Ausschnitt (Gitter mit Lücken) */
 function gtEl(it, ex) {
-  const g = h("div", { class: "gt" });
+  const g = h("div", { class: "gt" + (it.gtk ? " " + it.gtk : "") });
   const minR = Math.min(...it.gt.map(c => c[0])), minC = Math.min(...it.gt.map(c => c[1]));
-  it.gt.forEach(([r, c], li) => {
+  it.gt.forEach(([r, c, , cls], li) => {
     const p = it._lines[li][0];
-    g.append(h("span", { class: "gc" + (p.ans === undefined ? " gv" : ""), style: `grid-row:${r - minR + 1};grid-column:${c - minC + 1}` }, p.ans !== undefined ? blankInput(p, ex) : p.t));
+    g.append(h("span", { class: "gc" + (p.ans === undefined ? " gv" : "") + (cls ? " " + cls : ""), style: `grid-row:${r - minR + 1};grid-column:${c - minC + 1}` }, p.ans !== undefined ? blankInput(p, ex) : p.t));
   });
   return g;
 }
@@ -2530,7 +2549,7 @@ function tipEl(tip) {
   if (tip.zs) board.append(zsEl(compileItem(JSON.parse(JSON.stringify(tip.zs)), "tip", () => { }), true));
   if (tip.tab) board.append(gtEl(compileItem(JSON.parse(JSON.stringify(tip.tab)), "tip", () => { }), true));
   if (tip.eq) board.append(h("div", { style: "display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center", html: tip.eq }));
-  return h("div", { class: "tip" }, owlEl(), h("div", { class: "bubs" }, tip.l.map(t => h("div", { class: "bub" }, t))), board,
+  return h("div", { class: "tip" }, owlEl(), h("div", { class: "bubs" }, tip.l.map(t => h("div", { class: "bub" }, t))), board.childNodes.length ? board : null,
     tip.r && tip.r.length ? h("div", { class: "bubs" }, tip.r.map(t => h("div", { class: "bub" }, t))) : null,
     sayBtn([...tip.l, ...(tip.r || [])].join(" ")));
 }
@@ -2563,8 +2582,9 @@ function itemEl(it, tk) {
     it._lines.forEach(ln => hs.append(h("div", { class: "rw" }, lineEl(ln, it.ex))));
     box.append(hs);
   } else if (it.reihe) box.append(reiheEl(it, it.ex));
-  else if (it.gt) box.append(gtEl(it, it.ex));
-  else if (it.mauer) { let k = 0; box.append(h("div", { class: "mauer" }, it.mauer.map(r => h("div", { class: "mr" }, r.map(() => { const p = it._lines[k++][0]; return h("span", { class: "ms" + (p.ans === undefined ? " gv" : "") }, p.ans !== undefined ? blankInput(p, it.ex) : p.t); }))))); }
+  else if (it.gt) { box.append(gtEl(it, it.ex)); it._lines.slice(it.gt.length).forEach(ln => box.append(lineEl(ln, it.ex, it.small))); }
+  else if (it.mauer) { let k = 0; box.append(h("div", { class: "mauer" }, it.mauer.map(r => h("div", { class: "mr" }, r.map(() => { const p = it._lines[k++][0]; return h("span", { class: "ms" + (p.ans === undefined ? " gv" : "") }, p.ans !== undefined ? blankInput(p, it.ex) : p.t); })))));
+    it._lines.slice(k).forEach(ln => box.append(lineEl(ln, it.ex, it.small))); }
   else it._lines.slice(it._zsN || 0, n).forEach(ln => box.append(lineEl(ln, it.ex, it.small)));
   if (it.ze) box.append(zeEl(it, it.ex));
   if (it.rs && !it.after) box.append(rsEl(it, it.ex));
@@ -2589,6 +2609,7 @@ function itemEl(it, tk) {
     box.append(wrap);
     if (S.st[k] === "ok") box.classList.add("done");
   }
+  if (it.note) box.append(noteEl(it));
   box.append(fb);
   if (!box.querySelector("input.bl:not([readonly]), .vis.need, .choice")) box.classList.add("free");   // nichts zu bewerten
   return box;
@@ -2617,6 +2638,16 @@ function taskEl(tk, ti, pi) {
   if (tk.blitz) el.append(blitzEl(tk.blitz, `${pi}.${ti}`));
   if (tk.selbst) el.append(selbstEl(tk.selbst, `${pi}.${ti}`));
   return el;
+}
+/** Freie Begründung: it.note = { ph: Platzhalter, los: Beispiel-Lösung } – wird nicht bewertet, nur gespeichert */
+function noteEl(it) {
+  const k = it._nkey; S.note = S.note || {};
+  const ta = h("textarea", { class: "note", rows: 2, placeholder: it.note.ph || "Schreibe hier deine Erklärung …", "aria-label": "Deine Erklärung" }); ta.value = S.note[k] || "";
+  const los = h("div", { class: "nlos", hidden: true }, h("b", {}, "🦊 So kann man es erklären: "), it.note.los || "");
+  const btn = h("button", { type: "button", class: "nbtn", disabled: ta.value.trim().length < 3 }, "🦊 Lösung vergleichen");
+  btn.addEventListener("click", () => { los.hidden = !los.hidden; });
+  ta.addEventListener("input", () => { S.note[k] = ta.value; btn.disabled = ta.value.trim().length < 3; save(); });
+  return h("div", { class: "nwrap" }, ta, it.note.los ? h("div", {}, btn) : null, los);
 }
 function freeEl(tk, base) {
   const { n, sum, min } = tk.free;

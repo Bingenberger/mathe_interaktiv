@@ -15,7 +15,7 @@ const HEFT = {
   ],
 };
 const Zf = n => Math.floor(n / 10), Ef = n => n % 10;
-const ZEB = n => `[${Zf(n)}] Z [${Ef(n)}] E = [${n}]`;
+const ZEBT = n => `[${Zf(n)}] Z [${Ef(n)}] E = [${n}]`;
 const L = list => list.map(([a, o, b]) => ({ e: [E(a, o, b)] }));
 const CMPS = (a, b) => `${a} [${a < b ? "<" : a > b ? ">" : "="}] ${b}`;
 const CMP = l => l.map(([a, b]) => ({ e: [CMPS(a, b)] }));
@@ -34,8 +34,8 @@ const PAGES = [
  { t: "Zehner und Einer", foot: "Mit Zehnerstreifen und Plättchen nachlegen lassen.",
    tip: { l: ["Eine volle Reihe ist ein Zehner.", "Die einzelnen Punkte sind Einer."], vis: { pf: PF(34, 4) }, eq: "3 Z 4 E = 34" },
    tasks: [
-    { lv: 1, txt: "Wie viele Zehner? Wie viele Einer? Tippe die Reihen an und zähle mit.", cols: 2, items: [34, 21, 17, 45, 38, 52].map((n, i) => ({ pf: PF(n), e: [ZEB(n)], ex: i === 0, lab: `Punktefeld ${n}` })) },
-    { lv: 1, txt: "", cols: 2, items: [27, 41, 13, 56].map(n => ({ pf: PF(n), e: [ZEB(n)], lab: `Punktefeld ${n}` })) },
+    { lv: 1, txt: "Wie viele Zehner? Wie viele Einer? Tippe die Reihen an und zähle mit.", cols: 2, items: [34, 21, 17, 45, 38, 52].map((n, i) => ({ pf: PF(n), e: [ZEBT(n)], ex: i === 0, lab: `Punktefeld ${n}` })) },
+    { lv: 1, txt: "", cols: 2, items: [27, 41, 13, 56].map(n => ({ pf: PF(n), e: [ZEBT(n)], lab: `Punktefeld ${n}` })) },
    ], more: "pf" },
  /* S. 3 */
  { t: "Zahlen schreiben", foot: "Achtung bei Zahlendrehern: 27 und 72 mit Material vergleichen.",
@@ -163,7 +163,7 @@ const PAGES = [
  /* S. 16 */
  { t: "Teste dich!", test: true,
    tasks: [
-    { lv: 1, txt: "", cols: 2, items: [46, 63].map(n => ({ pf: PF(n), e: [ZEB(n)], lab: `Punktefeld ${n}` })) },
+    { lv: 1, txt: "", cols: 2, items: [46, 63].map(n => ({ pf: PF(n), e: [ZEBT(n)], lab: `Punktefeld ${n}` })) },
     { lv: 1, txt: "", cols: 3, items: CMP([[52, 49], [37, 39], [81, 18]]) },
     { lv: 1, txt: "", cols: 3, items: L([[40, "+", 30], [56, "+", 20], [78, "-", 30], [43, "+", 5], [36, "+", 4], [52, "-", 2]]) },
     { lv: 1, txt: "", cols: 2, items: [HTX(37), HTX(74)] },
@@ -174,7 +174,7 @@ const PAGES = [
 
 const UP = () => { for (;;) { const a = rnd(12, 88), b = rnd(3, 9); if (a % 10 + b > 10 && a % 10) return [a, b]; } };
 const MORE = {
-  pf: { cols: 2, n: 4, gen: () => { const n = rnd(11, 59); return { pf: PF(n), e: [ZEB(n)] }; } },
+  pf: { cols: 2, n: 4, gen: () => { const n = rnd(11, 59); return { pf: PF(n), e: [ZEBT(n)] }; } },
   ze: { cols: 3, gen: () => { const n = rnd(11, 99); return pick([[`${Zf(n)} Z ${Ef(n)} E = [${n}]`], [`${n} = [${Zf(n)}] Z [${Ef(n)}] E`], [`${n} = [${n - Ef(n)}] + [${Ef(n)}]`]]); } },
   ht: { cols: 3, gen: () => { let c; do c = rnd(12, 89); while (c % 10 < 2); return HTX(c); } },
   zs: { cols: 1, n: 2, gen: () => { const a = 10 * rnd(0, 7); const l = []; while (l.length < 4) { const x = rnd(a + 1, a + 29); if (x % 10 && !l.includes(x)) l.push(x); } return ZS(a, a + 30, l.sort((x, y) => x - y)); } },

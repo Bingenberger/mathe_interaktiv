@@ -1,6 +1,6 @@
 # Mathe interaktiv · Klasse 2 und 3
 
-Interaktive Mathe-Hefte für Klasse 2 und 3: 53 Förderhefte Klasse 2 (1 F–53 F), 35 Förderhefte Klasse 3 (1 F–35 F), Fuchshefte (Forderhefte) folgen.
+Interaktive Mathe-Hefte für Klasse 2 und 3: 53 Förderhefte Klasse 2 (1 F–53 F), 35 Förderhefte Klasse 3 (1 F–35 F) und je 8 Fuchshefte (Forderhefte) für Klasse 2 und 3.
 
 **Übersichtsseite:** `index.html` – über GitHub Pages: <https://bingenberger.github.io/mathe_interaktiv/>
 
@@ -8,7 +8,8 @@ Interaktive Mathe-Hefte für Klasse 2 und 3: 53 Förderhefte Klasse 2 (1 F–53 
 
 - **Eine HTML-Datei pro Heft**, die ohne Internet läuft (Schrift, Bilder und Programm stecken in der Datei).
 - **Interaktives Material**: Plättchen, Zehnerstangen, Hundertertafel, Rechenstrich, Lernuhr, Rechengeld, Geobrett, Lineal u. v. m.
-- **Sofortige Rückmeldung**, Tipps der Eule, Zusatzaufgaben, Vorlesefunktion.
+- **Sofortige Rückmeldung**, Tipps der Eule (Fuchshefte: Fuchs-Tipps), Zusatzaufgaben, Vorlesefunktion.
+- **Fuchshefte**: freie Begründungsfelder mit aufdeckbarer Fuchs-Erklärung (werden nicht bewertet, nur auf dem Gerät gespeichert).
 - **Speicherung nur im Browser** (`localStorage`), mehrere Kinderprofile pro Gerät, Export als CSV.
 - **SCORM 1.2** (`dist/*_scorm.zip`) zum Hochladen in Moodle als „Lernpaket“; außerdem LTI-Rückmeldung.
 - **Lehrkraft-Bereich** in jedem Heft mit Hinweisen und Lösungen.
@@ -18,11 +19,11 @@ Interaktive Mathe-Hefte für Klasse 2 und 3: 53 Förderhefte Klasse 2 (1 F–53 
 | Pfad | Inhalt |
 | --- | --- |
 | `index.html` | Übersichtsseite (wird erzeugt) |
-| `dist/` | fertige Hefte: `heftNNf_interaktiv.html` und `heftNNf_scorm.zip` |
+| `dist/` | fertige Hefte: `<id>_interaktiv.html` und `<id>_scorm.zip` (`heftNNf`, `k3heftNNf`, `fu2heftNN`, `fu3heftNN`) |
 | `heft1f_interaktiv.html` | Pilotheft 1 F |
 | `src/engine.html` | gemeinsame Engine (Layout, Material, Speicherung, SCORM/LTI) |
-| `src/hefte/heftNNf.js` | Inhalt je Heft (`HEFT`, `PAGES`, `MORE`) |
-| `src/assets/` | Schrift, CSS, Eule |
+| `src/hefte/*.js` | Inhalt je Heft (`HEFT`, `PAGES`, `MORE`): `heftNNf` (K2), `k3_heftNNf` (K3), `fu2_heftNN`/`fu3_heftNN` (Fuchshefte, `HEFT.fuchs`) |
+| `src/assets/` | Schrift, CSS, Eule, Fuchs (`fox.svg`, `fuchs.css`) |
 | `build.py`, `build_index.py` | Build der Hefte und der Übersichtsseite |
 | `tests/test_heft.js`, `test.sh` | automatischer Browser-Test (Playwright) |
 

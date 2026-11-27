@@ -54,8 +54,12 @@ def build(content_file: Path) -> None:
 
     a = SRC / "assets"
     html = (SRC / "engine.html").read_text(encoding="utf-8")
-    owl = (a / "owl.svg").read_text(encoding="utf-8").strip()
+    fuchs = re.search(r'\bfuchs:\s*"', content) is not None
+    owl = (a / ("fox.svg" if fuchs else "owl.svg")).read_text(encoding="utf-8").strip()
     css = (a / "base.css").read_text(encoding="utf-8") + "\n" + (a / "extra.css").read_text(encoding="utf-8")
+    if fuchs:
+        css += "\n" + (a / "fuchs.css").read_text(encoding="utf-8")
+        title = f"Fuchsheft {m_nr.group(1)} · {m_title.group(1)}"
     for key, val in {
         "/*{{FONTS}}*/": (a / "fonts.css").read_text(encoding="utf-8").strip(),
         "/*{{CSS}}*/": css,
