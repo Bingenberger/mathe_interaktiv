@@ -103,6 +103,18 @@ async function solvePage(page, smile = 0) {
       if (plan.turm) for (let c = 0; c < plan.turm.length; c++) for (let k = 0; k < plan.turm[c]; k++) await box.locator(".tcol").nth(c).locator("button").first().click();
       if (plan.ecken) for (let k = 0; k < 8; k++) await box.locator("g.ek").nth(k).dispatchEvent("click");
     }
+    if (sp.t === "wfl") { const f = await page.evaluate(n => WFACE[n][0], sp.n); for (let j = 0; j < 9; j++) if (f[j] === "1") await box.locator(".wfp").nth(j).click(); }
+    if (sp.t === "ei") for (let j = 0; j < sp.target; j++) await box.locator(".eic.tap:not(.r)").first().click();
+    if (sp.t === "ord") { const o = await page.evaluate(i => { const s = VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]]; return s.words.slice(s.given); }, i); for (const w of o) await box.locator(".ordpool button.ordw", { hasText: w }).first().click(); }
+    if (sp.t === "mal") { const sp2 = await page.evaluate(i => { const s = VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]]; return { tg: s.target, g: s.given, keys: typeof s.color === "object" ? Object.keys(s.color) : ["1"] }; }, i); for (let j = 0; j < sp2.tg.length; j++) { if (typeof sp2.g === "string" ? sp2.g[j] === "1" : j < sp2.g) continue; const c = sp2.keys.indexOf(sp2.tg[j]) + 1; for (let q = 0; q < c; q++) await box.locator(".mlc").nth(j).click(); } }
+    if (sp.t === "xs") { const k = await page.evaluate(i => VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]].k, i); for (let j = 0; j < k; j++) await box.locator("button.xsb:not(.x):not(.o)").last().click(); }
+    if (sp.t === "krs") { const k = await box.locator("button.krb").count(); for (let j = 0; j < k; j++) await box.locator("button.krb:not(.on)").first().click(); }
+    if (sp.t === "spur") { const m = await page.evaluate(i => spurMask(VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]].d), i);
+      const cv = box.locator("canvas.spc"); await cv.scrollIntoViewIfNeeded(); const sw = await page.evaluate(i => spurW(VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]].d), i), bb = await cv.boundingBox(), sx = bb.width / sw, sy = bb.height / 140;
+      let last = null; for (const [x, y] of m) { const X = bb.x + x * sx, Y = bb.y + y * sy;
+        if (!last || Math.hypot(x - last[0], y - last[1]) > 12) { if (last) await page.mouse.up(); await page.mouse.move(X, Y); await page.mouse.down(); } else await page.mouse.move(X, Y, { steps: 2 });
+        last = [x, y]; }
+      await page.mouse.up(); }
     if (sp.t === "farbe") { const t = await page.evaluate(i => { const s = VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]]; return s.shapes.map(x => s.palette.indexOf(x[5]) + 1); }, i);
       for (let j = 0; j < t.length; j++) for (let r = 0; r < t[j]; r++) await box.locator("g.fs").nth(j).dispatchEvent("click"); }
     if (sp.t === "geo") { const v = await page.evaluate(i => VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]].v, i);

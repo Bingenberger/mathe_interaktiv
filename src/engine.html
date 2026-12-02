@@ -41,6 +41,8 @@ const OWL = `{{OWL}}`;
 /* ---------------------------------------------------------- Helfer für Inhalte */
 const M = o => o === "-" ? "−" : "+";
 const calc = (a, o, b) => o === "-" ? a - b : a + b;
+/** große Zahlen ab 10 000 in Dreiergruppen (schmales Leerzeichen) */
+const fmtN = n => typeof n === "number" && Math.abs(n) >= 10000 ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f") : String(n);
 /** Gleichung; show = sichtbare Teile aus "abr", der Rest wird Lücke */
 function E(a, o, b, show = "ab") {
   const r = calc(a, o, b);
@@ -122,7 +124,7 @@ function saModel(sa) {
 const ZEB = (n, az = 0, ae = 0) => ({ n, az, ae, mode: "show" });
 const ZEBL = (n, az, ae, ah = 0) => ({ n, az, ae, ah, mode: "add" });
 const ZEBX = (n, xz, xe, xh = 0) => ({ n, xz, xe, xh, mode: "strike" });
-/** Stellentafel mit Plättchen: STH(n, "HZE"|"THZE") zeigen · STHL(n, cols) Plättchen legen */
+/** Stellentafel mit Plättchen: STH(n, "HZE"|"THZE"|["ZT","T","H","Z","E"]) zeigen · STHL(n, cols) Plättchen legen */
 const STH = (n, cols = "HZE") => ({ n, cols, mode: "show" });
 const STHL = (n, cols = "HZE") => ({ n, cols, mode: "lay" });
 /** Schnellschreibweise: □ = Hunderter, | = Zehner, • = Einer: SKZ(n) zeigen · SKZL(n) zeichnen */
@@ -151,6 +153,28 @@ const FIG = (polys, w = 200, hgt = 140) => ({ polys, w, h: hgt, mode: "show" });
 /** Geobrett 5×5: GEO(Ecken [[zeile, spalte] …]) zeigen · GEOL(Ecken) nachspannen (Reihenfolge und Start beliebig) */
 const GEO = (v, n = 5) => ({ v, n, mode: "show" });
 const GEOL = (v, n = 5, anywhere) => ({ v, n, anywhere, mode: "lay" });
+/** Klasse 1: Würfelbild WFL(n) selbst malen · DIE(n) Würfelbild als HTML · Eierkarton EI(n) zeigen, EIL(n) auffüllen bis 10 · HANDS(n) Fingerbild · EMO(Ding, n, seed) Dinge im Kasten */
+const WFL = n => ({ n, mode: "lay" });
+const EIL = n => ({ n, target: 10 - n, mode: "add" });
+const EI = n => ({ n, mode: "show" });
+const WFACE = { 1: ["000010000"], 2: ["100000001", "001000100"], 3: ["100010001", "001010100"], 4: ["101000101"], 5: ["101010101"], 6: ["101101101", "111000111"] };
+const DIE = (n, o = {}) => { const sz = o.size || 44, f = WFACE[n][0]; let c = ""; [...f].forEach((x, i) => { if (x === "1") c += `<circle cx="${12 + (i % 3) * 13}" cy="${12 + Math.floor(i / 3) * 13}" r="4.6" fill="${o.col || "#222"}"/>`; });
+  return `<svg class="die" viewBox="0 0 50 50" width="${sz}" height="${sz}" role="img" aria-label="Würfelbild ${n}"><rect x="2" y="2" width="46" height="46" rx="9" fill="#fff" stroke="#333" stroke-width="2.4"/>${c}</svg>`; };
+/* Fingerbild einer Hand: k Finger gestreckt, gezählt ab Daumen (Daumen, Zeige-, Mittel-, Ring-, kleiner Finger) */
+const HAND1 = (k, sz) => { const sk = `fill="#f6d2b0" stroke="#a7734d" stroke-width="1.4"`, fl = [32, 36, 33, 26]; let f = "";
+  for (let j = 0; j < 4; j++) { const x = 36 - 9.5 * j, up = j < k - 1, len = up ? fl[j] : 7; f += `<rect x="${x - 4.5}" y="${50 - len}" width="9" height="${len + 8}" rx="4.5" ${sk}/>`; }
+  const thumb = k >= 1 ? `<rect x="42" y="26" width="10" height="36" rx="5" transform="rotate(38 47 62)" ${sk}/>` : `<rect x="30" y="58" width="9" height="20" rx="4.5" transform="rotate(-62 34 62)" ${sk}/>`;
+  return `<svg class="hand" viewBox="0 0 66 86" width="${sz}" height="${sz * 86 / 66}" role="img" aria-label="${k} Finger">${k >= 1 ? thumb : ""}${f}<rect x="2" y="48" width="44" height="32" rx="10" ${sk}/>${k >= 1 ? "" : thumb}</svg>`; };
+const HANDS = (n, sz = 40) => `<span class="hands" aria-label="${n} Finger">${n > 5 ? HAND1(5, sz) + HAND1(n - 5, sz) : HAND1(n, sz)}</span>`;
+const EMO = (it, n, seed = 1, o = {}) => { const L = Array.isArray(it) ? it.flatMap(([d, k]) => Array(k).fill(d)) : Array(n).fill(it), N = L.length, lab = Array.isArray(it) ? it.map(([d, k]) => `${k} mal ${d}`).join(", ") : `${n} mal ${it}`;
+  if (o.row) return `<span class="emo row${o.sm ? " sm" : ""}" role="img" aria-label="${lab}">${L.map(d => `<span>${d}</span>`).join("")}</span>`;
+  /* Raster mit einer Zelle je Ding und zufälliger Lage in der Zelle: nichts überlappt, jedes Ding bleibt einzeln zählbar */
+  const r = rng32(seed * 7919 + N), C = Math.max(2, Math.ceil(Math.sqrt(N * 1.6))), R = Math.max(2, Math.ceil(N / C)), cells = [];
+  for (let i = 0; i < C * R; i++) cells.push(i);
+  for (let i = cells.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [cells[i], cells[j]] = [cells[j], cells[i]]; }
+  const base = o.big ? 44 : o.sm ? 30 : 36, fs = Math.round(base * Math.min(1, 3 / C, 2.4 / R)), J = ["start", "center", "end"];
+  return `<span class="emo grid${o.big ? " big" : ""}${o.sm ? " sm" : ""}" role="img" aria-label="${lab}" style="grid-template-columns:repeat(${C},1fr);grid-template-rows:repeat(${R},1fr);font-size:${fs}px">${cells.slice(0, N).map((k, i) => `<span style="grid-column:${k % C + 1};grid-row:${Math.floor(k / C) + 1};justify-self:${J[Math.floor(r() * 3)]};align-self:${J[Math.floor(r() * 3)]}">${L[i]}</span>`).join("")}</span>`; };
+const PLR = (n, col = "#59606a") => `<span class="plr" role="img" aria-label="${n} Plättchen">${Array(n).fill(`<i style="background:${col}"></i>`).join("")}</span>`;
 const BW = (items, ok) => ({ items, ok: [].concat(ok), mode: "lay" });
 const TURM = h => ({ h, mode: "show" });
 const TURML = h => ({ h, mode: "lay" });
@@ -328,7 +352,7 @@ function parseLine(s) { const parts = []; const re = /\[([^\]]+)\]/g; let last =
 const LABEL = {};          // Schlüssel → Klartext der Aufgabe (Auswertung, SCORM)
 const VKEYS = [], VSPEC = {}; // interaktive Darstellungen, die bewertet werden
 const ANYC = new Set(), VONLY = new Set();      // Aufgaben nur mit Material (ohne Lücke): zählen als eine Lücke
-const VTYPES = ["f", "str", "bnd", "pf", "st", "gs", "weg", "rr", "pk", "perl", "grp", "arr", "seq", "gmu", "dots", "tisch", "feld4", "regal", "gweg", "bw", "turm", "ecken", "netz", "geld", "geldb", "uhr", "strl", "strich", "kombi", "rad", "zeb", "sth", "skz", "farbe", "geo"];
+const VTYPES = ["ord", "f", "str", "bnd", "pf", "st", "gs", "weg", "rr", "pk", "perl", "grp", "arr", "seq", "gmu", "dots", "tisch", "feld4", "regal", "gweg", "bw", "turm", "ecken", "netz", "geld", "geldb", "uhr", "strl", "strich", "kombi", "rad", "zeb", "sth", "skz", "farbe", "geo", "wfl", "ei", "spur", "krs", "xs", "mal"];
 const lineText = (parts, key) => parts.map(p => p.ans !== undefined ? (p.key === key ? "▢" : p.ans) : p.t).join("").replace(/\s+/g, " ").trim();
 const ZEN = ["Zehner", "Einer", "Zahl"];
 function compileItem(it, base, reg) {
@@ -336,6 +360,7 @@ function compileItem(it, base, reg) {
   if (it.reihe) lines = [it.reihe.join(" ")];
   if (it.gt) lines = [...it.gt.map(c => c[2]), ...(it.e || [])];
   if (it.mauer) lines = [...it.mauer.flat(), ...(it.e || [])];
+  if (it.tab) lines = [...it.tab.flat(), ...(it.e || [])];
   if (it.sa) { const m = saModel(it.sa), cells = [], meta = []; it._sam = m;
     const push = (s, kind, col, row) => { cells.push(s); meta.push({ kind, col, row }); };
     if (it.sa.method === "ab") for (let i = 0; i < m.C; i++) push(m.top[i] == null ? "" : `[${m.top[i]}]`, "top", i);
@@ -344,7 +369,7 @@ function compileItem(it, base, reg) {
     for (let i = 0; i < m.C; i++) { const d = m.dig(m.r, i), mk = it.sa.res; push(d === "" ? "" : mk && mk[i - (m.C - String(m.r).length)] === "g" ? d : `[${d}]`, "res", i); }
     it._saMeta = meta; it._zsN = cells.length; lines = [...cells, ...(it.e || [])]; }
   if (it.rs) { const g = v => String(v).startsWith("="); const rl = [...it.rs.pts.map(v => g(v) ? String(v).slice(1) : `[${v}]`), ...it.rs.segs.map(v => it.rs.sign + (g(v) ? String(v).slice(1) : `[${v}]`)), ...(it.rs.tot != null ? [it.rs.sign + (g(it.rs.tot) ? String(it.rs.tot).slice(1) : `[${it.rs.tot}]`)] : [])]; it._zsN = rl.length; lines = [...rl, ...(it.e || [])]; }
-  if (it.zs) { const g = f => String(f).startsWith("="); const zl = [...it.zs.flags, ...it.zs.under].map(f => g(f) ? String(f).slice(1) : `[${f}]`); (it.zs.jumps || []).forEach(([a, b, l]) => zl.push((b > a ? "+" : "−") + (g(l) ? String(l).slice(1) : `[${l}]`))); it._zsN = zl.length; lines = [...zl, ...(it.e || [])]; }
+  if (it.zs) { const g = f => String(f).startsWith("="); const zl = [...it.zs.flags, ...it.zs.under].map(f => g(f) ? (s0 => s0 !== "" && !isNaN(+s0) ? fmtN(+s0) : s0)(String(f).slice(1)) : `[${f}]`); (it.zs.jumps || []).forEach(([a, b, l]) => zl.push((b > a ? "+" : "−") + (g(l) ? String(l).slice(1) : `[${l}]`))); it._zsN = zl.length; lines = [...zl, ...(it.e || [])]; }
   if (it.ze) lines = [...lines, ...it.ze.map(v => `[${v}]`)];
   const zeFrom = it.ze ? lines.length - 3 : -1;
   it._lines = lines.map(parseLine);
@@ -415,6 +440,13 @@ function visOk(sp, s) {
   if (!s) return false;
   const c = [...s], cnt = ch => c.filter(x => x === ch).length;
   if (sp._t === "geo") return geoOk(sp.v, s, sp.anywhere);
+  if (sp._t === "wfl") return (WFACE[sp.n] || []).includes(s);
+  if (sp._t === "ei") return c.filter(x => x !== "_").length === 10;
+  if (sp._t === "spur") return s === "1";
+  if (sp._t === "mal") return s === sp.target;
+  if (sp._t === "ord") return s === sp.words.map((_, i) => i).slice(sp.given).join(".");
+  if (sp._t === "xs") return [...s].filter(x => x === "1").length === sp.k;
+  if (sp._t === "krs") { const o = s.split(",").filter(Boolean); return o.length === sp.total && sp.total % sp.n === 0; }
   if (sp._t === "farbe") return s === sp.shapes.map(x => String(sp.palette.indexOf(x[5]) + 1)).join("");
   if (sp._t === "bw") return s === sp.items.map((_, i) => sp.ok.includes(i) ? "1" : "0").join("");
   if (sp._t === "sth" || sp._t === "skz") return s === digitsOf(sp.n, sp._t === "skz" ? "HZE" : sp.cols).join(",");
@@ -593,7 +625,7 @@ function guideOrder(it) {
       fv.forEach((v, j) => { if (v === b1 && !used.has(j)) { used.add(j); add(j, "Wo landest du?"); } }); });
     fv.forEach((v, j) => { if (!used.has(j)) add(j, "Schreibe die Zahl."); });
   } else if (it.sa) {
-    const meta = it._saMeta, m = it._sam, C = m.C, NM = ["Einer", "Zehner", "Hunderter", "Tausender"], at = (kind, col, row) => meta.findIndex(x => x.kind === kind && x.col === col && (row == null || x.row === row));
+    const meta = it._saMeta, m = it._sam, C = m.C, NM = ["Einer", "Zehner", "Hunderter", "Tausender", "Zehntausender", "Hunderttausender", "Millionen"], at = (kind, col, row) => meta.findIndex(x => x.kind === kind && x.col === col && (row == null || x.row === row));
     if (it.sa.write) it.sa.nums.forEach((n, ri) => { for (let i = 0; i < C; i++) add(at("num", i, ri), `Schreibe ${ri ? "die " + (ri + 1) + ". Zahl" : "die 1. Zahl"} stellengerecht: Einer unter Einer.`); });
     for (let i = C - 1; i >= 0; i--) { const nm = NM[C - 1 - i];
       if (it.sa.method === "ab" && m.borrowAt[i]) { m.chains[i].forEach(j => { if (!m.borrowAt[j]) add(at("top", j), m.top[j] === 9 && j > 0 && m.chains[i].includes(j - 1) ? `Hier ist 0. Entbündle weiter: Aus 10 ${NM[C - 1 - j]} werden 9, eins gibst du weiter.` : `Wechsle: 1 ${NM[C - 1 - j].replace(/r$/, "r")} weniger. Schreibe die neue Ziffer oben.`); });
@@ -604,8 +636,9 @@ function guideOrder(it) {
   } else if (!it.step) return out;
   const e0 = it._zsN || 0, ne = L.length - e0 - (it.ze ? 3 : 0);
   const isStep = ne === 3 && L[e0].filter(p => p.ans !== undefined).length === 1 && L[e0 + 1].some(p => p.ans !== undefined);
-  const SP = { ze: ["Zehnern", "Einer", "Einern"], hz: ["Hundertern", "Zehner", "Zehnern"] }[it.step];
+  const SP = { ze: ["Zehnern", "Einer", "Einern"], hz: ["Hundertern", "Zehner", "Zehnern"], th: ["Tausendern", "Hunderter", "Hundertern"] }[it.step];
   if (isStep && SP) { add(e0 + 1, `Rechne erst mit den ${SP[0]}.`); add(e0 + 2, ["Schreibe dein Zwischenergebnis ab.", `Wie viele ${SP[1]} sind es noch?`, `Rechne jetzt mit den ${SP[2]}.`]); add(e0, "Schreibe das Ergebnis in die Aufgabe."); }
+  else if (isStep && it.step === "t") { add(e0 + 1, "Rechne erst bis zum Tausender."); add(e0 + 2, ["Wo bist du jetzt? Schreibe die Tausenderzahl.", REST[1], REST[2]]); add(e0, "Schreibe das Ergebnis in die Aufgabe."); }
   else if (isStep && it.step === "h") { add(e0 + 1, "Rechne erst bis zum Hunderter."); add(e0 + 2, ["Wo bist du jetzt? Schreibe die Hunderterzahl.", REST[1], REST[2]]); add(e0, "Schreibe das Ergebnis in die Aufgabe."); }
   else if (isStep) { add(e0 + 1, "Rechne erst bis zum Zehner."); add(e0 + 2, REST); add(e0, "Schreibe das Ergebnis in die Aufgabe."); }
   else for (let i = 0; i < ne; i++) add(e0 + i, ne === 1 ? "Schreibe das Ergebnis in die Aufgabe." : "Schreibe die Aufgabe fertig.");
@@ -664,7 +697,7 @@ function setFok(sp, ok) {
 
 /* ---------------------------------------------------------- Zwanzigerfeld (Heft 1) */
 function fieldEl(spec, ex) {
-  const n = spec.rows * 10;
+  const n = spec.len || spec.rows * 10;
   const inter = !ex && spec.mode !== "show";
   let cells;
   if (ex || !inter) {
@@ -673,9 +706,9 @@ function fieldEl(spec, ex) {
     if (ex && spec.mode === "strike") { let c = 0; for (let i = n - 1; i >= 0 && c < spec.target; i--) if (cells[i] === "g") { cells[i] = "x"; c++; } }
     if (ex && spec.mode === "mirror") for (let i = 0; i < spec.target; i++) cells[10 + i] = "u";
   } else cells = S.fld[spec.key] ? [...S.fld[spec.key]] : [...spec.s.padEnd(n, "_")];
-  const box = h("div", { class: "vis" + (inter ? " need" : ""), style: "width:100%" });
+  const box = h("div", { class: "vis" + (inter ? " need" : ""), style: spec.len ? null : "width:100%" });
   box.dataset.todo = "Schau noch einmal aufs Feld.";
-  const f = h("div", { class: "field" + (spec.sm ? " sm" : ""), "data-mode": inter ? spec.mode : "show", role: "group", "aria-label": "Zwanzigerfeld" });
+  const f = h("div", { class: "field" + (spec.sm ? " sm" : ""), style: spec.len ? `grid-template-columns:repeat(${spec.len},1fr);width:calc(var(--c) * ${spec.len} + 4px);max-width:none` : null, "data-mode": inter ? spec.mode : "show", role: "group", "aria-label": spec.len ? `${spec.len} Felder` : "Zwanzigerfeld" });
   const hint = h("div", { class: "fhint" });
   const draw = () => {
     f.innerHTML = "";
@@ -974,7 +1007,7 @@ function zeCountEl(spec, ex) {
 
 /* ---------------------------------------------------------- Hundertertafel-Ausschnitt (Gitter mit Lücken) */
 function gtEl(it, ex) {
-  const g = h("div", { class: "gt" + (it.gtk ? " " + it.gtk : "") });
+  const g = h("div", { class: "gt" + (it.gtk ? " " + it.gtk : "") + (it.gross ? " gross" : "") });
   const minR = Math.min(...it.gt.map(c => c[0])), minC = Math.min(...it.gt.map(c => c[1]));
   it.gt.forEach(([r, c, , cls], li) => {
     const p = it._lines[li][0];
@@ -1016,7 +1049,7 @@ function zsEl(it, ex) {
   const lab = z.lab || range(0, Math.floor(span / (span > 20 ? 10 : 5))).map(i => a + i * (span > 20 ? 10 : 5));
   const underN = z.under.map(f => +String(f).replace("=", ""));
   const J = z.jumps || [], yo = J.length ? 30 : 0;
-  const box = h("div", { class: "zs" + (z.flags.length ? " fl" : "") + (z.under.length ? " un" : "") + (J.length ? " jp" : "") });
+  const box = h("div", { class: "zs" + (z.flags.length ? " fl" : "") + (z.under.length ? " un" : "") + (J.length ? " jp" : ""), style: `--zw:${Math.max(3, String(Math.abs(b)).length, String(Math.abs(a)).length)}` });
   const svg = sv("svg", { viewBox: `0 0 ${W} ${46 + yo}`, preserveAspectRatio: "none", class: "zsl" });
   svg.style.height = `${46 + yo}px`;
   const hi = sv("g");
@@ -1034,7 +1067,7 @@ function zsEl(it, ex) {
       const t = sv("rect", { x: X(n) - 6, y: 0, width: 12, height: 32, fill: "transparent", class: "zst" });
       t.addEventListener("click", () => count(n)); g0.append(t);
     }
-    lab.filter(n => !underN.includes(n)).forEach(n => g0.append(sv("text", { x: X(n), y: 43, "text-anchor": "middle", "font-size": 13, fill: "#333" }, n)));
+    lab.filter(n => !underN.includes(n)).forEach(n => { const st = n === a && fmtN(n).length > 4; g0.append(sv("text", { x: st ? X(n) - 8 : X(n), y: 43, "text-anchor": st ? "start" : "middle", "font-size": 13, fill: "#333" }, fmtN(n))); });
     g0.append(hi);
   };
   const count = n => {
@@ -1109,7 +1142,7 @@ function rsEl(it, ex) {
     const tip = r.sign === "+" ? b : a, d = r.sign === "+" ? -1 : 1;
     g0.append(sv("path", { d: `M${tip + d * 9} 31 L${tip} 39 L${tip + d * 2} 29`, fill: "none", stroke: r.draw ? "#9a8bb8" : "#333", "stroke-width": 1.8 }));
   }
-  const box = h("div", { class: "rs" + (T ? " tot" : "") });
+  const box = h("div", { class: "rs" + (T ? " tot" : ""), style: `--zw:${Math.max(3, ...r.pts.map(v => String(Math.abs(val(v))).length))}` });
   const top = h("div", { class: "rst" }), bot = h("div", { class: "rsb" });
   for (let i = 0; i < np - 1; i++) top.append(h("div", { class: "rsj", style: `left:${(xs[i] + xs[i + 1]) / 2}%;top:${yo}px` }, lineEl(it._lines[np + i], ex, true)));
   if (T) top.append(h("div", { class: "rsj", style: `left:${(xs[0] + xs[np - 1]) / 2}%;top:0` }, lineEl(it._lines[2 * np - 1], ex, true)));
@@ -1445,7 +1478,7 @@ function geldEl(spec, ex) {
   const box = h("div", { class: "vis geld" + (inter ? " need" : "") }); box.dataset.todo = "Lege noch das Geld.";
   const tray = h("div", { class: "gtray" }), pal = h("div", { class: "gpal" }), info = h("div", { class: "fhint" });
   const draw = () => { tray.innerHTML = ""; vals.forEach((v, i) => { const b = h(inter ? "button" : "span", { class: "gpb", type: inter ? "button" : null, "aria-label": `${GLAB(v)}${inter ? " wegnehmen" : ""}` }, geldPiece(v)); if (inter) b.addEventListener("click", () => { vals.splice(i, 1); commit(); }); tray.append(b); });
-    if (inter) info.textContent = `Gelegt: ${GLAB(vals.reduce((a, b) => a + b, 0))}` + (spec.exact ? ` · genau ${spec.exact} Münzen` : spec.max ? ` · höchstens ${spec.max} Stück` : ""); };
+    if (inter) info.textContent = `Gelegt: ${GLAB(vals.reduce((a, b) => a + b, 0))}` + (spec.exact ? ` · genau ${spec.exact} Stück` : spec.max ? ` · höchstens ${spec.max} Stück` : ""); };
   const commit = () => { vals.sort((a, b) => b - a); S.fld[spec.key] = vals.join("."); evaluate(); draw(); save(); refresh(box); };
   const evaluate = () => { if (!inter) return; const ok = visOk(spec, vals.join(".")); setFok(spec, ok); box.classList.toggle("ok", ok); };
   if (inter) spec.allowed.forEach(v => pal.append(h("button", { class: "gpb", type: "button", "aria-label": `${GLAB(v)} dazulegen`, onclick: () => { if (vals.length < 12) { vals.push(v); commit(); } } }, geldPiece(v))));
@@ -1513,7 +1546,7 @@ function zebEl(spec, ex) {
 const digitsOf = (n, cols) => { const d = String(n).padStart(cols.length, "0").slice(-cols.length).split("").map(Number); return d; };
 function dotsBox(k, col) { const b = h("div", { class: "sdots" }); for (let i = 0; i < k; i++) b.append(h("i", { style: col ? `background:${col}` : "" })); return b; }
 function sthEl(spec, ex) {
-  const C = spec.cols.split(""), inter = !ex && spec.mode === "lay", target = digitsOf(spec.n, spec.cols);
+  const C = Array.isArray(spec.cols) ? spec.cols : spec.cols.split(""), inter = !ex && spec.mode === "lay", target = digitsOf(spec.n, spec.cols);
   let d = inter ? (S.fld[spec.key] ? S.fld[spec.key].split(",").map(Number) : C.map(() => 0)) : target;
   const box = h("div", { class: "vis sth" + (inter ? " need" : "") }); box.dataset.todo = "Lege noch die Plättchen.";
   const tb = h("div", { class: "sthT", style: `grid-template-columns:repeat(${C.length},1fr)` });
@@ -1561,7 +1594,7 @@ function radEl(spec, ex) {
   return box;
 }
 function saEl(it, ex) {
-  const m = it._sam, C = m.C, meta = it._saMeta, H = ["E", "Z", "H", "T"].slice(0, C).reverse();
+  const m = it._sam, C = m.C, meta = it._saMeta, H = ["E", "Z", "H", "T", "ZT", "HT", "M"].slice(0, C).reverse();
   const CM = it.sa.comma, g = h("div", { class: "sa", style: `grid-template-columns:26px ${CM ? `repeat(${C - 2}, 40px) 14px 40px 40px 26px` : `repeat(${C}, 40px)`}` });
   const comma = (txt = ",") => CM ? [h("div", { class: "sac scom" }, txt)] : [], euro = (txt = "€") => CM ? [h("div", { class: "sac scom" }, txt)] : [];
   const rowCells = (mk) => { const out = []; for (let i = 0; i < C; i++) { if (CM && i === C - 2) out.push(...comma(mk === "num" || mk === "res" ? "," : "")); out.push(mkCell(i, mk)); } if (CM) out.push(...euro(mk === "num" || mk === "res" ? "€" : "")); return out; };
@@ -1721,10 +1754,163 @@ function bwEl(spec, ex) {
   let sel = inter ? (S.fld[spec.key] || "0".repeat(spec.items.length)).split("") : spec.items.map((_, i) => spec.mode !== "show" && spec.ok.includes(i) ? "1" : "0");
   const box = h("div", { class: "vis bw" + (inter ? " need" : "") }); box.dataset.todo = "Tippe noch das Richtige an.";
   const row = h("div", { class: "bwr" });
-  const draw = () => { row.innerHTML = ""; spec.items.forEach((it, i) => { const b = h(inter ? "button" : "div", { class: "bwi" + (sel[i] === "1" ? " on" : ""), type: inter ? "button" : null, "aria-pressed": sel[i] === "1" ? "true" : "false" }, typeof it === "string" ? koerperSVG(it, 56) : it.len ? lenSVG(...it.len) : it.net ? netSVG(it.net) : it.bau2 ? bau2SVG(it.bau2) : it.tok ? tokSVG(it.tok, 48) : it.poly ? polySVG(it) : it.turm ? turmSVG(it.turm) : it.flat ? flatSVG(it.flat) : it.fig ? figSVG(it.fig) : it.html ? h("span", { class: "bwh", html: it.html }) : h("span", { class: "bwt" }, it.txt));
+  const draw = () => { row.innerHTML = ""; spec.items.forEach((it, i) => { const b = h(inter ? "button" : "div", { class: "bwi" + (sel[i] === "1" ? " on" : ""), type: inter ? "button" : null, "aria-pressed": sel[i] === "1" ? "true" : "false" }, typeof it === "string" ? koerperSVG(it, 56) : it.len ? lenSVG(...it.len) : it.net ? netSVG(it.net) : it.bau2 ? bau2SVG(it.bau2) : it.tok ? tokSVG(it.tok, 48) : it.poly ? polySVG(it) : it.turm ? turmSVG(it.turm) : it.geld ? geldPiece(it.geld) : it.flat ? flatSVG(it.flat) : it.fig ? figSVG(it.fig) : it.html ? h("span", { class: "bwh", html: it.html }) : h("span", { class: "bwt" }, it.txt));
     if (inter) b.addEventListener("click", () => { if (spec.ok.length === 1) sel = sel.map(() => "0"); sel[i] = sel[i] === "1" ? "0" : "1"; if (spec.ok.length === 1 && !sel.includes("1")) sel[i] = "0"; S.fld[spec.key] = sel.join(""); evaluate(); draw(); save(); refresh(box); }); row.append(b); }); };
   const evaluate = () => { if (!inter) return; const ok = visOk(spec, sel.join("")); setFok(spec, ok); box.classList.toggle("ok", ok); };
   draw(); evaluate(); box.append(row);
+  return box;
+}
+/* Klasse 1: Würfelbild malen (3×3 Punkte antippen) */
+function wflEl(spec, ex) {
+  const inter = !ex && spec.mode === "lay";
+  let st = inter ? (S.fld[spec.key] || "000000000").split("") : WFACE[spec.n][0].split("");
+  const box = h("div", { class: "vis wfl" + (inter ? " need" : "") }); box.dataset.todo = "Male noch das Würfelbild.";
+  const die = h("div", { class: "wfd", role: "group", "aria-label": "Würfel zum Malen" }), info = h("div", { class: "fhint" });
+  const draw = () => { die.innerHTML = ""; st.forEach((x, i) => { const b = h(inter ? "button" : "span", { class: "wfp" + (x === "1" ? " on" : ""), type: inter ? "button" : null, "aria-label": `Punkt ${i + 1}${x === "1" ? ", gemalt" : ""}` }, h("i"));
+      if (inter) b.addEventListener("click", () => { st[i] = st[i] === "1" ? "0" : "1"; commit(); }); die.append(b); });
+    const k = st.filter(x => x === "1").length; info.textContent = inter && k && !visOk(spec, st.join("")) ? (k === spec.n ? "Die Zahl stimmt. Male die Punkte wie auf dem Würfel." : "") : ""; };
+  const commit = () => { S.fld[spec.key] = st.join(""); evaluate(); draw(); save(); refresh(box); };
+  const evaluate = () => { if (!inter) return; const ok = visOk(spec, st.join("")); setFok(spec, ok); box.classList.toggle("ok", ok); };
+  draw(); evaluate(); box.append(die, info); return box;
+}
+/* Klasse 1: Eierkarton (2 Reihen mit je 5), Eier dazumalen bis voll */
+function eiEl(spec, ex) {
+  const inter = !ex && spec.mode === "add";
+  const start = Array.from({ length: 10 }, (_, i) => i < spec.n ? "g" : "_");
+  let st = inter && S.fld[spec.key] ? S.fld[spec.key].split("") : [...start];
+  if (ex && spec.mode === "add") st = st.map(x => x === "_" ? "r" : x);
+  const box = h("div", { class: "vis eib" + (inter ? " need" : "") }); box.dataset.todo = "Male noch Eier dazu.";
+  const k = h("div", { class: "eik", role: "group", "aria-label": "Eierkarton" });
+  const draw = () => { k.innerHTML = ""; st.forEach((x, i) => { const tap = inter && x !== "g"; const b = h(tap ? "button" : "span", { class: "eic " + x + (tap ? " tap" : ""), type: tap ? "button" : null, "aria-label": x === "_" ? "leere Mulde" : "Ei" }, h("i"));
+      if (tap) b.addEventListener("click", () => { st[i] = st[i] === "_" ? "r" : "_"; commit(); }); k.append(b); }); };
+  const commit = () => { S.fld[spec.key] = st.join(""); evaluate(); draw(); save(); refresh(box); };
+  const evaluate = () => { if (!inter) return; const ok = visOk(spec, st.join("")); setFok(spec, ok); box.classList.toggle("ok", ok); };
+  draw(); evaluate(); box.append(k); return box;
+}
+/* Klasse 1: Ziffer nachspuren (trace: gestrichelte Vorlage) oder selbst schreiben (free: nur blasse Hilfe).
+   Bewertet wird, wie gut der Strich die Ziffer abdeckt und wie wenig daneben liegt. */
+function SPUR(d, free) { return { d: String(d), mode: free ? "free" : "trace" }; }
+const SPH = 140, SPC = 8, SPMASK = {};
+function spurW(d) { return String(d).length > 1 ? 190 : 110; }
+function spurMask(d) {
+  if (SPMASK[d]) return SPMASK[d];
+  const SPW = spurW(d);
+  const c = document.createElement("canvas"); c.width = SPW; c.height = SPH; const x = c.getContext("2d");
+  x.font = `bold 124px Andika, sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(d, SPW / 2, SPH / 2 + 6);
+  const px = x.getImageData(0, 0, SPW, SPH).data, cells = [];
+  for (let gy = 0; gy < SPH / SPC; gy++) for (let gx = 0; gx < SPW / SPC; gx++) { let k = 0, t = 0;
+    for (let y = gy * SPC; y < Math.min(SPH, (gy + 1) * SPC); y++) for (let xx = gx * SPC; xx < Math.min(SPW, (gx + 1) * SPC); xx++) { t++; if (px[(y * SPW + xx) * 4 + 3] > 100) k++; }
+    if (k / t > .3) cells.push([gx * SPC + SPC / 2, gy * SPC + SPC / 2]); }
+  return SPMASK[d] = cells;
+}
+function spurScore(d, pts) {
+  const m = spurMask(d); if (!pts.length || !m.length) return { cov: 0, out: 1 };
+  const near = (p, q, r) => (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 <= r * r;
+  const cov = m.filter(c => pts.some(p => near(p, c, 11))).length / m.length;
+  const out = pts.filter(p => !m.some(c => near(p, c, 16))).length / pts.length;
+  return { cov, out };
+}
+function spurEl(spec, ex) {
+  const SPW = spurW(spec.d);
+  const inter = !ex, done = () => S.fld[spec.key] === "1";
+  const box = h("div", { class: "vis spur" + (inter ? " need" : "") }); box.dataset.todo = spec.mode === "free" ? "Schreibe noch die Ziffer." : "Spure noch die Ziffer nach.";
+  const cv = h("canvas", { class: "spc", style: `width:${SPW}px`, width: SPW, height: SPH, role: "img", "aria-label": `${spec.mode === "free" ? "Schreibe" : "Spure nach"}: Ziffer ${spec.d}` });
+  const info = h("div", { class: "fhint" }); let strokes = [], cur = null;
+  const g = cv.getContext("2d");
+  const draw = () => { g.clearRect(0, 0, SPW, SPH);
+    g.strokeStyle = "#e3e0ee"; g.lineWidth = 1; g.beginPath(); g.moveTo(0, 30); g.lineTo(SPW, 30); g.moveTo(0, SPH - 20); g.lineTo(SPW, SPH - 20); g.stroke();
+    g.font = `bold 124px Andika, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle";
+    if (ex || done()) { g.fillStyle = ex ? "#555" : "#2e7d32"; g.fillText(spec.d, SPW / 2, SPH / 2 + 6); }
+    else if (spec.mode === "trace") { g.setLineDash([5, 5]); g.strokeStyle = "#9a93b8"; g.lineWidth = 2; g.strokeText(spec.d, SPW / 2, SPH / 2 + 6); g.setLineDash([]); }
+    else { g.fillStyle = "rgba(120,110,160,.10)"; g.fillText(spec.d, SPW / 2, SPH / 2 + 6); }
+    g.strokeStyle = "#6a4fb0"; g.lineWidth = 9; g.lineCap = g.lineJoin = "round";
+    strokes.forEach(st => { g.beginPath(); st.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); if (st.length === 1) g.lineTo(st[0][0] + .1, st[0][1]); g.stroke(); }); };
+  const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * SPW / r.width, (e.clientY - r.top) * SPH / r.height]; };
+  const check = () => { const pts = []; strokes.forEach(st => st.forEach((p, i) => { if (i) { const q = st[i - 1], n = Math.ceil(Math.hypot(p[0] - q[0], p[1] - q[1]) / 3); for (let k = 1; k <= n; k++) pts.push([q[0] + (p[0] - q[0]) * k / n, q[1] + (p[1] - q[1]) * k / n]); } else pts.push(p); }));
+    const { cov, out } = spurScore(spec.d, pts), lim = spec.mode === "free" ? [.6, .35] : [.7, .25], ok = cov >= lim[0] && out <= lim[1];
+    if (ok) { S.fld[spec.key] = "1"; strokes = []; } else S.fld[spec.key] = "";
+    info.textContent = ok ? "" : out > lim[1] && pts.length > 20 ? "Bleib auf der Ziffer. Mit ↺ neu beginnen." : cov > .2 ? "Weiter so – fahre die ganze Ziffer nach." : "";
+    setFok(spec, ok); box.classList.toggle("ok", ok); save(); refresh(box); draw(); };
+  if (inter) {
+    cv.addEventListener("pointerdown", e => { if (done()) return; e.preventDefault(); cv.setPointerCapture(e.pointerId); cur = [pos(e)]; strokes.push(cur); draw(); });
+    cv.addEventListener("pointermove", e => { if (!cur) return; cur.push(pos(e)); draw(); });
+    const up = () => { if (!cur) return; cur = null; check(); };
+    cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+  }
+  const clr = inter ? h("button", { class: "spclr", type: "button", "aria-label": "Neu beginnen" }, "↺") : null;
+  if (clr) clr.addEventListener("click", () => { strokes = []; S.fld[spec.key] = ""; setFok(spec, false); box.classList.remove("ok"); info.textContent = ""; save(); refresh(box); draw(); });
+  if (inter) { setFok(spec, done()); box.classList.toggle("ok", done()); }
+  draw(); if (document.fonts) document.fonts.ready.then(draw);
+  box.append(h("div", { class: "spw" }, cv, clr), info); return box;
+}
+/* Klasse 1: „Kreise immer n ein“ – Dinge antippen, je n bilden eine farbige Gruppe */
+function KRS(it, total, n, seed = 1) { return { it, total, n, seed, mode: "lay" }; }
+const KRSC = ["#e53935", "#1e88e5", "#43a047", "#fb8c00", "#8e24aa", "#00897b"];
+function krsEl(spec, ex) {
+  const inter = !ex, N = spec.total;
+  let ord = inter ? (S.fld[spec.key] || "").split(",").filter(Boolean).map(Number) : [...Array(N).keys()];
+  const r = rng32(spec.seed * 7919 + N), C = Math.max(3, Math.ceil(Math.sqrt(N * 2))), R = Math.max(2, Math.ceil(N / C)), cells = [];
+  for (let i = 0; i < C * R; i++) cells.push(i);
+  for (let i = cells.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [cells[i], cells[j]] = [cells[j], cells[i]]; }
+  const box = h("div", { class: "vis krs" + (inter ? " need" : "") }); box.dataset.todo = `Kreise noch immer ${spec.n} ein.`;
+  const g = h("div", { class: "krg", role: "group", "aria-label": `Kreise immer ${spec.n} ein`, style: `grid-template-columns:repeat(${C},1fr)` }), info = h("div", { class: "fhint" });
+  const draw = () => { g.innerHTML = ""; cells.slice(0, N).sort((a, b) => a - b).forEach(k => { const i = cells.indexOf(k), p = ord.indexOf(i), grp = p < 0 ? -1 : Math.floor(p / spec.n), full = grp >= 0 && (grp + 1) * spec.n <= ord.length;
+      const b = h(inter ? "button" : "span", { class: "krb" + (p >= 0 ? " on" : "") + (full ? " full" : ""), type: inter ? "button" : null, style: `grid-column:${k % C + 1};grid-row:${Math.floor(k / C) + 1}` + (p >= 0 ? `;--kc:${KRSC[grp % KRSC.length]}` : ""), "aria-label": `${spec.it}${p >= 0 ? `, Gruppe ${grp + 1}` : ""}` }, spec.it);
+      if (inter) b.addEventListener("click", () => { ord = p >= 0 ? ord.filter(x => x !== i) : [...ord, i]; commit(); }); g.append(b); });
+    const rest = ord.length % spec.n; info.textContent = inter && rest ? `Noch ${spec.n - rest} in diese Gruppe.` : ""; };
+  const commit = () => { S.fld[spec.key] = ord.join(","); evaluate(); draw(); save(); refresh(box); };
+  const evaluate = () => { if (!inter) return; const ok = visOk(spec, ord.join(",")); setFok(spec, ok); box.classList.toggle("ok", ok); };
+  draw(); evaluate(); box.append(g, info); return box;
+}
+/* Klasse 1: Dinge durchstreichen (was weggeht) – XS(Ding, Anzahl, wegstreichen) */
+function XS(it, n, k, ring) { return { it, n, k, ring: !!ring, mode: "lay" }; }
+function xsEl(spec, ex) {
+  const inter = !ex;
+  let st = inter ? (S.fld[spec.key] || "0".repeat(spec.n)).split("") : Array.from({ length: spec.n }, (_, i) => i >= spec.n - spec.k ? "1" : "0");
+  const box = h("div", { class: "vis xs" + (inter ? " need" : "") }); box.dataset.todo = spec.ring ? `Kreise ${spec.k} ein.` : `Streiche noch ${spec.k} durch.`;
+  const g = h("div", { class: "xsg" + (spec.ring ? " r5" : ""), role: "group", "aria-label": `${spec.n} ${spec.it}, ${spec.k} ${spec.ring ? "einkreisen" : "durchstreichen"}` }), info = h("div", { class: "fhint" });
+  const draw = () => { g.innerHTML = ""; st.forEach((x, i) => { const b = h(inter ? "button" : "span", { class: "xsb" + (x === "1" ? (spec.ring ? " o" : " x") : ""), type: inter ? "button" : null, "aria-label": `${spec.it} ${i + 1}${x === "1" ? (spec.ring ? ", eingekreist" : ", durchgestrichen") : ""}` }, spec.it);
+      if (inter) b.addEventListener("click", () => { st[i] = st[i] === "1" ? "0" : "1"; commit(); }); g.append(b); });
+    const k = st.filter(x => x === "1").length; info.textContent = inter && k > spec.k ? (spec.ring ? "Das sind zu viele." : "Das ist zu viel durchgestrichen.") : ""; };
+  const commit = () => { S.fld[spec.key] = st.join(""); evaluate(); draw(); save(); refresh(box); };
+  const evaluate = () => { if (!inter) return; const ok = visOk(spec, st.join("")); setFok(spec, ok); box.classList.toggle("ok", ok); };
+  draw(); evaluate(); box.append(g, info); return box;
+}
+/* Reihenfolge: ORD(Wörter in richtiger Reihenfolge, vorgegeben, Mischung) – Wörter der Reihe nach antippen; Antippen eines Platzes nimmt das Wort zurück */
+function ORD(words, given, mix) { return { words, given: given || 0, mix: mix || 3, mode: "lay" }; }
+function ordEl(spec, ex) {
+  const inter = !ex, n = spec.words.length, G = spec.given;
+  const order = spec.words.map((_, i) => i).slice(G).sort((a, b) => ((a * spec.mix * 7 + 3) % 11) - ((b * spec.mix * 7 + 3) % 11) || a - b);
+  let seq = inter ? (S.fld[spec.key] ? S.fld[spec.key].split(".").map(Number) : []) : spec.words.map((_, i) => i).slice(G);
+  const box = h("div", { class: "vis ord" + (inter ? " need" : "") }); box.dataset.todo = "Tippe die Wörter der Reihe nach an.";
+  const slots = h("ol", { class: "ordslots", start: 1 }), pool = h("div", { class: "ordpool", role: "group", "aria-label": "Wörter zum Antippen" });
+  const draw = () => { slots.innerHTML = ""; pool.innerHTML = "";
+    for (let i = 0; i < n; i++) { const w = i < G ? i : seq[i - G]; const li = h("li", { class: "ords" + (i < G ? " gv" : "") + (w === undefined ? " leer" : "") });
+      if (w !== undefined && i >= G && inter) li.append(h("button", { type: "button", class: "ordw on", "aria-label": `${spec.words[w]} zurücknehmen`, onclick: () => { seq.splice(i - G); commit(); } }, spec.words[w]));
+      else li.append(h("span", { class: "ordw" + (i < G ? " gv" : "") }, w === undefined ? "" : spec.words[w])); slots.append(li); }
+    if (inter) order.filter(j => !seq.includes(j)).forEach(j => pool.append(h("button", { type: "button", class: "ordw", onclick: () => { seq.push(j); commit(); } }, spec.words[j]))); };
+  const commit = () => { S.fld[spec.key] = seq.join("."); evaluate(); draw(); save(); refresh(box); };
+  const evaluate = () => { if (!inter) return; const ok = visOk(spec, seq.join(".")); setFok(spec, ok); box.classList.toggle("ok", ok); };
+  draw(); evaluate(); box.append(slots); if (inter) box.append(pool);
+  return box;
+}
+/* Klasse 1: Muster im Gitter nachmalen – MAL(Spalten, Ziel, Farbe(n), vorgegeben)
+   Ziel: "0110…" mit einer Farbe, oder Buchstaben je Farbe ("rbrb…") mit Farben {r: "#e0524f", b: "#4a90d9"}; Tippen wechselt die Farbe; die ersten „vorgegeben“ Felder sind fest */
+/* nums: optionale Zahlen je Kästchen (z. B. Zwanzigertafel) */
+function MAL(cols, target, color, given, axis, nums) { return { cols, target, color: color || "#e0524f", given: given || 0, axis: axis || 0, nums: nums || null, mode: "lay" }; }
+function malEl(spec, ex) {
+  const inter = !ex, n = spec.target.length, multi = typeof spec.color === "object", keys = multi ? Object.keys(spec.color) : ["1"], col = k => multi ? spec.color[k] : spec.color;
+  const isG = i => typeof spec.given === "string" ? spec.given[i] === "1" : i < spec.given;
+  const fix = st => { for (let i = 0; i < n; i++) if (isG(i)) st[i] = spec.target[i]; return st; };
+  let st = fix(inter ? (S.fld[spec.key] || "0".repeat(n)).split("") : spec.target.split(""));
+  const box = h("div", { class: "vis mal" + (inter ? " need" : "") }); box.dataset.todo = "Male das Muster.";
+  const g = h("div", { class: "malg" + (spec.cols >= n ? " mrow" : "") + (spec.nums ? " mnum" : ""), role: "group", "aria-label": `Gitter mit ${n} Kästchen`, style: `grid-template-columns:repeat(${spec.cols}, minmax(0, 1fr))${spec.cols > 4 ? `;width:min(${spec.cols * 38}px, calc(100vw - 84px))` : ""}` });
+  const draw = () => { g.innerHTML = ""; st.forEach((x, i) => { const tap = inter && !isG(i); const b = h(tap ? "button" : "span", { class: "mlc" + (x !== "0" ? " on" : "") + (isG(i) ? " gv" : ""), type: tap ? "button" : null, style: x !== "0" ? `background:${col(x)}` : "", "aria-label": `${spec.nums ? "Zahl " + spec.nums[i] : "Kästchen " + (i + 1)}${x !== "0" ? ", bemalt" : ""}` }, spec.nums ? String(spec.nums[i]) : null);
+      if (tap) b.addEventListener("click", () => { const k = keys.indexOf(st[i]); st[i] = k + 1 >= keys.length ? "0" : keys[k + 1]; S.fld[spec.key] = st.join(""); evaluate(); draw(); save(); refresh(box); }); g.append(b); });
+    if (spec.axis) g.append(h("i", { class: "maxis", style: `left:${spec.axis / spec.cols * 100}%`, "aria-hidden": "true" })); };
+  const evaluate = () => { if (!inter) return; const ok = visOk(spec, st.join("")); setFok(spec, ok); box.classList.toggle("ok", ok); };
+  draw(); evaluate(); box.append(g);
+  if (inter && multi) box.append(h("div", { class: "fhint", style: "color:var(--mute)" }, "Tippe ein Kästchen an. Jedes Tippen wechselt die Farbe."));
   return box;
 }
 function eckenEl(spec, ex) {
@@ -1827,6 +2013,13 @@ function visEl(o, ex) {
   if (o.sth) return sthEl(Object.assign(o.sth, { _t: "sth" }), ex);
   if (o.skz) return skzEl(Object.assign(o.skz, { _t: "skz" }), ex);
   if (o.html && Object.keys(o).length === 1) return h("div", { class: "vis", html: o.html });
+  if (o.wfl) return wflEl(Object.assign(o.wfl, { _t: "wfl" }), ex);
+  if (o.ei) return eiEl(Object.assign(o.ei, { _t: "ei" }), ex);
+  if (o.spur) return spurEl(Object.assign(o.spur, { _t: "spur" }), ex);
+  if (o.krs) return krsEl(Object.assign(o.krs, { _t: "krs" }), ex);
+  if (o.xs) return xsEl(Object.assign(o.xs, { _t: "xs" }), ex);
+  if (o.ord) return ordEl(Object.assign(o.ord, { _t: "ord" }), ex);
+  if (o.mal) return malEl(Object.assign(o.mal, { _t: "mal" }), ex);
   if (o.zeb) return zebEl(Object.assign(o.zeb, { _t: "zeb" }), ex);
   if (o.rad) return radEl(Object.assign(o.rad, { _t: "rad" }), ex);
   if (o.strich) return strichEl(Object.assign(o.strich, { _t: "strich" }), ex);
@@ -1887,17 +2080,19 @@ function itemEl(it, tk) {
   if (it.html) box.append(h("div", { class: "ihtml", html: it.html }));
   if (it.cap != null) box.append(h("div", { class: "vcap icap" }, String(it.cap)));
   const v = visEl(it, it.ex); if (v) box.append(v);
-  if (it.multi) box.append(h("div", { class: "visrow multi" }, it.multi.map((o, j) => [j ? h("span", { class: "mop" }, it.ops ? it.ops[j - 1] : "") : null, visEl(o, it.ex)]).flat()));
+  if (it.multi) box.append(h("div", { class: "visrow multi" }, it.multi.map((o, j) => [j ? h("span", { class: "mop" }, it.ops ? it.ops[j - 1] : "") : null, o.cap ? h("div", { class: "mcap" }, h("div", { class: "mcapt", html: o.cap }), visEl(o, it.ex)) : visEl(o, it.ex)]).flat()));
   if (it.zs) box.append(zsEl(it, it.ex));
   if (it.rs && it.after) box.append(rsEl(it, it.ex));
   const n = it.gt || it.mauer ? 0 : it._lines.length - (it.ze ? 3 : 0);
   if (it.haus) {
-    const hs = h("div", { class: "haus" }, h("div", { class: "roof" }, it.haus.top));
+    const hs = h("div", { class: "haus" + (it.haus.cls ? " " + it.haus.cls : "") }, h("div", { class: "roof" }, it.haus.top));
     it._lines.forEach(ln => hs.append(h("div", { class: "rw" }, lineEl(ln, it.ex))));
     box.append(hs);
   } else if (it.reihe) box.append(reiheEl(it, it.ex));
   else if (it.gt) { box.append(gtEl(it, it.ex)); it._lines.slice(it.gt.length).forEach(ln => box.append(lineEl(ln, it.ex, it.small))); }
-  else if (it.mauer) { let k = 0; box.append(h("div", { class: "mauer" }, it.mauer.map(r => h("div", { class: "mr" }, r.map(() => { const p = it._lines[k++][0]; return h("span", { class: "ms" + (p.ans === undefined ? " gv" : "") }, p.ans !== undefined ? blankInput(p, it.ex) : p.t); })))));
+  else if (it.mauer) { let k = 0; box.append(h("div", { class: "mauer" + (it.gross ? " gross" : "") }, it.mauer.map(r => h("div", { class: "mr" }, r.map(() => { const p = it._lines[k++][0]; return h("span", { class: "ms" + (p.ans === undefined ? " gv" : "") }, p.ans !== undefined ? blankInput(p, it.ex) : p.t); })))));
+    it._lines.slice(k).forEach(ln => box.append(lineEl(ln, it.ex, it.small))); }
+  else if (it.tab) { let k = 0; const C = it.tab[0].length; box.append(h("div", { class: "rtab" + (C > 7 ? " big" : ""), style: `grid-template-columns:repeat(${C}, minmax(0, 1fr));max-width:${C * 46}px` }, it.tab.flatMap((r, ri) => r.map((_, ci) => { const p = it._lines[k++][0]; return h("span", { class: "rt" + (ri === 0 || ci === 0 ? " hd" : "") + (p.ans === undefined ? " gv" : "") }, p.ans !== undefined ? blankInput(p, it.ex) : p.t); }))));
     it._lines.slice(k).forEach(ln => box.append(lineEl(ln, it.ex, it.small))); }
   else it._lines.slice(it._zsN || 0, n).forEach(ln => box.append(lineEl(ln, it.ex, it.small)));
   if (it.ze) box.append(zeEl(it, it.ex));

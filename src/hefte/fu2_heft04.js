@@ -29,7 +29,7 @@ const KREIS = (seq, col = "#d0312d") => { const P = k => [60 + 46 * Math.sin(k *
   let s = '<svg viewBox="0 0 120 120" width="130"><circle cx="60" cy="60" r="46" fill="none" stroke="#999"/>';
   for (let k = 0; k < 10; k++) { const [x, y] = P(k); s += `<circle cx="${x}" cy="${y}" r="2.4"/><text x="${60 + 56 * Math.sin(k * Math.PI / 5)}" y="${64 - 56 * Math.cos(k * Math.PI / 5)}" font-size="10" text-anchor="middle">${k}</text>`; }
   s += `<polygon points="${seq.map(k => P(k).join(",")).join(" ")}" fill="none" stroke="${col}" stroke-width="1.8"/>`; return s + "</svg>"; };
-const MAL = (a, b) => ({ e: [`${a} · ${b} = [${a * b}]`] });
+const MALEN = (a, b) => ({ e: [`${a} · ${b} = [${a * b}]`] });
 const GLEICH = (t, ok) => ({ e: [t], choice: { q: "", opts: ["gleich", "nicht gleich"], ok: ok ? 0 : 1 }, lab: t });
 
 const PAGES = [
@@ -57,11 +57,11 @@ const PAGES = [
  /* S. 4 */
  { t: "Nachbaraufgaben",
    tasks: [
-    { lv: 2, txt: "Du weißt: 5 · 8 = 40. Rechne damit die Nachbaraufgaben.", cols: 3, items: [[6, 8], [4, 8], [5, 9], [5, 7], [10, 8]].map(([a, b]) => MAL(a, b)) },
+    { lv: 2, txt: "Du weißt: 5 · 8 = 40. Rechne damit die Nachbaraufgaben.", cols: 3, items: [[6, 8], [4, 8], [5, 9], [5, 7], [10, 8]].map(([a, b]) => MALEN(a, b)) },
     { lv: 2, txt: "Rechne mit einer leichten Aufgabe (mal 1, 2, 5 oder 10).", cols: 2, items: [{ e: ["9 · 7 = [10] · 7 − [7] = [63]"] }, { e: ["6 · 7 = [5] · 7 + [7] = [42]"] }, { e: ["4 · 9 = [5] · 9 − [9] = [36]"] }, { e: ["9 · 9 = [10] · 9 − [9] = [81]"] }].map(x => ({ ...x, small: true })) },
     { lv: 3, txt: "Finde zwei verschiedene Wege, um 8 · 6 auszurechnen. Erkläre einem anderen Kind, welcher Weg dir besser gefällt.", cols: 1, items: [{ e: ["10 · 6 − 2 · 6 = [60] − [12] = [48]", "5 · 6 + 3 · 6 = [30] + [18] = [48]"], small: true, lab: "8 · 6" }, N("Man kann auch 4 · 6 = 24 verdoppeln: 48.", "Welcher Weg gefällt dir besser? Warum?")] },
     { lv: 3, txt: "Mia: „7 · 8 ist 7 · 10 − 2. Also 68.“", cols: 1, items: [{ html: PFELD(7, 10, { v: 8 }), choice: { q: "Was hat Mia falsch gemacht?", opts: ["Sie muss 2 Spalten mit je 7 Punkten wegnehmen, nicht 2 Punkte.", "Sie muss 7 · 10 + 2 rechnen.", "Mia hat recht."], ok: 0 }, e: ["richtig: 70 − [14] = [56]"], small: true, lab: "Mia" }] },
-    { lv: 3, txt: "Du weißt: 6 · 6 = 36. Rechne die Nachbaraufgaben.", cols: 2, items: [[5, 6], [7, 6], [6, 5], [6, 7]].map(([a, b]) => MAL(a, b)) },
+    { lv: 3, txt: "Du weißt: 6 · 6 = 36. Rechne die Nachbaraufgaben.", cols: 2, items: [[5, 6], [7, 6], [6, 5], [6, 7]].map(([a, b]) => MALEN(a, b)) },
    ], more: "nach" },
  /* S. 5 */
  { t: "Muster der Endziffern",
@@ -93,7 +93,7 @@ const PAGES = [
  /* S. 8 */
  { t: "Verdoppeln und Halbieren",
    tasks: [
-    { lv: 2, txt: "Rechne. Was fällt dir auf?", cols: 3, items: [[4, 6], [2, 12], [8, 3], [3, 8], [6, 4], [12, 2]].map(([a, b]) => MAL(a, b)) },
+    { lv: 2, txt: "Rechne. Was fällt dir auf?", cols: 3, items: [[4, 6], [2, 12], [8, 3], [3, 8], [6, 4], [12, 2]].map(([a, b]) => MALEN(a, b)) },
     { lv: 2, txt: "", cols: 1, items: [{ choice: { q: "Wenn ich eine Zahl verdopple und die andere halbiere, ist das Ergebnis", opts: ["gleich", "doppelt so groß", "halb so groß"], ok: 0 } }] },
     { lv: 3, txt: "Erkläre mit dem Punktfeld, warum 4 · 6 dasselbe ist wie 2 · 12.", cols: 1, items: [{ html: PFELD(4, 6, { h: 2 }) + " → " + PFELD(2, 12) }, N("Ich schneide das Feld in der Mitte durch und lege die untere Hälfte rechts an. Dann sind es 2 Reihen mit 12 Punkten.", "Erkläre …")] },
     { lv: 3, txt: "Welche Aufgaben haben dasselbe Ergebnis wie 6 · 8? Tippe an, ohne zu rechnen.", cols: 3, items: [["3 · 16", 1], ["12 · 4", 1], ["6 · 4", 0], ["2 · 24", 1], ["12 · 16", 0], ["24 · 2", 1]].map(([t, j]) => GLEICH(t, j)) },
@@ -104,10 +104,10 @@ const PAGES = [
  /* S. 9 */
  { t: "Forscherseite: Quadratzahlen",
    tasks: [
-    { lv: 2, txt: "Rechne die Aufgabenpaare.", cols: 4, items: [[5, 5], [6, 6], [7, 7], [8, 8], [4, 6], [5, 7], [6, 8], [7, 9]].map(([a, b]) => MAL(a, b)) },
+    { lv: 2, txt: "Rechne die Aufgabenpaare.", cols: 4, items: [[5, 5], [6, 6], [7, 7], [8, 8], [4, 6], [5, 7], [6, 8], [7, 9]].map(([a, b]) => MALEN(a, b)) },
     { lv: 3, txt: "Was fällt dir auf? Sage vorher.", cols: 1, items: [{ choice: { q: "Das zweite Ergebnis ist immer", opts: ["1 kleiner", "1 größer", "gleich"], ok: 0 }, e: ["9 · 9 = 81, also 8 · 10 = [80]", "10 · 10 = 100, also 9 · 11 = [99]"], small: true, lab: "Voraussage" }] },
     { lv: 3, txt: "Erkläre am Punktfeld, warum 4 · 6 genau 1 weniger ist als 5 · 5.", cols: 1, items: [{ html: PFELD(5, 5, { h: 4 }) + " → " + PFELD(4, 6) }, N("Ich nehme die unterste Reihe (5 Punkte) weg und lege sie als neue Spalte an. Die Spalte braucht nur 4 Punkte, 1 bleibt übrig.", "Erkläre …")] },
-    { lv: 3, txt: "Und wenn die Zahlen zwei Schritte auseinander sind?", cols: 2, items: [MAL(3, 7), MAL(4, 8), { e: ["Jetzt ist es immer [4] weniger."], small: true }] },
+    { lv: 3, txt: "Und wenn die Zahlen zwei Schritte auseinander sind?", cols: 2, items: [MALEN(3, 7), MALEN(4, 8), { e: ["Jetzt ist es immer [4] weniger."], small: true }] },
     { lv: 3, txt: "Gehe von 5 · 5 aus immer einen Schritt weiter auseinander.", tables: [{ head: ["Aufgabe", "5 · 5", "4 · 6", "3 · 7", "2 · 8", "1 · 9"], ex: [], rows: [["Ergebnis", "25", "[24]", "[21]", "[16]", "[9]"], ["weniger als 25", "0", "[1]", "[4]", "[9]", "[16]"]] }] },
     { lv: 3, txt: "", cols: 1, items: [{ choice: { q: "1, 4, 9, 16 sind selbst", opts: ["Quadratzahlen", "Zehnerzahlen", "ungerade Zahlen"], ok: 0 } }] },
    ] },
@@ -121,7 +121,7 @@ const PAGES = [
 ];
 
 const MORE = {
-  mal: { cols: 3, n: 3, gen: () => MAL(rnd(2, 10), rnd(2, 10)) },
+  mal: { cols: 3, n: 3, gen: () => MALEN(rnd(2, 10), rnd(2, 10)) },
   nach: { cols: 2, n: 2, gen: () => { const b = rnd(3, 9), a = pick([4, 6, 9]), k = a === 9 ? 10 : 5; return { e: [`${a} · ${b} = [${k}] · ${b} ${a > k ? "+" : "−"} [${b * Math.abs(a - k)}] = [${a * b}]`], small: true }; } },
   reihe: { cols: 1, n: 1, gen: () => { const r = rnd(3, 9); return { e: [`${r}er-Reihe: ` + LIST(range(1, 5).map(k => k * r))], small: true }; } },
   raetsel: { cols: 2, n: 2, gen: () => { const n = rnd(2, 9), m = rnd(2, 5), p = rnd(1, 9); return { html: `<div class="sbox">Ich rechne meine Zahl mal ${m} und dann plus ${p}. Ich erhalte ${n * m + p}.</div>`, e: [`[${n}]`] }; } },

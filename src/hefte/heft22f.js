@@ -13,8 +13,8 @@ const HEFT = {
     ["Interaktive Umsetzung", "Verteilen: mit ＋ unter jedem Teller einen Keks auflegen. Aufteilen: Dinge nacheinander antippen; eine volle Gruppe wird automatisch eingekreist."],
   ],
 };
-const KEKS = "🍪", APFEL = "🍎", BREZEL = "🥨", EI = "🥚";
-const NAME = { [KEKS]: "Kekse", [APFEL]: "Äpfel", [BREZEL]: "Brezeln", [EI]: "Eier" };
+const KEKS = "🍪", APFEL = "🍎", BREZEL = "🥨", EIH = "🥚";
+const NAME = { [KEKS]: "Kekse", [APFEL]: "Äpfel", [BREZEL]: "Brezeln", [EIH]: "Eier" };
 let SEED = 2200;
 const GT = (a, b, ex) => ex ? `${a} : ${b} = ${a / b}` : `${a} : ${b} = [${a / b}]`;
 const VERT = (n, t, it = KEKS, ex) => ({ html: `<span style="font-size:18px">${n} ${NAME[it]} · Verteile gerecht auf ${t} Teller.</span>`, grp: GRPL("teller", it, Array(t).fill(n / t)), e: [`[${n / t}] ${NAME[it]} auf jeden Teller.`, GT(n, t)], ex, lab: `${n} : ${t} verteilen` });
@@ -63,8 +63,8 @@ const PAGES = [
  /* S. 7 */
  { t: "Aufteilen und geteilt", foot: "Erst umfahren, dann Aufgabe schreiben.",
    tasks: [
-    { lv: 1, txt: "Kreise ein. Rechne.", cols: 1, items: [[12, 2, APFEL], [12, 3, APFEL], [15, 5, EI], [20, 10, EI]].map(([n, k, it]) => AUFT(n, k, it)) },
-    { lv: 1, txt: "Kreise ein. Wie viele Tüten?", cols: 1, items: [[8, 4, EI], [10, 2, EI]].map(([n, k, it]) => AUFT(n, k, it)) },
+    { lv: 1, txt: "Kreise ein. Rechne.", cols: 1, items: [[12, 2, APFEL], [12, 3, APFEL], [15, 5, EIH], [20, 10, EIH]].map(([n, k, it]) => AUFT(n, k, it)) },
+    { lv: 1, txt: "Kreise ein. Wie viele Tüten?", cols: 1, items: [[8, 4, EIH], [10, 2, EIH]].map(([n, k, it]) => AUFT(n, k, it)) },
     { lv: 1, txt: "Rechne.", cols: 3, items: GL([[6, 2], [10, 5], [20, 10]]) },
    ], more: "auft" },
  /* S. 8 */
@@ -81,5 +81,5 @@ const PAGES = [
 const MORE = {
   gt: { cols: 3, gen: () => { const t = rnd(2, 5), k = rnd(1, 5); return Math.random() < .3 ? VERT(t * k, t) : { e: [GT(t * k, t)] }; } },
   halb: { cols: 2, gen: () => { const n = 2 * rnd(1, 10); return HS([n])[0]; } },
-  auft: { cols: 1, n: 1, gen: () => { const k = pick([2, 3, 5]), t = rnd(2, 4); return AUFT(k * t, k, pick([BREZEL, APFEL, EI])); } },
+  auft: { cols: 1, n: 1, gen: () => { const k = pick([2, 3, 5]), t = rnd(2, 4); return AUFT(k * t, k, pick([BREZEL, APFEL, EIH])); } },
 };

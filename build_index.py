@@ -11,7 +11,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SRC, DIST = ROOT / "src", ROOT / "dist"
 
-KLASSEN = [("k2", "Klasse 2", "Förderhefte (F)"), ("k3", "Klasse 3", "Förderhefte (F)"), ("fu", "Fuchshefte", "Forderhefte für Klasse 2 und 3")]
+KLASSEN = [("k1", "Klasse 1", "Förderhefte (F)"), ("k2", "Klasse 2", "Förderhefte (F)"), ("k3", "Klasse 3", "Förderhefte (F)"), ("k4", "Klasse 4", "Förderhefte (F)"), ("fu", "Fuchshefte", "Forderhefte für Klasse 1 bis 4")]
+GROUPS_K1 = [
+    (1, 12, "Zahlen und Rechnen bis 10", "Mengen, Würfelbilder, Ziffern, Zerlegen, Plus und Minus", "🔢"),
+    (13, 27, "Zahlen und Rechnen bis 20", "Zehner und Einer, Zwanzigerfeld, Zehnerübergang, Verdoppeln und Halbieren", "➕"),
+    (28, 35, "Geometrie", "Wahrnehmung, Lage, Körper, Flächen, Muster, Symmetrie", "🔷"),
+    (36, 44, "Geld, Zeit, Sachrechnen", "Euro und Cent, Kalender, Uhrzeiten, Rechengeschichten, Daten", "📏"),
+]
+GROUPS_K4 = [
+    (1, 10, "Rechnen bis 1 000 000", "Wiederholung, Stellentafel, Zahlenstrahl, Runden, schriftlich rechnen", "🔢"),
+    (11, 19, "Multiplizieren und Dividieren", "Einmaleins, Stufenzahlen, halbschriftlich und schriftlich", "✖️"),
+    (20, 25, "Geometrie", "Körper, Netze, Winkel, Flächen, Umfang, Symmetrie, Maßstab", "🔷"),
+    (26, 33, "Sachrechnen und Größen", "Sachaufgaben, Geld, Zeit, Längen, Gewichte, Rauminhalt, Daten, Zufall", "📏"),
+]
+FU_GROUPS = [(0, 99, f"Fuchshefte Klasse {k}", "Knobeln, forschen, entdecken", "🦊", str(k)) for k in (1, 2, 3, 4)]
 GROUPS_K3 = [
     (1, 10, "Addieren und Subtrahieren bis 1000", "Zahlen bis 1000, Stellentafel, Nachbarzahlen, im Kopf und schriftlich rechnen", "🔢"),
     (11, 19, "Multiplizieren und Dividieren", "Einmaleins, Dividieren mit Rest, mal 10 und 100, halbschriftlich", "✖️"),
@@ -41,7 +54,7 @@ def collect():
                       "html": pilot.name, "zip": "dist/heft1f_scorm.zip" if (DIST / "heft1f_scorm.zip").exists() else None, "kb": pilot.stat().st_size // 1024})
     for f in sorted((SRC / "hefte").glob("*.js")):
         js = f.read_text(encoding="utf-8")
-        kl = "fu" if f.name.startswith("fu") else "k3" if f.name.startswith("k3_") else "k2"
+        kl = "fu" if f.name.startswith("fu") else f.name[:2] if re.match(r"k[134]_", f.name) else "k2"
         hid, nr = field(js, "id"), field(js, "nr")
         html = DIST / f"{hid}_interaktiv.html"
         if not html.exists():
@@ -81,7 +94,7 @@ def build_index():
       if not kh:
         continue
       tabs.append(f'<button class="tab" type="button" data-k="{kid}">{escape(kname)} <small>{len(kh)}</small></button>')
-      groups = GROUPS if kid == "k2" else GROUPS_K3 if kid == "k3" else [(0, 99, "Fuchshefte Klasse 2", "Knobeln, forschen, entdecken", "🦊", "2"), (0, 99, "Fuchshefte Klasse 3", "Knobeln, forschen, entdecken", "🦊", "3")]
+      groups = {"k1": GROUPS_K1, "k2": GROUPS, "k3": GROUPS_K3, "k4": GROUPS_K4}.get(kid, FU_GROUPS)
       for g in groups:
         a, b, name, desc, ic = g[:5]
         hs = [h for h in kh if a <= h["n"] <= b and (len(g) < 6 or h.get("fuchs") == g[5])]
@@ -194,7 +207,7 @@ footer{{border-top:1px solid var(--line);color:var(--mute);font-size:14px;paddin
 <footer><div class="wrap">Interaktive Umsetzung der Förder- und Forderhefte Mathematik Klasse 2 und 3 · Lösungen und Hinweise für Lehrkräfte stecken in jedem Heft (Lehrkraft-Bereich).</div></footer>
 <script>
 const q = document.getElementById("q"), cards = [...document.querySelectorAll(".card")], grps = [...document.querySelectorAll(".grp")];
-let K = (location.hash.match(/^#(k2|k3|fu)/) || [, "k2"])[1];
+let K = (location.hash.match(/^#(k[1-4]|fu)/) || [, "k2"])[1];
 const apply = () => {{
   const t = q.value.trim().toLowerCase().split(/\\s+/).filter(Boolean), all = t.length > 0;
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.k === K && !all));

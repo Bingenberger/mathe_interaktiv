@@ -12,12 +12,12 @@ const HEFT = {
     ["Typische Hürden", "Kinder addieren die Zahlen aus dem Text (2 Bälle, 2 € → 4 € zufällig richtig): mit anderen Zahlen gegenprüfen lassen. · Euro-Zeichen fehlt in der Antwort: am Rechengeld zeigen, was gemeint ist. · Sachaufgaben vorlesen lassen (🔊); die Lesehürde soll nicht über die Rechenleistung entscheiden."],
   ],
 };
-const APFEL = "🍎", EI = "🥚";
+const APFEL = "🍎", EIH = "🥚";
 const WARE = { Blume: ["🌸", 1], Ball: ["⚽", 2], Stern: ["⭐", 5], Käfer: ["🐞", 10] };
 const STAND = `<div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center">${Object.entries(WARE).map(([n, [ic, p]]) => `<span style="text-align:center;font-size:15px"><span style="font-size:26px">${ic}</span> <b class="zk" style="width:auto;padding:0 5px;font-size:16px;height:30px">${p} €</b><br>${n}</span>`).join("")}</div>`;
 let SEED = 2300;
 const GM = (n, k, ex) => ({ e: [ex ? `${n} : ${k} = ${n / k}` : `${n} : ${k} = [${n / k}]`, ex ? `${n / k} · ${k} = ${n}` : `[${n / k}] · ${k} = ${n}`], ex });
-const KREIS = (n, k, it, ex) => ({ html: `<span style="font-size:17px">${n} ${it === EI ? "Eier" : "Äpfel"}. Immer ${k} in eine Tüte.</span>`, bnd: BND(n, SEED++, k, it), e: [`[${n}] : [${k}] = [${n / k}]`, `[${n / k}] · [${k}] = [${n}]`], ex, lab: `${n} : ${k}` });
+const KREIS = (n, k, it, ex) => ({ html: `<span style="font-size:17px">${n} ${it === EIH ? "Eier" : "Äpfel"}. Immer ${k} in eine Tüte.</span>`, bnd: BND(n, SEED++, k, it), e: [`[${n}] : [${k}] = [${n / k}]`, `[${n / k}] · [${k}] = [${n}]`], ex, lab: `${n} : ${k}` });
 const HILFT = (n, k, ex) => ({ e: [ex ? `${n / k} · ${k} = ${n}` : `[${n / k}] · ${k} = ${n}`, ex ? `${n} : ${k} = ${n / k}` : `${n} : ${k} = [${n / k}]`], ex });
 const DENN = (n, k) => ({ e: [`${n} : ${k} = [${n / k}], denn [${n / k}] · ${k} = ${n}`], small: true });
 const KAUF = (w, n, ex) => { const [ic, p] = WARE[w]; return { grp: GRP("frei", ic, [n]), e: [ex ? `${n} · ${p} € = ${n * p} €` : `[${n}] · [${p}] € = [${n * p}] €`], ex, lab: `${n} × ${w}` }; };
@@ -29,7 +29,7 @@ const PAGES = [
  { t: "Geteilt und mal", foot: "Immer Geteilt- und Malaufgabe finden.",
    tip: { l: ["6 Äpfel. Immer 2 in eine Tüte.", "6 : 2 = 3"], vis: { grp: GRP("tuete", APFEL, [2, 2, 2]) }, r: ["3 Tüten mit je 2 Äpfeln.", "3 · 2 = 6"] },
    tasks: [
-    { lv: 1, txt: "Kreise ein. Rechne geteilt und mal.", cols: 1, items: [KREIS(6, 2, APFEL), KREIS(4, 2, APFEL), KREIS(10, 5, EI), KREIS(9, 3, EI)] },
+    { lv: 1, txt: "Kreise ein. Rechne geteilt und mal.", cols: 1, items: [KREIS(6, 2, APFEL), KREIS(4, 2, APFEL), KREIS(10, 5, EIH), KREIS(9, 3, EIH)] },
     { lv: 1, mat: "teil", txt: "Lege mit Plättchen. Rechne geteilt und mal.", cols: 3, items: [[8, 2], [10, 2], [15, 5]].map(([n, k]) => GM(n, k)) },
     { lv: 1, txt: "Rechne geteilt und mal.", cols: 3, items: [[12, 2], [20, 5], [20, 10]].map(([n, k]) => GM(n, k)) },
    ], more: "gm" },

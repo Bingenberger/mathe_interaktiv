@@ -22,7 +22,7 @@ const ZSE = (s0, fl, txt) => ({ ...ZS(s0, s0 + 30, fl, { lab: [s0, s0 + 10, s0 +
 const ZSE2 = (s0, fl, txt) => ({ ...ZS(s0, s0 + 20, fl, { lab: [s0, s0 + 10, s0 + 20] }), ...(txt ? { html: `<span>${txt}</span>` } : {}) });
 const ZSH = (fl, step = 100, labs) => ZS(0, 1000, fl, { step, lab: labs || [0, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000] });
 const CMP = (a, b) => ({ e: [`${a} [${a < b ? "<" : a > b ? ">" : "="}] ${b}`] });
-const ORD = l => { const s = [...l].sort((a, b) => a - b); return { e: [`${l.join(", ")}:`, s.map(x => `[${x}]`).join(" < ")], small: true }; };
+const ORDH = l => { const s = [...l].sort((a, b) => a - b); return { e: [`${l.join(", ")}:`, s.map(x => `[${x}]`).join(" < ")], small: true }; };
 const MITTE = (a, b, step) => ({ ...ZS(a, b, [], { under: [`=${a}`, (a + b) / 2, `=${b}`], lab: [], step: step || (b - a) / 2 }) });
 const SCHR = (txt, n) => ({ e: [`${txt}: [${n}]`] });
 
@@ -60,9 +60,9 @@ const PAGES = [
    tasks: [
     { lv: 1, txt: "Wer hat mehr Hunderter? Tippe an: < oder >", cols: 3, items: [[312, 512], [745, 245], [608, 806], [199, 201], [430, 340], [902, 290]].map(([a, b]) => CMP(a, b)) },
     { lv: 1, txt: "Gleiche Hunderter: Vergleiche die Zehner.", cols: 3, items: [[345, 365], [781, 718], [526, 562], [903, 930], [470, 407], [654, 645]].map(([a, b]) => CMP(a, b)) },
-    { lv: 1, txt: "Ordne. Beginne mit der kleinsten Zahl.", cols: 2, items: [ORD([300, 100, 200]), ORD([415, 145, 451])] },
+    { lv: 1, txt: "Ordne. Beginne mit der kleinsten Zahl.", cols: 2, items: [ORDH([300, 100, 200]), ORDH([415, 145, 451])] },
     { lv: 2, txt: "Tippe an: <, > oder =", cols: 3, items: [[256, 265], [800, 799], [333, 333], [614, 641], [108, 180], [990, 909]].map(([a, b]) => CMP(a, b)) },
-    { lv: 2, txt: "Ordne. Beginne mit der kleinsten Zahl.", cols: 1, items: [ORD([620, 260, 602]), ORD([999, 909, 990]), ORD([138, 183, 318])] },
+    { lv: 2, txt: "Ordne. Beginne mit der kleinsten Zahl.", cols: 1, items: [ORDH([620, 260, 602]), ORDH([999, 909, 990]), ORDH([138, 183, 318])] },
    ], more: "vgl" },
  /* S. 6 */
  { t: "Schritte auf der Hundertertafel",
@@ -99,7 +99,7 @@ const PAGES = [
     { lv: 1, txt: "Zähle weiter.", cols: 1, items: [REIHE(398, 1, 2, 5), REIHE(260, 10, 2, 5)] },
     { lv: 1, txt: "Bei welchen Zahlen stehen die Fähnchen?", cols: 1, items: [ZSE(300, [304, 317, 326])] },
     { lv: 1, txt: "Tippe an: <, > oder =", cols: 3, items: [[523, 532], [710, 701], [299, 300]].map(([a, b]) => CMP(a, b)) },
-    { lv: 1, txt: "Ordne. Beginne mit der kleinsten Zahl.", cols: 1, items: [ORD([540, 450, 405])] },
+    { lv: 1, txt: "Ordne. Beginne mit der kleinsten Zahl.", cols: 1, items: [ORDH([540, 450, 405])] },
     { lv: 1, txt: "Zähle rückwärts.", cols: 1, items: [REIHE(503, -1, 2)] },
     { lv: 1, txt: "Das kann ich!", selbst: ["Ich finde die Nachbarn in der Hundertertafel.", "Ich zähle in Schritten.", "Ich lese Zahlen am Zahlenstrahl ab.", "Ich vergleiche Zahlen."] },
    ] },

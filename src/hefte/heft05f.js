@@ -18,7 +18,7 @@ const HEFT = {
 const CMPS = (a, b) => `${a} [${a < b ? "<" : a > b ? ">" : "="}] ${b}`;
 const CMP = pairs => pairs.map(([a, b]) => ({ e: [CMPS(a, b)] }));
 const CMPZ = (pairs, exFirst) => pairs.map(([a, b], i) => ({ html: zeStatic(Math.floor(a / 10), a % 10) + zeStatic(Math.floor(b / 10), b % 10), e: [CMPS(a, b)], ex: exFirst && i === 0 }));
-const ORD = (l, desc, ex) => { const s = [...l].sort((x, y) => desc ? y - x : x - y); return { e: [`${l.join(", ")}:`, s.map(v => `[${v}]`).join(desc ? " > " : " < ")], ex, lab: `Ordnen ${l.join(", ")}` }; };
+const ORDZ = (l, desc, ex) => { const s = [...l].sort((x, y) => desc ? y - x : x - y); return { e: [`${l.join(", ")}:`, s.map(v => `[${v}]`).join(desc ? " > " : " < ")], ex, lab: `Ordnen ${l.join(", ")}` }; };
 const VN = { head: ["V", "Zahl", "N"] }, NZ = { head: ["NZ", "Zahl", "NZ"] };
 const vnRows = l => l.map(n => [`[${n - 1}]`, String(n), `[${n + 1}]`]);
 const nzRows = l => l.map(n => [`[${n - n % 10}]`, String(n), `[${n - n % 10 + 10}]`]);
@@ -121,18 +121,18 @@ const PAGES = [
  { t: "Zahlen ordnen",
    tip: { l: ["Am Zahlenstrahl ist die kleinste Zahl links."], wide: true, zs: ZS(0, 50, ["=12", "=27", "=41"]), eq: "12 < 27 < 41" },
    tasks: [
-    { lv: 1, txt: "Ordne. Beginne mit der kleinsten Zahl. Der Zahlenstrahl hilft.", cols: 2, items: [ZS(0, 50, []), { e: [] }, ORD([27, 12, 41], false, true), ORD([35, 18, 46]), ORD([8, 33, 21]), ORD([44, 29, 15])] },
-    { lv: 1, txt: "", cols: 2, items: [ZS(50, 100, []), { e: [] }, ORD([73, 58, 91]), ORD([66, 52, 87])] },
-    { lv: 1, txt: "Ordne. Beginne mit der kleinsten Zahl.", cols: 2, items: [ORD([35, 14, 84]), ORD([94, 55, 62])] },
-    { lv: 1, txt: "Ordne. Beginne mit der kleinsten Zahl.", cols: 2, items: [ORD([76, 27, 83]), ORD([56, 43, 65])] },
+    { lv: 1, txt: "Ordne. Beginne mit der kleinsten Zahl. Der Zahlenstrahl hilft.", cols: 2, items: [ZS(0, 50, []), { e: [] }, ORDZ([27, 12, 41], false, true), ORDZ([35, 18, 46]), ORDZ([8, 33, 21]), ORDZ([44, 29, 15])] },
+    { lv: 1, txt: "", cols: 2, items: [ZS(50, 100, []), { e: [] }, ORDZ([73, 58, 91]), ORDZ([66, 52, 87])] },
+    { lv: 1, txt: "Ordne. Beginne mit der kleinsten Zahl.", cols: 2, items: [ORDZ([35, 14, 84]), ORDZ([94, 55, 62])] },
+    { lv: 1, txt: "Ordne. Beginne mit der kleinsten Zahl.", cols: 2, items: [ORDZ([76, 27, 83]), ORDZ([56, 43, 65])] },
    ], more: "ord" },
  /* S. 13 */
  { t: "Zahlen ordnen",
    tasks: [
-    { lv: 2, txt: "Ordne. Beginne mit der kleinsten Zahl.", cols: 2, items: [[63, 36, 51], [82, 28, 75], [47, 74, 70], [99, 19, 91], [56, 65, 60, 50]].map(l => ORD(l)) },
-    { lv: 2, txt: "Jetzt mit der größten Zahl beginnen.", cols: 2, items: [[34, 58, 21], [67, 76, 70], [45, 54, 50], [12, 92, 29]].map(l => ORD(l, true)) },
-    { lv: 1, txt: "Ordne. Beginne mit der kleinsten Zahl.", cols: 2, items: [[38, 91, 34], [89, 90, 18]].map(l => ORD(l)) },
-    { lv: 1, txt: "Ordne. Beginne mit der kleinsten Zahl.", cols: 2, items: [[33, 38, 55], [64, 61, 31]].map(l => ORD(l)) },
+    { lv: 2, txt: "Ordne. Beginne mit der kleinsten Zahl.", cols: 2, items: [[63, 36, 51], [82, 28, 75], [47, 74, 70], [99, 19, 91], [56, 65, 60, 50]].map(l => ORDZ(l)) },
+    { lv: 2, txt: "Jetzt mit der größten Zahl beginnen.", cols: 2, items: [[34, 58, 21], [67, 76, 70], [45, 54, 50], [12, 92, 29]].map(l => ORDZ(l, true)) },
+    { lv: 1, txt: "Ordne. Beginne mit der kleinsten Zahl.", cols: 2, items: [[38, 91, 34], [89, 90, 18]].map(l => ORDZ(l)) },
+    { lv: 1, txt: "Ordne. Beginne mit der kleinsten Zahl.", cols: 2, items: [[33, 38, 55], [64, 61, 31]].map(l => ORDZ(l)) },
     { lv: 1, txt: "Tippe an: <, > oder =", cols: 3, items: CMP([[11, 13], [93, 94], [54, 44], [43, 43], [46, 46], [98, 98]]) },
    ], more: "ord" },
  /* S. 14 */
@@ -141,7 +141,7 @@ const PAGES = [
     { lv: 1, txt: "", cols: 1, items: [ZS(30, 50, [33, 41, 48], { lab: [30, 40, 50] })] },
     { lv: 1, txt: "", tables: [{ ...VN, ex: [], rows: vnRows([57]) }, { ...NZ, ex: [], rows: nzRows([74]) }] },
     { lv: 1, txt: "", cols: 3, items: CMP([[46, 64], [82, 79], [35, 35]]) },
-    { lv: 2, txt: "Ordne. Beginne mit der kleinsten Zahl.", cols: 1, items: [ORD([52, 25, 38])] },
+    { lv: 2, txt: "Ordne. Beginne mit der kleinsten Zahl.", cols: 1, items: [ORDZ([52, 25, 38])] },
     { lv: 1, txt: "Das kann ich!", selbst: ["Ich finde Zahlen am Zahlenstrahl.", "Ich kenne Vorgänger, Nachfolger und Nachbarzehner.", "Ich vergleiche Zahlen: erst die Zehner, dann die Einer.", "Ich ordne Zahlen der Größe nach."] },
    ] },
 ];
@@ -155,5 +155,5 @@ const MORE = {
   nz: { cols: 3, gen: () => { let n; do n = rnd(11, 99); while (n % 10 === 0); return { e: [`NZ [${n - n % 10}]   ${n}   NZ [${n - n % 10 + 10}]`] }; } },
   naeher: { cols: 2, gen: () => { let n; do n = rnd(11, 99); while (n % 10 === 0 || n % 10 === 5); return { e: [`${n} liegt näher an [${n % 10 < 5 ? n - n % 10 : n - n % 10 + 10}]`], small: true }; } },
   cmp: { cols: 3, gen: () => { const a = rnd(10, 99); const b = pick([10 * (a % 10) + Math.floor(a / 10), a + rnd(-3, 3), a + 10 * rnd(-2, 2), a]); return { e: [CMPS(a, Math.max(1, Math.min(100, b)))] }; } },
-  ord: { cols: 2, n: 4, gen: () => { const l = pickN(3, 10, 99, 2); for (let i = l.length - 1; i > 0; i--) { const j = rnd(0, i); [l[i], l[j]] = [l[j], l[i]]; } return ORD(l, Math.random() < .3); } },
+  ord: { cols: 2, n: 4, gen: () => { const l = pickN(3, 10, 99, 2); for (let i = l.length - 1; i > 0; i--) { const j = rnd(0, i); [l[i], l[j]] = [l[j], l[i]]; } return ORDZ(l, Math.random() < .3); } },
 };

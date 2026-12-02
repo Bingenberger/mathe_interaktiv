@@ -19,7 +19,7 @@ const ZEBT = n => `[${Zf(n)}] Z [${Ef(n)}] E = [${n}]`;
 const L = list => list.map(([a, o, b]) => ({ e: [E(a, o, b)] }));
 const CMPS = (a, b) => `${a} [${a < b ? "<" : a > b ? ">" : "="}] ${b}`;
 const CMP = l => l.map(([a, b]) => ({ e: [CMPS(a, b)] }));
-const ORD = l => { const s = [...l].sort((x, y) => x - y); return { e: [`${l.join(", ")}:`, s.map(v => `[${v}]`).join(" < ")] }; };
+const ORDH = l => { const s = [...l].sort((x, y) => x - y); return { e: [`${l.join(", ")}:`, s.map(v => `[${v}]`).join(" < ")] }; };
 const VN = { head: ["V", "Zahl", "N"] };
 const vnRows = l => l.map(n => [`[${n - 1}]`, String(n), `[${n + 1}]`]);
 const KZ2 = (a, o, b) => ({ e: [E(a, o, b), E(10 * a, o, 10 * b)] });
@@ -81,9 +81,9 @@ const PAGES = [
    tasks: [
     { lv: 1, txt: "Andere Zehner. Tippe an: < oder >", cols: 3, items: CMP([[42, 38], [61, 59], [27, 72], [85, 49], [33, 50], [90, 19]]) },
     { lv: 1, txt: "Gleiche Zehner. Tippe an: <, > oder =", cols: 3, items: CMP([[54, 57], [68, 63], [21, 29], [45, 45], [96, 92], [73, 78]]) },
-    { lv: 1, txt: "Ordne. Beginne mit der kleinsten Zahl.", cols: 2, items: [ORD([45, 23, 61]), ORD([38, 83, 58])] },
+    { lv: 1, txt: "Ordne. Beginne mit der kleinsten Zahl.", cols: 2, items: [ORDH([45, 23, 61]), ORDH([38, 83, 58])] },
     { lv: 1, txt: "Tippe an: <, > oder =", cols: 3, items: CMP([[36, 63], [58, 52], [70, 69], [44, 44], [91, 99], [27, 37]]) },
-    { lv: 1, txt: "Ordne. Beginne mit der kleinsten Zahl.", cols: 2, items: [ORD([72, 27, 70]), ORD([15, 51, 50])] },
+    { lv: 1, txt: "Ordne. Beginne mit der kleinsten Zahl.", cols: 2, items: [ORDH([72, 27, 70]), ORDH([15, 51, 50])] },
    ], more: "cmp" },
  /* S. 8 */
  { t: "Nachbarzahlen",

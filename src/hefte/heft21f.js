@@ -15,8 +15,8 @@ const HEFT = {
     ["Interaktive Umsetzung", "Verteilen: mit ＋ unter jedem Teller einen Keks auflegen (reihum). Aufteilen: Dinge nacheinander antippen; sind es genug für eine Tüte, wird automatisch eingekreist."],
   ],
 };
-const KEKS = "🍪", APFEL = "🍎", BREZEL = "🥨", EI = "🥚", STERN = "⭐";
-const NAME = { [KEKS]: "Kekse", [APFEL]: "Äpfel", [BREZEL]: "Brezeln", [EI]: "Eier", [STERN]: "Sterne" };
+const KEKS = "🍪", APFEL = "🍎", BREZEL = "🥨", EIH = "🥚", STERN = "⭐";
+const NAME = { [KEKS]: "Kekse", [APFEL]: "Äpfel", [BREZEL]: "Brezeln", [EIH]: "Eier", [STERN]: "Sterne" };
 let SEED = 2100;
 const VERT = (n, t, it = KEKS, ex) => ({ html: `<span style="font-size:18px">${n} ${NAME[it]} · Verteile gerecht auf ${t} Teller.</span>`, grp: GRPL("teller", it, Array(t).fill(n / t)), e: [`[${n / t}] ${NAME[it]} auf jeden Teller.`], ex, lab: `${n} auf ${t} Teller` });
 const AUFT = (n, k, it = BREZEL, ex) => ({ html: `<span style="font-size:18px">${n} ${NAME[it]} · Immer ${k} in eine Tüte.</span>`, bnd: BND(n, SEED++, k, it), e: [`[${n / k}] Tüten`], ex, lab: `${n}, immer ${k}` });
@@ -56,7 +56,7 @@ const PAGES = [
  /* S. 6 */
  { t: "Aufteilen", foot: "Erst umfahren, dann Ergebnis schreiben.",
    tasks: [
-    { lv: 1, txt: "Kreise ein. Wie viele Tüten?", cols: 1, items: [AUFT(9, 3, APFEL), AUFT(12, 3, APFEL), AUFT(10, 5, EI), AUFT(15, 5, EI), AUFT(8, 4, STERN), AUFT(20, 10, STERN)] },
+    { lv: 1, txt: "Kreise ein. Wie viele Tüten?", cols: 1, items: [AUFT(9, 3, APFEL), AUFT(12, 3, APFEL), AUFT(10, 5, EIH), AUFT(15, 5, EIH), AUFT(8, 4, STERN), AUFT(20, 10, STERN)] },
     { lv: 2, txt: "Kreise ein. Wie viele Tüten?", cols: 1, items: [AUFT(6, 3, KEKS), AUFT(15, 3, KEKS)] },
    ], more: "auft" },
  /* S. 7 */
@@ -81,6 +81,6 @@ const PAGES = [
 
 const MORE = {
   vert: { cols: 2, n: 2, gen: () => { const t = rnd(2, 4), k = rnd(1, 4); return VERT(t * k, t, pick([KEKS, APFEL])); } },
-  auft: { cols: 1, n: 1, gen: () => { const k = pick([2, 3, 5]), t = rnd(2, 4); return AUFT(k * t, k, pick([BREZEL, APFEL, EI])); } },
+  auft: { cols: 1, n: 1, gen: () => { const k = pick([2, 3, 5]), t = rnd(2, 4); return AUFT(k * t, k, pick([BREZEL, APFEL, EIH])); } },
   av: { cols: 2, n: 4, gen: () => { const k = rnd(2, 5), t = rnd(2, 4); return Math.random() < .5 ? AUFVER(`${k * t} Kekse gerecht auf ${t} Teller.`, 0) : AUFVER(`${k * t} Kekse, immer ${k} in eine Tüte.`, 1); } },
 };

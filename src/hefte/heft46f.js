@@ -19,7 +19,7 @@ const KM = (d, ok) => ({ e: [d], choice: { q: "", opts: ["👣 Schritt", "🖐�
 const CMM = (d, m) => ({ e: [d], choice: { q: "", opts: ["cm", "m"], ok: m ? 1 : 0 }, small: true, lab: d });
 const OFFEN = (d, einh) => ({ e: [`${d}: [~gt0] ${einh}`], small: true, lab: d });
 const CMP = (a, b, u) => ({ e: [`${a} ${u} [${a < b ? "<" : a > b ? ">" : "="}] ${b} ${u}`] });
-const ORD = (l, u, auf = true) => { const s = [...l].sort((a, b) => auf ? a - b : b - a); return { e: [l.map(x => `${x} ${u}`).join(", "), s.map(x => `[${x}] ${u}`).join(auf ? " < " : " > ")], small: true, lab: `Ordnen ${l.join(",")}` }; };
+const ORDH = (l, u, auf = true) => { const s = [...l].sort((a, b) => auf ? a - b : b - a); return { e: [l.map(x => `${x} ${u}`).join(", "), s.map(x => `[${x}] ${u}`).join(auf ? " < " : " > ")], small: true, lab: `Ordnen ${l.join(",")}` }; };
 
 const PAGES = [
  /* S. 2 */
@@ -59,10 +59,10 @@ const PAGES = [
  { t: "Längen vergleichen und ordnen", foot: "Nur kleine Zahlen und dieselbe Einheit.",
    tasks: [
     { lv: 1, txt: "Tippe an: <, > oder =", cols: 3, items: [[3, 7], [9, 5], [6, 6], [12, 21], [40, 30], [8, 80]].map(([a, b]) => CMP(a, b, "cm")) },
-    { lv: 1, txt: "Ordne. Fange mit der kürzesten Länge an.", cols: 2, items: [ORD([5, 2, 8], "cm"), ORD([10, 4, 7], "cm"), ORD([30, 10, 20], "cm"), ORD([9, 1, 5], "m")] },
+    { lv: 1, txt: "Ordne. Fange mit der kürzesten Länge an.", cols: 2, items: [ORDH([5, 2, 8], "cm"), ORDH([10, 4, 7], "cm"), ORDH([30, 10, 20], "cm"), ORDH([9, 1, 5], "m")] },
     { lv: 1, txt: "Tippe an: <, > oder =", cols: 3, items: [[4, 9], [12, 12], [30, 3], [7, 6], [50, 60], [25, 52]].map(([a, b]) => CMP(a, b, "m")) },
-    { lv: 2, txt: "Ordne. Fange mit der kürzesten Länge an.", cols: 2, items: [ORD([6, 3, 9], "cm"), ORD([20, 50, 10], "m")] },
-    { lv: 2, txt: "Ordne. Fange mit der längsten Länge an.", cols: 2, items: [ORD([4, 8, 1], "cm", false), ORD([30, 70, 50], "cm", false)] },
+    { lv: 2, txt: "Ordne. Fange mit der kürzesten Länge an.", cols: 2, items: [ORDH([6, 3, 9], "cm"), ORDH([20, 50, 10], "m")] },
+    { lv: 2, txt: "Ordne. Fange mit der längsten Länge an.", cols: 2, items: [ORDH([4, 8, 1], "cm", false), ORDH([30, 70, 50], "cm", false)] },
     { lv: 3, txt: "Wie viel länger?", cols: 1, items: [{ e: ["9 cm ist [3] cm länger als 6 cm."] }, { e: ["50 m ist [20] m länger als 30 m."] }] },
    ], more: "vgl" },
  /* S. 7 */
@@ -71,7 +71,7 @@ const PAGES = [
     { lv: 1, txt: "Kürzer oder länger als 1 m?", cols: 2, items: [KL("ein Teller", 1), KL("ein Schiff", 0)] },
     { lv: 1, txt: "In cm oder in m messen?", cols: 2, items: [CMM("Schere", 0), CMM("Brücke", 1)] },
     { lv: 1, txt: "Tippe an: <, > oder =", cols: 3, items: [[7, 4], [20, 20], [15, 50]].map(([a, b]) => CMP(a, b, "cm")) },
-    { lv: 1, txt: "Ordne. Fange mit der kürzesten Länge an.", cols: 1, items: [ORD([8, 2, 5], "cm")] },
+    { lv: 1, txt: "Ordne. Fange mit der kürzesten Länge an.", cols: 1, items: [ORDH([8, 2, 5], "cm")] },
     { lv: 1, txt: "Das kann ich!", selbst: ["Ich weiß: 1 m = 100 cm.", "Ich messe mit meinem Körper.", "Ich weiß, ob cm oder m passt.", "Ich vergleiche Längen."] },
    ] },
 ];
@@ -81,5 +81,5 @@ const MORE = {
   meter: { cols: 2, n: 2, gen: () => { const [d, k] = pick(DINGE); return KL(d, k); } },
   koerper: { cols: 1, n: 2, gen: () => pick([KM("Länge des Sportplatzes", 0), KM("Breite eines Buches", 1), KM("Länge eines Radiergummis", 2), KM("Länge der Tafel", 1), KM("Breite eines Stifts", 2)]) },
   einheit: { cols: 3, n: 3, gen: () => { const [d, k] = pick(DINGE); return CMM(d[0].toUpperCase() + d.slice(1), !k); } },
-  vgl: { cols: 2, n: 2, gen: () => ORD([rnd(1, 9), rnd(10, 19), rnd(20, 30)].sort(() => Math.random() - .5), pick(["cm", "m"])) },
+  vgl: { cols: 2, n: 2, gen: () => ORDH([rnd(1, 9), rnd(10, 19), rnd(20, 30)].sort(() => Math.random() - .5), pick(["cm", "m"])) },
 };

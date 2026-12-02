@@ -18,7 +18,7 @@ const APF = "🍎", KEK = "🍪", STE = "⭐", BLU = "🌸", BAL = "⚽", EIE = 
 const GLEICH = (c, it, n) => ({ grp: GRP(c, it, n), choice: { q: "", opts: ["gleich viele", "nicht gleich viele"], ok: n.every(x => x === n[0]) ? 0 : 1, hint: "Zähle in jedem Behälter nach." }, lab: `Gleich viele? ${n.join(", ")}` });
 const PLUS = n => n.map(x => `[${x}]`).join(" + ") + ` = [${n.reduce((a, b) => a + b, 0)}]`;
 const PLUSG = n => n.join(" + ") + ` = ${n.reduce((a, b) => a + b, 0)}`;
-const MAL = (n, k) => `[${n}] · [${k}] = [${n * k}]`;
+const MALEN = (n, k) => `[${n}] · [${k}] = [${n * k}]`;
 const WORT = { teller: ["Teller", "Teller"], tuete: ["Tüte", "Tüten"], glas: ["Glas", "Gläser"], schachtel: ["Schachtel", "Schachteln"] };
 const DING = { [APF]: "Äpfeln", [KEK]: "Keksen", [STE]: "Sternen", [BLU]: "Blumen", [BAL]: "Bällen", [EIE]: "Eiern", [PLA]: "Plättchen" };
 const JE = (c, it, n, k, ex) => ({ grp: GRP(c, it, Array(n).fill(k)), e: [`[${n}] ${WORT[c][1]} mit je [${k}] ${DING[it]}.`], ex, lab: `${n} ${WORT[c][1]} mit je ${k}` });
@@ -78,22 +78,22 @@ const PAGES = [
    tip: { l: ["2 mal 5"], eq: "<div style='text-align:center'>5 + 5 = 10<br>2 · 5 = 10</div>", r: ["Für „mal“ schreibe ich einen Punkt."] },
    tasks: [
     { lv: 1, txt: "Rechne plus und mal.", cols: 2, items: [["schachtel", EIE, 2, 5], ["teller", KEK, 3, 2], ["tuete", APF, 2, 3], ["glas", BLU, 4, 2]].map(([c, it, n, k], i) => ({ grp: GRP(c, it, Array(n).fill(k)), e: [PLUS(Array(n).fill(k)), `${n} · ${k} = [${n * k}]`], ex: i === 0 })) },
-    { lv: 1, txt: "Schreibe die Plusaufgabe und die Malaufgabe.", cols: 2, items: [["tuete", BAL, 2, 2], ["teller", APF, 3, 3]].map(([c, it, n, k]) => ({ grp: GRP(c, it, Array(n).fill(k)), e: [PLUS(Array(n).fill(k)), MAL(n, k)] })) },
+    { lv: 1, txt: "Schreibe die Plusaufgabe und die Malaufgabe.", cols: 2, items: [["tuete", BAL, 2, 2], ["teller", APF, 3, 3]].map(([c, it, n, k]) => ({ grp: GRP(c, it, Array(n).fill(k)), e: [PLUS(Array(n).fill(k)), MALEN(n, k)] })) },
     { lv: 1, txt: "Schreibe mit dem Malpunkt.", cols: 1, items: [{ e: ["4 + 4 = [2] · [4] = [8]"] }, { e: ["5 + 5 + 5 = [3] · [5] = [15]"] }] },
    ], more: "mal" },
  /* S. 9 */
  { t: "Malaufgaben",
    tasks: [
-    { lv: 1, txt: "Rechne plus und mal.", cols: 2, items: [["frei", KAE, 2, 2], ["frei", BLU, 3, 3], ["frei", STE, 2, 4], ["frei", KEK, 5, 2]].map(([c, it, n, k], i) => ({ grp: GRP(c, it, Array(n).fill(k)), e: [PLUS(Array(n).fill(k)), MAL(n, k)], ex: i === 0 })) },
-    { lv: 1, txt: "Schreibe die Malaufgabe.", cols: 3, items: [["3 + 3 = 6", 2, 3], ["5 + 5 + 5 = 15", 3, 5], ["10 + 10 = 20", 2, 10]].map(([t, n, k]) => ({ e: [t, MAL(n, k)] })) },
-    { lv: 1, txt: "Rechne plus und mal.", cols: 3, items: [["tuete", BAL, 2, 2], ["schachtel", EIE, 2, 5], ["teller", APF, 3, 3]].map(([c, it, n, k]) => ({ grp: GRP(c, it, Array(n).fill(k)), e: [PLUS(Array(n).fill(k)), MAL(n, k)] })) },
+    { lv: 1, txt: "Rechne plus und mal.", cols: 2, items: [["frei", KAE, 2, 2], ["frei", BLU, 3, 3], ["frei", STE, 2, 4], ["frei", KEK, 5, 2]].map(([c, it, n, k], i) => ({ grp: GRP(c, it, Array(n).fill(k)), e: [PLUS(Array(n).fill(k)), MALEN(n, k)], ex: i === 0 })) },
+    { lv: 1, txt: "Schreibe die Malaufgabe.", cols: 3, items: [["3 + 3 = 6", 2, 3], ["5 + 5 + 5 = 15", 3, 5], ["10 + 10 = 20", 2, 10]].map(([t, n, k]) => ({ e: [t, MALEN(n, k)] })) },
+    { lv: 1, txt: "Rechne plus und mal.", cols: 3, items: [["tuete", BAL, 2, 2], ["schachtel", EIE, 2, 5], ["teller", APF, 3, 3]].map(([c, it, n, k]) => ({ grp: GRP(c, it, Array(n).fill(k)), e: [PLUS(Array(n).fill(k)), MALEN(n, k)] })) },
     { lv: 1, txt: "Schreibe mit dem Malpunkt.", cols: 1, items: [{ e: ["2 + 2 + 2 + 2 = [4] · [2] = [8]"] }, { e: ["10 + 10 = [2] · [10] = [20]"] }] },
    ], more: "mal" },
  /* S. 10 */
  { t: "Teste dich!", test: true,
    tasks: [
     { lv: 1, txt: "", cols: 1, items: [{ ...GLEICH("teller", KEK, [4, 4]), e: ["[2] Teller mit je [4] Keksen."] }] },
-    { lv: 1, txt: "", cols: 1, items: [{ grp: GRP("glas", STE, [2, 2, 2]), e: [PLUS([2, 2, 2]), MAL(3, 2)], row: true }] },
+    { lv: 1, txt: "", cols: 1, items: [{ grp: GRP("glas", STE, [2, 2, 2]), e: [PLUS([2, 2, 2]), MALEN(3, 2)], row: true }] },
     { lv: 1, txt: "Rechne plus und mal.", cols: 2, items: [{ e: ["4 + 4 = [8]", "2 · 4 = [8]"] }, { e: ["2 + 2 + 2 = [6]", "3 · 2 = [6]"] }] },
     { lv: 1, txt: "Rechne.", cols: 2, items: [{ e: ["2 · 2 = [4]"] }, { e: ["3 · 3 = [9]"] }] },
     { lv: 1, txt: "Das kann ich!", selbst: ["Ich erkenne gleich viele.", "Ich zähle Gruppen.", "Ich rechne plus und sage „mal“."] },
@@ -107,5 +107,5 @@ const MORE = {
   zaehlen: { cols: 2, n: 4, gen: () => JE(pick(BEH), pick([APF, KEK, STE, BAL]), rnd(2, 4), rnd(2, 5)) },
   legen: { cols: 2, n: 2, gen: () => { const n = rnd(2, 4), k = rnd(1, 5); return LEG("teller", PLA, n, k, `${n} Teller mit je ${k} Plättchen`); } },
   plus: { cols: 2, n: 4, gen: () => { const n = rnd(2, 4), k = rnd(2, 5); return { grp: GRP(pick(BEH), pick(DINGE), Array(n).fill(k)), e: [PLUS(Array(n).fill(k))] }; } },
-  mal: { cols: 2, n: 4, gen: () => { const n = rnd(2, 5), k = rnd(2, 5); return { grp: GRP(pick(BEH), pick(DINGE), Array(n).fill(k)), e: [PLUS(Array(n).fill(k)), MAL(n, k)] }; } },
+  mal: { cols: 2, n: 4, gen: () => { const n = rnd(2, 5), k = rnd(2, 5); return { grp: GRP(pick(BEH), pick(DINGE), Array(n).fill(k)), e: [PLUS(Array(n).fill(k)), MALEN(n, k)] }; } },
 };

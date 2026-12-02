@@ -16,7 +16,7 @@ const HEFT = {
 const W = { auf: "auf", unter: "unter", neben: "neben", vor: "vor", hinter: "hinter", ueber: "über", zwischen: "zwischen" };
 const WO = (pos, opts, satz = "Der Ball liegt … dem Tisch.") => ({ tisch: TISCH(pos), e: [satz], choice: { q: "", opts: opts.map(o => W[o]), ok: opts.indexOf(pos), hint: "Stelle es mit einem Ball nach." }, small: true, lab: `Ball ${W[pos]}` });
 const WORT = pos => ({ tisch: TISCH(pos), e: [`Der Ball liegt [${W[pos]}] dem Tisch.`], small: true, lab: `Wort ${W[pos]}` });
-const MAL = pos => ({ html: `<span style="font-size:17px">Lege den Ball ${{ auf: "auf den Tisch", unter: "unter den Tisch", ueber: "über den Tisch", zwischen: "zwischen die Tische" }[pos]}.</span>`, tisch: TISCHL(pos), lab: `Ball ${pos}` });
+const MALEN = pos => ({ html: `<span style="font-size:17px">Lege den Ball ${{ auf: "auf den Tisch", unter: "unter den Tisch", ueber: "über den Tisch", zwischen: "zwischen die Tische" }[pos]}.</span>`, tisch: TISCHL(pos), lab: `Ball ${pos}` });
 const REG = { ol: "⚽", or: "🧸", ul: "🚗", ur: "⏰" };
 const FRAGE = (q, opts, ok, things) => ({ regal: REGAL(things || REG), choice: { q, opts, ok, hint: "Erst oben oder unten, dann links oder rechts." }, lab: q });
 const OBJ = { "1,3": "🌳", "0,5": "🏠", "2,1": "🌸", "3,3": "⚽", "4,5": "🔵" };
@@ -29,7 +29,7 @@ const PAGES = [
    tip: { l: ["Der Ball liegt auf dem Tisch."], vis: { tisch: TISCH("auf") }, r: ["Lege selbst einen Ball auf den Tisch."] },
    tasks: [
     { lv: 1, mat: "hand", txt: "Wo liegt der Ball? Tippe an.", cols: 2, items: [WO("unter", ["auf", "unter"]), WO("auf", ["auf", "unter"]), WO("unter", ["auf", "unter"]), WO("auf", ["unter", "auf"])] },
-    { lv: 1, txt: "Lies und lege.", cols: 2, items: [MAL("auf"), MAL("unter")] },
+    { lv: 1, txt: "Lies und lege.", cols: 2, items: [MALEN("auf"), MALEN("unter")] },
    ], more: "lage" },
  /* S. 3 */
  { t: "Neben, vor und hinter", foot: "Vor: näher bei mir. Hinter: weiter weg, teilweise verdeckt.",
@@ -43,7 +43,7 @@ const PAGES = [
    tasks: [
     { lv: 1, txt: "Wo ist der Ball? Tippe an.", cols: 2, items: [WO("ueber", ["ueber", "auf"], "Der Ball hängt … dem Tisch."), WO("zwischen", ["neben", "zwischen"], "Der Ball liegt … den Tischen.")] },
     { lv: 1, txt: "Schreibe das Wort: auf, unter, neben.", cols: 3, items: ["auf", "unter", "neben"].map(WORT) },
-    { lv: 1, txt: "Lies und lege.", cols: 2, items: [MAL("ueber"), MAL("zwischen")] },
+    { lv: 1, txt: "Lies und lege.", cols: 2, items: [MALEN("ueber"), MALEN("zwischen")] },
    ], more: "lage" },
  /* S. 5 */
  { t: "Oben, unten, links, rechts", foot: "Vorher die Hände zeigen lassen. Ein Band oder Stempel an der rechten Hand hilft.",

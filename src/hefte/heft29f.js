@@ -14,7 +14,7 @@ const HEFT = {
     ["Interaktive Umsetzung", "Verteilen: mit ＋ unter jedem Teller einen Keks auflegen. Aufteilen: Dinge nacheinander antippen; eine volle Gruppe wird automatisch eingekreist."],
   ],
 };
-const KEKS = "🍪", APFEL = "🍎", STERN = "⭐", EI = "🥚", BALL = "🔵", BLUME = "🌸";
+const KEKS = "🍪", APFEL = "🍎", STERN = "⭐", EIH = "🥚", BALL = "🔵", BLUME = "🌸";
 let SEED = 2900;
 const VERT = (n, t, satz) => ({ html: `<span style="font-size:18px">${n} Kekse auf ${t} Teller.</span>`, grp: GRPL("teller", KEKS, Array(t).fill(n / t)), e: [satz ? `Auf jedem Teller sind [${n / t}] Kekse.` : `${n} : ${t} = [${n / t}]`], lab: `${n} auf ${t} Teller` });
 const AUFT = (n, k, it, mitText) => ({ html: mitText ? `<span style="font-size:17px">Immer ${k} zusammen.</span>` : "", bnd: BND(n, SEED++, k, it), e: mitText ? [`${n} : ${k} = [${n / k}]`] : [`Es sind [${n / k}] Tüten.`, `${n} : 2 = [${n / k}]`], lab: `${n} : ${k}` });
@@ -52,7 +52,7 @@ const PAGES = [
  /* S. 5 */
  { t: "Aufteilen",
    tasks: [
-    { lv: 1, txt: "Kreise ein. Rechne.", cols: 1, items: [[12, 3, KEKS], [15, 5, STERN], [16, 4, EI], [20, 10, BALL], [18, 3, APFEL], [20, 4, BLUME]].map(([n, k, it]) => AUFT(n, k, it, true)) },
+    { lv: 1, txt: "Kreise ein. Rechne.", cols: 1, items: [[12, 3, KEKS], [15, 5, STERN], [16, 4, EIH], [20, 10, BALL], [18, 3, APFEL], [20, 4, BLUME]].map(([n, k, it]) => AUFT(n, k, it, true)) },
     { lv: 1, txt: "Wie viele Tüten?", cols: 1, items: [[15, 3], [20, 5]].map(([n, k]) => ({ e: [`${n} Äpfel, immer ${k} in eine Tüte: [${n}] : [${k}] = [${n / k}]`], small: true })) },
     { lv: 1, txt: "", cols: 2, items: GT([[12, 4], [30, 10]]) },
    ], more: "auft" },

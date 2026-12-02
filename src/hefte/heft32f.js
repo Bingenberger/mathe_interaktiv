@@ -16,7 +16,7 @@ const HEFT = {
 };
 const WORT = { auf: "auf dem Tisch", unter: "unter dem Tisch", neben: "neben dem Tisch", vor: "vor dem Tisch", hinter: "hinter dem Tisch", ueber: "über dem Tisch", zwischen: "zwischen den Tischen" };
 const WO = (pos, other) => ({ tisch: TISCH(pos), choice: { q: "", opts: [WORT[pos], WORT[other]].sort((a, b) => a < b ? -1 : 1), ok: [WORT[pos], WORT[other]].sort((a, b) => a < b ? -1 : 1).indexOf(WORT[pos]), hint: "Stelle es mit einem Ball nach." }, lab: `Ball ${WORT[pos]}` });
-const MAL = (pos) => ({ html: `<span style="font-size:17px">Lege den Ball ${{ auf: "auf den Tisch", unter: "unter den Tisch", neben: "neben den Tisch", ueber: "über den Tisch", zwischen: "zwischen die Tische" }[pos]}.</span>`, tisch: TISCHL(pos), lab: `Ball ${pos} legen` });
+const MALEN = (pos) => ({ html: `<span style="font-size:17px">Lege den Ball ${{ auf: "auf den Tisch", unter: "unter den Tisch", neben: "neben den Tisch", ueber: "über den Tisch", zwischen: "zwischen die Tische" }[pos]}.</span>`, tisch: TISCHL(pos), lab: `Ball ${pos} legen` });
 const OU = (ding, feld) => ({ feld4: FELD4(ding, feld), choice: { q: "", opts: ["oben", "unten"], ok: feld[0] === "o" ? 0 : 1 }, lab: `${ding} ${feld}` });
 const LR = (ding, feld) => ({ feld4: FELD4(ding, feld, true), choice: { q: "", opts: ["links", "rechts"], ok: feld[1] === "l" ? 0 : 1 }, lab: `${ding} ${feld}` });
 const NAMEN = { ol: "oben links", or: "oben rechts", ul: "unten links", ur: "unten rechts" };
@@ -31,7 +31,7 @@ const PAGES = [
    tip: { l: ["Der Ball liegt auf dem Tisch."], multi: [{ tisch: TISCH("auf") }, { tisch: TISCH("unter") }], r: ["Der Ball liegt unter dem Tisch."] },
    tasks: [
     { lv: 1, mat: "hand", txt: "Wo ist der Ball? Tippe an.", cols: 2, items: [WO("unter", "auf"), WO("auf", "unter"), WO("auf", "unter"), WO("unter", "auf")] },
-    { lv: 1, txt: "Lies und lege: Tippe auf einen gestrichelten Kreis.", cols: 2, items: [MAL("auf"), MAL("unter")] },
+    { lv: 1, txt: "Lies und lege: Tippe auf einen gestrichelten Kreis.", cols: 2, items: [MALEN("auf"), MALEN("unter")] },
    ], more: "tisch" },
  /* S. 3 */
  { t: "Neben, vor und hinter", foot: "Hinter: Der Ball ist teilweise verdeckt. Vor: Der Ball ist näher bei uns.",
@@ -43,7 +43,7 @@ const PAGES = [
  { t: "Über und zwischen", foot: "Es zählt die Lage des Balls, nicht die Zeichnung.",
    tip: { l: ["Die Lampe hängt über dem Tisch.", "Der Ball liegt zwischen den Tischen."], multi: [{ tisch: TISCH("ueber") }, { tisch: TISCH("zwischen") }] },
    tasks: [
-    { lv: 1, txt: "Lies und lege.", cols: 2, items: [MAL("ueber"), MAL("zwischen"), MAL("auf"), MAL("neben")] },
+    { lv: 1, txt: "Lies und lege.", cols: 2, items: [MALEN("ueber"), MALEN("zwischen"), MALEN("auf"), MALEN("neben")] },
     { lv: 1, txt: "Wo ist der Ball? Tippe an.", cols: 2, items: [WO("ueber", "unter"), { ...WO("zwischen", "neben"), tisch: TISCH("zwischen"), choice: { q: "", opts: ["neben den Tischen", "zwischen den Tischen"], ok: 1 } }, { tisch: TISCH("zwischen"), choice: { q: "", opts: ["zwischen den Tischen", "auf den Tischen"], ok: 0 } }, WO("ueber", "auf")] },
    ], more: "tisch" },
  /* S. 5 */

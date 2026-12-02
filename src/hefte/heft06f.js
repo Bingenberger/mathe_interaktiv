@@ -22,7 +22,7 @@ const ZH = (a, o, b) => ({ e: [`${Zf(a)} Z ${M(o)} ${Zf(b)} Z = [${Zf(calc(a, o,
 const KL = (a, o, b) => ({ e: [E(Ef(a), o, b), E(a, o, b)] });                                  // kleine Aufgabe (Einer)
 const ZR = (a, o, b, ex) => ({ multi: [G(a), { gs: GSL(b) }, { gs: { ...GSL(calc(a, o, b)), nocap: true } }], ops: [M(o), "="], e: [E(a, o, b)], ex, lab: `Zeichne ${a} ${M(o)} ${b}` });
 const ZRE = (a, b, ex) => ({ ...ZR(a, "+", b, ex), e: [E(Ef(a), "+", b), E(a, "+", b)] });
-const XS = (a, b, ex) => ({ gs: GSX(Zf(a), Ef(a), Zf(b), Ef(b)), e: b < 10 ? [E(Ef(a), "-", b), E(a, "-", b)] : [E(a, "-", b)], ex, lab: `Streiche ${a} − ${b}` });
+const XSH = (a, b, ex) => ({ gs: GSX(Zf(a), Ef(a), Zf(b), Ef(b)), e: b < 10 ? [E(Ef(a), "-", b), E(a, "-", b)] : [E(a, "-", b)], ex, lab: `Streiche ${a} − ${b}` });
 const L = (list, o) => list.map(([a, b]) => ({ e: [E(a, o, b)] }));
 const MIX = list => list.map(s => ({ e: [s] }));
 
@@ -57,7 +57,7 @@ const PAGES = [
  { t: "Zehner weg",
    tip: { l: ["Ich streiche nur Zehner durch."], vis: { gs: GSX(7, 5, 3, 0) }, eq: "75 − 30 = 45", r: ["Die Einer bleiben gleich!"] },
    tasks: [
-    { lv: 1, txt: "Streiche durch und rechne: Tippe die Striche an, die weggehen.", cols: 3, items: [[75, 30], [64, 20], [58, 40], [86, 50], [47, 10], [93, 60]].map(([a, b], i) => XS(a, b, i === 0)) },
+    { lv: 1, txt: "Streiche durch und rechne: Tippe die Striche an, die weggehen.", cols: 3, items: [[75, 30], [64, 20], [58, 40], [86, 50], [47, 10], [93, 60]].map(([a, b], i) => XSH(a, b, i === 0)) },
     { lv: 1, txt: "", cols: 3, items: L([[46, 20], [78, 50], [35, 30], [91, 40], [69, 10], [84, 70]], "-") },
     { lv: 1, txt: "Übe weiter.", cols: 3, items: L([[51, 40], [75, 40], [60, 10], [74, 50], [44, 10], [90, 70]], "-") },
     { lv: 1, txt: "Gemischt: Schau genau, was du rechnen musst.", cols: 3, items: L([[48, 1], [21, 10], [83, 10]], "-") },
@@ -92,7 +92,7 @@ const PAGES = [
  { t: "Einer weg",
    tip: { l: ["Die kleine Aufgabe: 8 − 3 = 5."], vis: { gs: GSX(4, 8, 0, 3) }, eq: "48 − 3 = 45", r: ["Die Zehner bleiben gleich!"] },
    tasks: [
-    { lv: 1, txt: "Streiche durch und rechne: Tippe die Punkte an, die weggehen.", cols: 3, items: [[48, 3], [67, 4], [39, 6], [56, 2], [78, 5], [95, 4]].map(([a, b], i) => XS(a, b, i === 0)) },
+    { lv: 1, txt: "Streiche durch und rechne: Tippe die Punkte an, die weggehen.", cols: 3, items: [[48, 3], [67, 4], [39, 6], [56, 2], [78, 5], [95, 4]].map(([a, b], i) => XSH(a, b, i === 0)) },
     { lv: 1, txt: "", cols: 3, items: L([[29, 4], [58, 7], [76, 3], [44, 2], [87, 6], [63, 1]], "-") },
     { lv: 1, txt: "Die kleine Aufgabe hilft.", cols: 3, items: [[82, 2], [14, 1], [25, 4]].map(([a, b]) => KL(a, "-", b)) },
    ], more: "eminus" },

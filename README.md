@@ -1,6 +1,6 @@
 # Mathe interaktiv · Klasse 2 und 3
 
-Interaktive Mathe-Hefte für Klasse 2 und 3: 53 Förderhefte Klasse 2 (1 F–53 F), 35 Förderhefte Klasse 3 (1 F–35 F) und je 8 Fuchshefte (Forderhefte) für Klasse 2 und 3.
+Interaktive Mathe-Hefte für Klasse 1 bis 4: 44 Förderhefte Klasse 1 (1 F–44 F), 53 Förderhefte Klasse 2 (1 F–53 F), 35 Förderhefte Klasse 3 (1 F–35 F), 33 Förderhefte Klasse 4 (1 F–33 F) und je 8 Fuchshefte (Forderhefte) für Klasse 1 bis 4.
 
 **Übersichtsseite:** `index.html` – über GitHub Pages: <https://bingenberger.github.io/mathe_interaktiv/>
 
@@ -22,10 +22,10 @@ Interaktive Mathe-Hefte für Klasse 2 und 3: 53 Förderhefte Klasse 2 (1 F–53 
 | Pfad | Inhalt |
 | --- | --- |
 | `index.html` | Übersichtsseite (wird erzeugt) |
-| `dist/` | fertige Hefte: `<id>_interaktiv.html` und `<id>_scorm.zip` (`heftNNf`, `k3heftNNf`, `fu2heftNN`, `fu3heftNN`) |
+| `dist/` | fertige Hefte: `<id>_interaktiv.html` und `<id>_scorm.zip` (`k1heftNNf`, `heftNNf`, `k3heftNNf`, `k4heftNNf`, `fu1heftNN` … `fu4heftNN`) |
 | `heft1f_interaktiv.html` | Pilotheft 1 F |
 | `src/engine.html` | gemeinsame Engine (Layout, Material, Speicherung, SCORM/LTI) |
-| `src/hefte/*.js` | Inhalt je Heft (`HEFT`, `PAGES`, `MORE`): `heftNNf` (K2), `k3_heftNNf` (K3), `fu2_heftNN`/`fu3_heftNN` (Fuchshefte, `HEFT.fuchs`) |
+| `src/hefte/*.js` | Inhalt je Heft (`HEFT`, `PAGES`, `MORE`): `k1_heftNNf` (K1), `heftNNf` (K2), `k3_heftNNf` (K3), `k4_heftNNf` (K4), `fu1_heftNN` … `fu4_heftNN` (Fuchshefte, `HEFT.fuchs`) |
 | `src/assets/` | Schrift, CSS, Eule, Fuchs (`fox.svg`, `fuchs.css`) |
 | `build.py`, `build_index.py` | Build der Hefte und der Übersichtsseite |
 | `tests/test_heft.js`, `test.sh` | automatischer Browser-Test (Playwright) |

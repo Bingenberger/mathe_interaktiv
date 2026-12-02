@@ -568,6 +568,129 @@ table.h100.mini td{width:38px;height:30px;font-size:16px}table.h100 td.leer{bord
 .matb.hand{cursor:default;background:#f6f3ea;border-color:#d8cfb8;color:#6b5d3e}.matb.hand:hover{background:#f6f3ea}
 #tool .tnz{min-height:34px;min-width:34px;padding:0 8px;justify-content:center}
 #tool .tsl{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}#tool .tsl input{flex:1}
+/* Klasse 1: Würfelbild, Eierkarton, Finger, Dinge im Kasten */
+.die{display:inline-block;vertical-align:middle}
+.wfd{display:grid;grid-template-columns:repeat(3,30px);grid-template-rows:repeat(3,30px);gap:2px;padding:7px;border:3px solid #333;border-radius:16px;background:#fff;width:max-content}
+.wfp{width:30px;height:30px;border:none;background:none;padding:0;display:flex;align-items:center;justify-content:center}
+button.wfp{cursor:pointer}
+.wfp i{width:12px;height:12px;border-radius:50%;border:2px dashed #c9c9c9;display:block}
+.wfp.on i{width:20px;height:20px;border:none;background:#c0392b}
+.wfl.ok .wfd{outline:3px solid var(--ok);outline-offset:3px}
+.eik{display:grid;grid-template-columns:repeat(5,40px);gap:6px;padding:10px;background:#e3d6bd;border:3px solid #6d6150;border-radius:16px;width:max-content}
+.eic{width:40px;height:46px;border-radius:50%;background:#cbbd9f;border:2px solid #9a8a6a;display:flex;align-items:center;justify-content:center;padding:0}
+button.eic{cursor:pointer}
+.eic i{width:28px;height:36px;border-radius:50% 50% 46% 46%/60% 60% 40% 40%;display:block}
+.eic.g i{background:#fff;border:2px solid #555}
+.eic.r i{background:#fff;border:3px solid #c0392b}
+.eib.ok .eik{outline:3px solid var(--ok);outline-offset:3px}
+.hands{display:inline-flex;gap:2px;align-items:flex-end}
+.emo{position:relative;display:block;width:100%;min-width:150px;height:120px;border:2px solid #555;border-radius:12px;background:#fff}
+.emo span{position:absolute;font-size:28px;line-height:1;transform:translate(-2px,-4px)}
+.emo.row{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;height:auto;min-height:70px;padding:8px}
+.emo.row span{position:static;transform:none}
+.emo.big{height:200px}.emo.sm{min-width:110px;height:92px}.emo.sm span{font-size:22px}
+.emo.row.sm span{font-size:22px}
+.plr{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;min-height:60px;min-width:110px;padding:8px;border:2px solid #555;border-radius:12px;background:#fff;max-width:150px}
+.plr i{width:18px;height:18px;border-radius:50%;display:block}
+.bwi .emo,.bwi .plr{min-width:120px}
+.k1pair{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.emo span{font-size:36px}.emo.big{height:230px}.emo.big span{font-size:44px}
+.emo.sm{min-width:130px;height:110px}.emo.sm span{font-size:30px}.emo.row.sm span{font-size:30px}
+.emo.grid{display:grid;padding:6px 8px;gap:2px}.emo.grid span{position:static;transform:none;font-size:inherit !important}
+/* Klasse 1: Nachspuren, Kreise ein */
+.spw{position:relative;display:inline-block}.spc{display:block;height:140px;border:2px solid #555;border-radius:10px;background:#fff;touch-action:none;cursor:crosshair}
+.spclr{position:absolute;right:-6px;top:-8px;width:30px;height:30px;border-radius:50%;border:2px solid #8a7fc0;background:#fff;font-size:16px;padding:0;cursor:pointer}
+.spur.ok .spc{border-color:#2e7d32}
+.krg{display:grid;gap:4px;padding:6px;max-width:420px;border:2px solid #555;border-radius:12px;background:#fff;min-width:0}
+.krb{font-size:clamp(20px,6vw,32px);line-height:1;width:clamp(34px,9.5vw,52px);height:clamp(34px,9.5vw,52px);border-radius:50%;border:3px dashed transparent;background:none;padding:0;cursor:pointer;justify-self:center}
+.krb.on{border-color:var(--kc);background:color-mix(in srgb,var(--kc) 12%,#fff)}.krb.full{border-style:solid}
+.k1zk{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}.k1zk b{font-size:64px;line-height:1;color:var(--accent,#6a4fb0)}
+.k1num{font-size:34px;font-weight:700;text-align:center;line-height:1.1;margin-bottom:4px}
+.rsth{display:inline-flex;border:2px solid #333;background:#fff}.rsth i{width:18px;height:18px;border-right:1px solid #999;display:inline-flex;align-items:center;justify-content:center}.rsth i:nth-child(5){border-right:2px solid #333}.rsth i:last-child{border-right:0}.rsth i.on::after{content:"";width:13px;height:13px;border-radius:50%;background:#2f6db3}
+.eik.sm{grid-template-columns:repeat(5,22px);gap:3px;padding:5px;border-width:2px;border-radius:10px}.eik.sm .eic{width:22px;height:26px;border-width:1px}.eik.sm .eic i{width:15px;height:19px}
+.k1kids{display:flex;gap:clamp(6px,3vw,22px);font-size:clamp(26px,8vw,40px);padding-left:4px}
+.k1sbox{display:inline-grid;grid-template-columns:1fr 1fr;border:2px solid #333;border-radius:8px;background:#fff;min-width:120px;height:62px}.k1sbox>span{display:flex;flex-wrap:wrap;gap:4px;align-content:center;justify-content:center;padding:4px}.k1sbox>span:first-child{border-right:2px solid #333}.k1sbox i{width:13px;height:13px;border-radius:50%;background:#59606a;display:block}.k1sbox.r i{background:#d32f2f}
+.rbs{display:inline-flex;border:2px solid #333;background:#fff}.rbs i{width:18px;height:18px;border-right:1px solid #999;display:inline-flex;align-items:center;justify-content:center}.rbs i:nth-child(5){border-right:2px solid #333}.rbs i:last-child{border-right:0}.rbs i.r::after,.rbs i.b::after{content:"";width:13px;height:13px;border-radius:50%}.rbs i.r::after{background:#d32f2f}.rbs i.b::after{background:#2f6db3}
+.haus.k1h{width:150px}.haus.k1h .line{font-size:20px;justify-content:space-around;display:flex}
+.zp{display:inline-grid;grid-template-columns:1fr 1fr;border:2px solid #333;border-radius:10px;background:#fff;min-width:150px;min-height:70px;font-size:26px}.zp>span{display:flex;flex-wrap:wrap;gap:2px;align-content:center;justify-content:center;padding:4px}.zp>span:first-child{border-right:2px dashed #999}
+.zg{display:inline-flex;align-items:center;gap:8px;border:2px solid #333;border-radius:10px;background:#fff;padding:6px 10px;font-size:26px;flex-wrap:wrap}.zg b{color:#2e7d32;font-size:22px}
+.xsg{display:flex;flex-wrap:wrap;gap:4px;padding:6px 8px;border:2px solid #555;border-radius:12px;background:#fff;max-width:330px}
+.xsb{position:relative;font-size:clamp(24px,7vw,32px);line-height:1;width:clamp(36px,10vw,46px);height:clamp(36px,10vw,46px);border:0;background:none;padding:0;cursor:pointer}
+.xsb.x::after,.xp .x::after{content:"";position:absolute;inset:2px;background:linear-gradient(45deg,transparent 45%,#d32f2f 45%,#d32f2f 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,#d32f2f 45%,#d32f2f 55%,transparent 55%)}
+.xp{display:inline-flex;flex-wrap:wrap;gap:2px;padding:6px 8px;border:2px solid #555;border-radius:12px;background:#fff;font-size:28px;max-width:300px}.xp span{position:relative;display:inline-block;line-height:1.1}
+.rbs i.x::after{content:"";width:13px;height:13px;border-radius:50%;background:#2f6db3 linear-gradient(45deg,transparent 42%,#d32f2f 42%,#d32f2f 58%,transparent 58%)}
+.k1txt{font-size:20px;line-height:1.4;margin-bottom:4px}
+.k1fam{display:inline-flex;gap:6px;margin-bottom:4px}.k1fam .zk{font-size:22px;min-width:34px;text-align:center}
+.xsb.o{border-radius:50%;box-shadow:inset 0 0 0 3px #d32f2f;background:#fdecea}
+.k1dots{display:inline-grid;grid-template-columns:repeat(5,16px);gap:4px;padding:6px 8px;border:2px solid #555;border-radius:8px;background:#fff}.k1dots i{width:16px;height:16px;border-radius:50%;background:#5f6b75}
+.k1glas{display:inline-flex;align-items:flex-end;gap:8px;padding:6px 8px;border:2px solid #555;border-radius:8px;background:#fff}.k1glas .gl{position:relative;width:46px;height:56px;border:3px solid #789;border-top-width:6px;border-radius:6px 6px 12px 12px;background:radial-gradient(circle at 30% 70%,#5f6b75 6px,transparent 7px) 0 0/14px 14px,#eef3f6;display:flex;align-items:center;justify-content:center}.k1glas .gl b{background:#fff;border:1px solid #555;border-radius:3px;font-size:12px;padding:0 3px}.k1glas .es{display:grid;grid-template-columns:repeat(5,14px);gap:3px}.k1glas .es i{width:14px;height:14px;border-radius:50%;background:#5f6b75}
+.xsg.r5{display:grid;grid-template-columns:repeat(5,auto);justify-content:start}
+.k1s20{display:inline-flex;flex-direction:column;gap:3px}
+.k1r20{display:flex;flex-wrap:wrap;gap:2px;margin-bottom:6px}.k1r20 span{min-width:26px;padding:2px 0;text-align:center;border:1px solid #888;font-size:14px;background:#fff}.k1r20 span:nth-child(2n+1){background:#e3e7ea}
+.k1e2{display:inline-flex;flex-direction:column;gap:2px}
+.k1kids{flex-wrap:wrap;font-size:clamp(22px,7vw,40px)}
+.selbst{hyphens:auto;overflow-wrap:break-word}
+.k1teller{font-size:28px;white-space:nowrap}
+.k1row2{display:inline-flex;gap:4px;flex-wrap:wrap}
+.rtab{display:grid;border:2px solid #555;background:#fff;width:100%}
+.rtab .rt{border:1px solid #999;min-height:38px;display:flex;align-items:center;justify-content:center;font-size:20px;min-width:0}
+.rtab .rt.hd{background:#ede7f6;font-weight:700}
+.rtab .rt input{width:100%;min-width:0;text-align:center;font-size:20px;padding:0;border:0;background:#fff8d6}
+.rtab.big .rt{min-height:30px;font-size:clamp(11px,3.2vw,17px)}.rtab.big .rt input{font-size:clamp(11px,3.2vw,17px)}
+.rtab .rt input.bl{width:100% !important;min-width:0 !important;max-width:100%;box-sizing:border-box}
+.malg{display:grid;gap:0;border:2px solid #555;background:#fff;width:clamp(120px,36vw,150px)}
+.mlc{aspect-ratio:1;border:1px solid #999;background:#fff;padding:0;cursor:pointer}
+.k1ml{display:grid;border:2px solid #555;width:clamp(96px,28vw,120px)}.k1ml i{aspect-ratio:1;border:1px solid #999;background:#fff}
+.k1pat{display:inline-grid;grid-template-columns:1fr 1fr;width:44px;height:44px;border:2px solid #555}.k1pat i{border:1px solid #777}
+.k1dir{display:inline-block;line-height:0}
+.k1ref{display:inline-flex;align-items:center;justify-content:center;min-width:60px;min-height:52px;border:2px solid #555;border-radius:8px;background:#fff;padding:4px;margin-bottom:6px}
+.k1weg{width:100%;max-width:360px;background:#fffdf5;border:2px solid #555;border-radius:8px}
+.k1ml{width:clamp(84px,24vw,120px)}.malg{width:clamp(84px,24vw,120px)}
+.k1bau{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end}
+.malg.mrow{max-width:100%}
+.mlc.gv{cursor:default}
+.k1leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:15px;margin-bottom:4px}
+.mlc{min-width:0}
+.vis.mal{display:block;max-width:100%;min-width:0}
+.malg{position:relative}.maxis{position:absolute;top:-6px;bottom:-6px;width:0;border-left:3px dashed #222;transform:translateX(-1.5px);pointer-events:none}
+.k1sym{display:inline-flex;align-items:center;gap:2px}.k1sym .ax{width:0;height:40px;border-left:2px dashed #222;margin:0 3px}
+.k1regal{display:inline-flex;flex-direction:column;border:3px solid #8d6e63;background:#f3e3c3}.k1regal>div{display:flex;gap:40px;padding:8px 26px;font-size:36px}.k1regal>div+div{border-top:3px solid #8d6e63}
+.mcap{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.mcapt{font-size:17px}
+.k1laden{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-end;margin:4px 0}.k1ware{display:inline-flex;flex-direction:column;align-items:center}.wemo{font-size:36px;line-height:1.1}.ptag{background:#fff7d6;border:1.5px solid #c9a227;border-radius:4px;padding:0 6px;font-size:15px;font-weight:700;white-space:nowrap}
+.ordslots{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:4px 0 8px;counter-reset:o}
+.ords{min-width:96px;min-height:40px;border:2px dashed #b9a7d6;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#fff;position:relative;counter-increment:o}
+.ords::before{content:counter(o);position:absolute;top:-8px;left:-6px;font-size:11px;background:#eee;border-radius:8px;padding:0 4px;color:#555}
+.ords.gv{border-style:solid;border-color:#ccc;background:#f5f5f5}
+.ordpool{display:flex;flex-wrap:wrap;gap:6px}
+.ordw{font:inherit;font-size:17px;padding:6px 10px;border-radius:9px;border:2px solid #7e57c2;background:#fff;cursor:pointer}
+span.ordw{border:none;padding:0 6px;cursor:default}.ordw.on{border-color:#5fb35f;background:#eef8ee}
+.vis.ord.ok .ordslots .ords{border-color:var(--ok)}
+.k1plan{border-collapse:collapse;font-size:15px;max-width:100%}.k1plan th,.k1plan td{border:1.5px solid #999;padding:4px 6px;text-align:center}.k1plan th{background:#ede7f6}
+.k1plan{table-layout:fixed;width:100%;max-width:520px}.k1plan th:first-child{width:28px}.k1plan td{overflow-wrap:anywhere;hyphens:auto}@media (max-width:480px){.k1plan{font-size:12px}.k1plan th,.k1plan td{padding:3px 1px}}
+.k1tze{border-collapse:collapse;font-size:18px;color:#e0524f}.k1tze th,.k1tze td{border:1.5px solid #555;min-width:44px;height:34px;text-align:center;padding:2px}.k1tze th{color:#333;font-size:14px;background:#f3f3f3;height:auto}
+.k1stars{position:relative;width:min(320px,100%);height:150px;border:1.5px solid #ccc;border-radius:10px;background:#fff}.k1stars span{position:absolute;font-size:20px}
+.k1reihe{display:flex;flex-wrap:wrap;align-items:center;gap:2px;font-size:26px}.k1reihe b{font-size:14px;font-weight:600;color:#555}
+.gw{font-weight:700}
+.malg.mnum .mlc{font-weight:700;font-size:15px;color:#333;aspect-ratio:auto;height:36px}
+
+/* Zahlenstrahl: Feldbreite nach Stellenzahl (--zw), auch für 4- und 5-stellige Zahlen */
+.zs .fb0 input.bl,.zs .zsu .ubox input.bl{width:calc(var(--zw,3) * .62em + .2em)!important}
+@media (max-width:700px){.zs .fb0 input.bl,.zs .zsu .ubox input.bl{width:calc(var(--zw,3) * .6em + .1em)!important}.zs .fb0,.zs .zsu .ubox{padding:0 2px}}
+.zs .zsu .ubox{padding:0 4px}
+/* Rechenstrich: Feldbreite nach Stellenzahl */
+.rs .rsp input.bl{width:calc(var(--zw,3) * .62em + .3em)!important}
+.rs .rsj input.bl{width:calc(var(--zw,3) * .6em + .3em)!important}
+.item .sumt{font-size:19px!important;line-height:1.5}
+
+/* große Zahlen (Klasse 4): breitere Mauersteine und Rechendreiecke */
+.mauer.gross .ms{width:88px;font-size:16px}
+.mauer.gross input.bl{width:5.2em!important;font-size:15px}
+.gt.drei.gross{grid-auto-columns:76px;grid-auto-rows:50px}
+.gt.drei.gross .gc{font-size:15px}
+.gt.drei.gross .gc.ci{width:72px;height:50px;border-radius:25px}
+.gt.drei.gross input.bl{width:4.6em!important;font-size:15px}
+@media (max-width:700px){.mauer.gross .ms{width:74px;font-size:13px}.mauer.gross input.bl{width:4.8em!important;font-size:13px}
+.gt.drei.gross{grid-auto-columns:56px;grid-auto-rows:42px;gap:4px}.gt.drei.gross .gc{font-size:12px}.gt.drei.gross .gc.ci{width:56px;height:42px}.gt.drei.gross input.bl{width:4.6em!important;font-size:12px}}
 
 </style>
 </head>
@@ -603,6 +726,8 @@ const OWL = `<svg viewBox="0 0 40 48" width="{w}" height="{h}"><polygon points="
 /* ---------------------------------------------------------- Helfer für Inhalte */
 const M = o => o === "-" ? "−" : "+";
 const calc = (a, o, b) => o === "-" ? a - b : a + b;
+/** große Zahlen ab 10 000 in Dreiergruppen (schmales Leerzeichen) */
+const fmtN = n => typeof n === "number" && Math.abs(n) >= 10000 ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f") : String(n);
 /** Gleichung; show = sichtbare Teile aus "abr", der Rest wird Lücke */
 function E(a, o, b, show = "ab") {
   const r = calc(a, o, b);
@@ -684,7 +809,7 @@ function saModel(sa) {
 const ZEB = (n, az = 0, ae = 0) => ({ n, az, ae, mode: "show" });
 const ZEBL = (n, az, ae, ah = 0) => ({ n, az, ae, ah, mode: "add" });
 const ZEBX = (n, xz, xe, xh = 0) => ({ n, xz, xe, xh, mode: "strike" });
-/** Stellentafel mit Plättchen: STH(n, "HZE"|"THZE") zeigen · STHL(n, cols) Plättchen legen */
+/** Stellentafel mit Plättchen: STH(n, "HZE"|"THZE"|["ZT","T","H","Z","E"]) zeigen · STHL(n, cols) Plättchen legen */
 const STH = (n, cols = "HZE") => ({ n, cols, mode: "show" });
 const STHL = (n, cols = "HZE") => ({ n, cols, mode: "lay" });
 /** Schnellschreibweise: □ = Hunderter, | = Zehner, • = Einer: SKZ(n) zeigen · SKZL(n) zeichnen */
@@ -713,6 +838,28 @@ const FIG = (polys, w = 200, hgt = 140) => ({ polys, w, h: hgt, mode: "show" });
 /** Geobrett 5×5: GEO(Ecken [[zeile, spalte] …]) zeigen · GEOL(Ecken) nachspannen (Reihenfolge und Start beliebig) */
 const GEO = (v, n = 5) => ({ v, n, mode: "show" });
 const GEOL = (v, n = 5, anywhere) => ({ v, n, anywhere, mode: "lay" });
+/** Klasse 1: Würfelbild WFL(n) selbst malen · DIE(n) Würfelbild als HTML · Eierkarton EI(n) zeigen, EIL(n) auffüllen bis 10 · HANDS(n) Fingerbild · EMO(Ding, n, seed) Dinge im Kasten */
+const WFL = n => ({ n, mode: "lay" });
+const EIL = n => ({ n, target: 10 - n, mode: "add" });
+const EI = n => ({ n, mode: "show" });
+const WFACE = { 1: ["000010000"], 2: ["100000001", "001000100"], 3: ["100010001", "001010100"], 4: ["101000101"], 5: ["101010101"], 6: ["101101101", "111000111"] };
+const DIE = (n, o = {}) => { const sz = o.size || 44, f = WFACE[n][0]; let c = ""; [...f].forEach((x, i) => { if (x === "1") c += `<circle cx="${12 + (i % 3) * 13}" cy="${12 + Math.floor(i / 3) * 13}" r="4.6" fill="${o.col || "#222"}"/>`; });
+  return `<svg class="die" viewBox="0 0 50 50" width="${sz}" height="${sz}" role="img" aria-label="Würfelbild ${n}"><rect x="2" y="2" width="46" height="46" rx="9" fill="#fff" stroke="#333" stroke-width="2.4"/>${c}</svg>`; };
+/* Fingerbild einer Hand: k Finger gestreckt, gezählt ab Daumen (Daumen, Zeige-, Mittel-, Ring-, kleiner Finger) */
+const HAND1 = (k, sz) => { const sk = `fill="#f6d2b0" stroke="#a7734d" stroke-width="1.4"`, fl = [32, 36, 33, 26]; let f = "";
+  for (let j = 0; j < 4; j++) { const x = 36 - 9.5 * j, up = j < k - 1, len = up ? fl[j] : 7; f += `<rect x="${x - 4.5}" y="${50 - len}" width="9" height="${len + 8}" rx="4.5" ${sk}/>`; }
+  const thumb = k >= 1 ? `<rect x="42" y="26" width="10" height="36" rx="5" transform="rotate(38 47 62)" ${sk}/>` : `<rect x="30" y="58" width="9" height="20" rx="4.5" transform="rotate(-62 34 62)" ${sk}/>`;
+  return `<svg class="hand" viewBox="0 0 66 86" width="${sz}" height="${sz * 86 / 66}" role="img" aria-label="${k} Finger">${k >= 1 ? thumb : ""}${f}<rect x="2" y="48" width="44" height="32" rx="10" ${sk}/>${k >= 1 ? "" : thumb}</svg>`; };
+const HANDS = (n, sz = 40) => `<span class="hands" aria-label="${n} Finger">${n > 5 ? HAND1(5, sz) + HAND1(n - 5, sz) : HAND1(n, sz)}</span>`;
+const EMO = (it, n, seed = 1, o = {}) => { const L = Array.isArray(it) ? it.flatMap(([d, k]) => Array(k).fill(d)) : Array(n).fill(it), N = L.length, lab = Array.isArray(it) ? it.map(([d, k]) => `${k} mal ${d}`).join(", ") : `${n} mal ${it}`;
+  if (o.row) return `<span class="emo row${o.sm ? " sm" : ""}" role="img" aria-label="${lab}">${L.map(d => `<span>${d}</span>`).join("")}</span>`;
+  /* Raster mit einer Zelle je Ding und zufälliger Lage in der Zelle: nichts überlappt, jedes Ding bleibt einzeln zählbar */
+  const r = rng32(seed * 7919 + N), C = Math.max(2, Math.ceil(Math.sqrt(N * 1.6))), R = Math.max(2, Math.ceil(N / C)), cells = [];
+  for (let i = 0; i < C * R; i++) cells.push(i);
+  for (let i = cells.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [cells[i], cells[j]] = [cells[j], cells[i]]; }
+  const base = o.big ? 44 : o.sm ? 30 : 36, fs = Math.round(base * Math.min(1, 3 / C, 2.4 / R)), J = ["start", "center", "end"];
+  return `<span class="emo grid${o.big ? " big" : ""}${o.sm ? " sm" : ""}" role="img" aria-label="${lab}" style="grid-template-columns:repeat(${C},1fr);grid-template-rows:repeat(${R},1fr);font-size:${fs}px">${cells.slice(0, N).map((k, i) => `<span style="grid-column:${k % C + 1};grid-row:${Math.floor(k / C) + 1};justify-self:${J[Math.floor(r() * 3)]};align-self:${J[Math.floor(r() * 3)]}">${L[i]}</span>`).join("")}</span>`; };
+const PLR = (n, col = "#59606a") => `<span class="plr" role="img" aria-label="${n} Plättchen">${Array(n).fill(`<i style="background:${col}"></i>`).join("")}</span>`;
 const BW = (items, ok) => ({ items, ok: [].concat(ok), mode: "lay" });
 const TURM = h => ({ h, mode: "show" });
 const TURML = h => ({ h, mode: "lay" });
@@ -984,7 +1131,7 @@ function parseLine(s) { const parts = []; const re = /\[([^\]]+)\]/g; let last =
 const LABEL = {};          // Schlüssel → Klartext der Aufgabe (Auswertung, SCORM)
 const VKEYS = [], VSPEC = {}; // interaktive Darstellungen, die bewertet werden
 const ANYC = new Set(), VONLY = new Set();      // Aufgaben nur mit Material (ohne Lücke): zählen als eine Lücke
-const VTYPES = ["f", "str", "bnd", "pf", "st", "gs", "weg", "rr", "pk", "perl", "grp", "arr", "seq", "gmu", "dots", "tisch", "feld4", "regal", "gweg", "bw", "turm", "ecken", "netz", "geld", "geldb", "uhr", "strl", "strich", "kombi", "rad", "zeb", "sth", "skz", "farbe", "geo"];
+const VTYPES = ["ord", "f", "str", "bnd", "pf", "st", "gs", "weg", "rr", "pk", "perl", "grp", "arr", "seq", "gmu", "dots", "tisch", "feld4", "regal", "gweg", "bw", "turm", "ecken", "netz", "geld", "geldb", "uhr", "strl", "strich", "kombi", "rad", "zeb", "sth", "skz", "farbe", "geo", "wfl", "ei", "spur", "krs", "xs", "mal"];
 const lineText = (parts, key) => parts.map(p => p.ans !== undefined ? (p.key === key ? "▢" : p.ans) : p.t).join("").replace(/\s+/g, " ").trim();
 const ZEN = ["Zehner", "Einer", "Zahl"];
 function compileItem(it, base, reg) {
@@ -992,6 +1139,7 @@ function compileItem(it, base, reg) {
   if (it.reihe) lines = [it.reihe.join(" ")];
   if (it.gt) lines = [...it.gt.map(c => c[2]), ...(it.e || [])];
   if (it.mauer) lines = [...it.mauer.flat(), ...(it.e || [])];
+  if (it.tab) lines = [...it.tab.flat(), ...(it.e || [])];
   if (it.sa) { const m = saModel(it.sa), cells = [], meta = []; it._sam = m;
     const push = (s, kind, col, row) => { cells.push(s); meta.push({ kind, col, row }); };
     if (it.sa.method === "ab") for (let i = 0; i < m.C; i++) push(m.top[i] == null ? "" : `[${m.top[i]}]`, "top", i);
@@ -1000,7 +1148,7 @@ function compileItem(it, base, reg) {
     for (let i = 0; i < m.C; i++) { const d = m.dig(m.r, i), mk = it.sa.res; push(d === "" ? "" : mk && mk[i - (m.C - String(m.r).length)] === "g" ? d : `[${d}]`, "res", i); }
     it._saMeta = meta; it._zsN = cells.length; lines = [...cells, ...(it.e || [])]; }
   if (it.rs) { const g = v => String(v).startsWith("="); const rl = [...it.rs.pts.map(v => g(v) ? String(v).slice(1) : `[${v}]`), ...it.rs.segs.map(v => it.rs.sign + (g(v) ? String(v).slice(1) : `[${v}]`)), ...(it.rs.tot != null ? [it.rs.sign + (g(it.rs.tot) ? String(it.rs.tot).slice(1) : `[${it.rs.tot}]`)] : [])]; it._zsN = rl.length; lines = [...rl, ...(it.e || [])]; }
-  if (it.zs) { const g = f => String(f).startsWith("="); const zl = [...it.zs.flags, ...it.zs.under].map(f => g(f) ? String(f).slice(1) : `[${f}]`); (it.zs.jumps || []).forEach(([a, b, l]) => zl.push((b > a ? "+" : "−") + (g(l) ? String(l).slice(1) : `[${l}]`))); it._zsN = zl.length; lines = [...zl, ...(it.e || [])]; }
+  if (it.zs) { const g = f => String(f).startsWith("="); const zl = [...it.zs.flags, ...it.zs.under].map(f => g(f) ? (s0 => s0 !== "" && !isNaN(+s0) ? fmtN(+s0) : s0)(String(f).slice(1)) : `[${f}]`); (it.zs.jumps || []).forEach(([a, b, l]) => zl.push((b > a ? "+" : "−") + (g(l) ? String(l).slice(1) : `[${l}]`))); it._zsN = zl.length; lines = [...zl, ...(it.e || [])]; }
   if (it.ze) lines = [...lines, ...it.ze.map(v => `[${v}]`)];
   const zeFrom = it.ze ? lines.length - 3 : -1;
   it._lines = lines.map(parseLine);
@@ -1071,6 +1219,13 @@ function visOk(sp, s) {
   if (!s) return false;
   const c = [...s], cnt = ch => c.filter(x => x === ch).length;
   if (sp._t === "geo") return geoOk(sp.v, s, sp.anywhere);
+  if (sp._t === "wfl") return (WFACE[sp.n] || []).includes(s);
+  if (sp._t === "ei") return c.filter(x => x !== "_").length === 10;
+  if (sp._t === "spur") return s === "1";
+  if (sp._t === "mal") return s === sp.target;
+  if (sp._t === "ord") return s === sp.words.map((_, i) => i).slice(sp.given).join(".");
+  if (sp._t === "xs") return [...s].filter(x => x === "1").length === sp.k;
+  if (sp._t === "krs") { const o = s.split(",").filter(Boolean); return o.length === sp.total && sp.total % sp.n === 0; }
   if (sp._t === "farbe") return s === sp.shapes.map(x => String(sp.palette.indexOf(x[5]) + 1)).join("");
   if (sp._t === "bw") return s === sp.items.map((_, i) => sp.ok.includes(i) ? "1" : "0").join("");
   if (sp._t === "sth" || sp._t === "skz") return s === digitsOf(sp.n, sp._t === "skz" ? "HZE" : sp.cols).join(",");
@@ -1249,7 +1404,7 @@ function guideOrder(it) {
       fv.forEach((v, j) => { if (v === b1 && !used.has(j)) { used.add(j); add(j, "Wo landest du?"); } }); });
     fv.forEach((v, j) => { if (!used.has(j)) add(j, "Schreibe die Zahl."); });
   } else if (it.sa) {
-    const meta = it._saMeta, m = it._sam, C = m.C, NM = ["Einer", "Zehner", "Hunderter", "Tausender"], at = (kind, col, row) => meta.findIndex(x => x.kind === kind && x.col === col && (row == null || x.row === row));
+    const meta = it._saMeta, m = it._sam, C = m.C, NM = ["Einer", "Zehner", "Hunderter", "Tausender", "Zehntausender", "Hunderttausender", "Millionen"], at = (kind, col, row) => meta.findIndex(x => x.kind === kind && x.col === col && (row == null || x.row === row));
     if (it.sa.write) it.sa.nums.forEach((n, ri) => { for (let i = 0; i < C; i++) add(at("num", i, ri), `Schreibe ${ri ? "die " + (ri + 1) + ". Zahl" : "die 1. Zahl"} stellengerecht: Einer unter Einer.`); });
     for (let i = C - 1; i >= 0; i--) { const nm = NM[C - 1 - i];
       if (it.sa.method === "ab" && m.borrowAt[i]) { m.chains[i].forEach(j => { if (!m.borrowAt[j]) add(at("top", j), m.top[j] === 9 && j > 0 && m.chains[i].includes(j - 1) ? `Hier ist 0. Entbündle weiter: Aus 10 ${NM[C - 1 - j]} werden 9, eins gibst du weiter.` : `Wechsle: 1 ${NM[C - 1 - j].replace(/r$/, "r")} weniger. Schreibe die neue Ziffer oben.`); });
@@ -1260,8 +1415,9 @@ function guideOrder(it) {
   } else if (!it.step) return out;
   const e0 = it._zsN || 0, ne = L.length - e0 - (it.ze ? 3 : 0);
   const isStep = ne === 3 && L[e0].filter(p => p.ans !== undefined).length === 1 && L[e0 + 1].some(p => p.ans !== undefined);
-  const SP = { ze: ["Zehnern", "Einer", "Einern"], hz: ["Hundertern", "Zehner", "Zehnern"] }[it.step];
+  const SP = { ze: ["Zehnern", "Einer", "Einern"], hz: ["Hundertern", "Zehner", "Zehnern"], th: ["Tausendern", "Hunderter", "Hundertern"] }[it.step];
   if (isStep && SP) { add(e0 + 1, `Rechne erst mit den ${SP[0]}.`); add(e0 + 2, ["Schreibe dein Zwischenergebnis ab.", `Wie viele ${SP[1]} sind es noch?`, `Rechne jetzt mit den ${SP[2]}.`]); add(e0, "Schreibe das Ergebnis in die Aufgabe."); }
+  else if (isStep && it.step === "t") { add(e0 + 1, "Rechne erst bis zum Tausender."); add(e0 + 2, ["Wo bist du jetzt? Schreibe die Tausenderzahl.", REST[1], REST[2]]); add(e0, "Schreibe das Ergebnis in die Aufgabe."); }
   else if (isStep && it.step === "h") { add(e0 + 1, "Rechne erst bis zum Hunderter."); add(e0 + 2, ["Wo bist du jetzt? Schreibe die Hunderterzahl.", REST[1], REST[2]]); add(e0, "Schreibe das Ergebnis in die Aufgabe."); }
   else if (isStep) { add(e0 + 1, "Rechne erst bis zum Zehner."); add(e0 + 2, REST); add(e0, "Schreibe das Ergebnis in die Aufgabe."); }
   else for (let i = 0; i < ne; i++) add(e0 + i, ne === 1 ? "Schreibe das Ergebnis in die Aufgabe." : "Schreibe die Aufgabe fertig.");
@@ -1320,7 +1476,7 @@ function setFok(sp, ok) {
 
 /* ---------------------------------------------------------- Zwanzigerfeld (Heft 1) */
 function fieldEl(spec, ex) {
-  const n = spec.rows * 10;
+  const n = spec.len || spec.rows * 10;
   const inter = !ex && spec.mode !== "show";
   let cells;
   if (ex || !inter) {
@@ -1329,9 +1485,9 @@ function fieldEl(spec, ex) {
     if (ex && spec.mode === "strike") { let c = 0; for (let i = n - 1; i >= 0 && c < spec.target; i--) if (cells[i] === "g") { cells[i] = "x"; c++; } }
     if (ex && spec.mode === "mirror") for (let i = 0; i < spec.target; i++) cells[10 + i] = "u";
   } else cells = S.fld[spec.key] ? [...S.fld[spec.key]] : [...spec.s.padEnd(n, "_")];
-  const box = h("div", { class: "vis" + (inter ? " need" : ""), style: "width:100%" });
+  const box = h("div", { class: "vis" + (inter ? " need" : ""), style: spec.len ? null : "width:100%" });
   box.dataset.todo = "Schau noch einmal aufs Feld.";
-  const f = h("div", { class: "field" + (spec.sm ? " sm" : ""), "data-mode": inter ? spec.mode : "show", role: "group", "aria-label": "Zwanzigerfeld" });
+  const f = h("div", { class: "field" + (spec.sm ? " sm" : ""), style: spec.len ? `grid-template-columns:repeat(${spec.len},1fr);width:calc(var(--c) * ${spec.len} + 4px);max-width:none` : null, "data-mode": inter ? spec.mode : "show", role: "group", "aria-label": spec.len ? `${spec.len} Felder` : "Zwanzigerfeld" });
   const hint = h("div", { class: "fhint" });
   const draw = () => {
     f.innerHTML = "";
@@ -1630,7 +1786,7 @@ function zeCountEl(spec, ex) {
 
 /* ---------------------------------------------------------- Hundertertafel-Ausschnitt (Gitter mit Lücken) */
 function gtEl(it, ex) {
-  const g = h("div", { class: "gt" + (it.gtk ? " " + it.gtk : "") });
+  const g = h("div", { class: "gt" + (it.gtk ? " " + it.gtk : "") + (it.gross ? " gross" : "") });
   const minR = Math.min(...it.gt.map(c => c[0])), minC = Math.min(...it.gt.map(c => c[1]));
   it.gt.forEach(([r, c, , cls], li) => {
     const p = it._lines[li][0];
@@ -1672,7 +1828,7 @@ function zsEl(it, ex) {
   const lab = z.lab || range(0, Math.floor(span / (span > 20 ? 10 : 5))).map(i => a + i * (span > 20 ? 10 : 5));
   const underN = z.under.map(f => +String(f).replace("=", ""));
   const J = z.jumps || [], yo = J.length ? 30 : 0;
-  const box = h("div", { class: "zs" + (z.flags.length ? " fl" : "") + (z.under.length ? " un" : "") + (J.length ? " jp" : "") });
+  const box = h("div", { class: "zs" + (z.flags.length ? " fl" : "") + (z.under.length ? " un" : "") + (J.length ? " jp" : ""), style: `--zw:${Math.max(3, String(Math.abs(b)).length, String(Math.abs(a)).length)}` });
   const svg = sv("svg", { viewBox: `0 0 ${W} ${46 + yo}`, preserveAspectRatio: "none", class: "zsl" });
   svg.style.height = `${46 + yo}px`;
   const hi = sv("g");
@@ -1690,7 +1846,7 @@ function zsEl(it, ex) {
       const t = sv("rect", { x: X(n) - 6, y: 0, width: 12, height: 32, fill: "transparent", class: "zst" });
       t.addEventListener("click", () => count(n)); g0.append(t);
     }
-    lab.filter(n => !underN.includes(n)).forEach(n => g0.append(sv("text", { x: X(n), y: 43, "text-anchor": "middle", "font-size": 13, fill: "#333" }, n)));
+    lab.filter(n => !underN.includes(n)).forEach(n => { const st = n === a && fmtN(n).length > 4; g0.append(sv("text", { x: st ? X(n) - 8 : X(n), y: 43, "text-anchor": st ? "start" : "middle", "font-size": 13, fill: "#333" }, fmtN(n))); });
     g0.append(hi);
   };
   const count = n => {
@@ -1765,7 +1921,7 @@ function rsEl(it, ex) {
     const tip = r.sign === "+" ? b : a, d = r.sign === "+" ? -1 : 1;
     g0.append(sv("path", { d: `M${tip + d * 9} 31 L${tip} 39 L${tip + d * 2} 29`, fill: "none", stroke: r.draw ? "#9a8bb8" : "#333", "stroke-width": 1.8 }));
   }
-  const box = h("div", { class: "rs" + (T ? " tot" : "") });
+  const box = h("div", { class: "rs" + (T ? " tot" : ""), style: `--zw:${Math.max(3, ...r.pts.map(v => String(Math.abs(val(v))).length))}` });
   const top = h("div", { class: "rst" }), bot = h("div", { class: "rsb" });
   for (let i = 0; i < np - 1; i++) top.append(h("div", { class: "rsj", style: `left:${(xs[i] + xs[i + 1]) / 2}%;top:${yo}px` }, lineEl(it._lines[np + i], ex, true)));
   if (T) top.append(h("div", { class: "rsj", style: `left:${(xs[0] + xs[np - 1]) / 2}%;top:0` }, lineEl(it._lines[2 * np - 1], ex, true)));
@@ -2101,7 +2257,7 @@ function geldEl(spec, ex) {
   const box = h("div", { class: "vis geld" + (inter ? " need" : "") }); box.dataset.todo = "Lege noch das Geld.";
   const tray = h("div", { class: "gtray" }), pal = h("div", { class: "gpal" }), info = h("div", { class: "fhint" });
   const draw = () => { tray.innerHTML = ""; vals.forEach((v, i) => { const b = h(inter ? "button" : "span", { class: "gpb", type: inter ? "button" : null, "aria-label": `${GLAB(v)}${inter ? " wegnehmen" : ""}` }, geldPiece(v)); if (inter) b.addEventListener("click", () => { vals.splice(i, 1); commit(); }); tray.append(b); });
-    if (inter) info.textContent = `Gelegt: ${GLAB(vals.reduce((a, b) => a + b, 0))}` + (spec.exact ? ` · genau ${spec.exact} Münzen` : spec.max ? ` · höchstens ${spec.max} Stück` : ""); };
+    if (inter) info.textContent = `Gelegt: ${GLAB(vals.reduce((a, b) => a + b, 0))}` + (spec.exact ? ` · genau ${spec.exact} Stück` : spec.max ? ` · höchstens ${spec.max} Stück` : ""); };
   const commit = () => { vals.sort((a, b) => b - a); S.fld[spec.key] = vals.join("."); evaluate(); draw(); save(); refresh(box); };
   const evaluate = () => { if (!inter) return; const ok = visOk(spec, vals.join(".")); setFok(spec, ok); box.classList.toggle("ok", ok); };
   if (inter) spec.allowed.forEach(v => pal.append(h("button", { class: "gpb", type: "button", "aria-label": `${GLAB(v)} dazulegen`, onclick: () => { if (vals.length < 12) { vals.push(v); commit(); } } }, geldPiece(v))));
@@ -2169,7 +2325,7 @@ function zebEl(spec, ex) {
 const digitsOf = (n, cols) => { const d = String(n).padStart(cols.length, "0").slice(-cols.length).split("").map(Number); return d; };
 function dotsBox(k, col) { const b = h("div", { class: "sdots" }); for (let i = 0; i < k; i++) b.append(h("i", { style: col ? `background:${col}` : "" })); return b; }
 function sthEl(spec, ex) {
-  const C = spec.cols.split(""), inter = !ex && spec.mode === "lay", target = digitsOf(spec.n, spec.cols);
+  const C = Array.isArray(spec.cols) ? spec.cols : spec.cols.split(""), inter = !ex && spec.mode === "lay", target = digitsOf(spec.n, spec.cols);
   let d = inter ? (S.fld[spec.key] ? S.fld[spec.key].split(",").map(Number) : C.map(() => 0)) : target;
   const box = h("div", { class: "vis sth" + (inter ? " need" : "") }); box.dataset.todo = "Lege noch die Plättchen.";
   const tb = h("div", { class: "sthT", style: `grid-template-columns:repeat(${C.length},1fr)` });
@@ -2217,7 +2373,7 @@ function radEl(spec, ex) {
   return box;
 }
 function saEl(it, ex) {
-  const m = it._sam, C = m.C, meta = it._saMeta, H = ["E", "Z", "H", "T"].slice(0, C).reverse();
+  const m = it._sam, C = m.C, meta = it._saMeta, H = ["E", "Z", "H", "T", "ZT", "HT", "M"].slice(0, C).reverse();
   const CM = it.sa.comma, g = h("div", { class: "sa", style: `grid-template-columns:26px ${CM ? `repeat(${C - 2}, 40px) 14px 40px 40px 26px` : `repeat(${C}, 40px)`}` });
   const comma = (txt = ",") => CM ? [h("div", { class: "sac scom" }, txt)] : [], euro = (txt = "€") => CM ? [h("div", { class: "sac scom" }, txt)] : [];
   const rowCells = (mk) => { const out = []; for (let i = 0; i < C; i++) { if (CM && i === C - 2) out.push(...comma(mk === "num" || mk === "res" ? "," : "")); out.push(mkCell(i, mk)); } if (CM) out.push(...euro(mk === "num" || mk === "res" ? "€" : "")); return out; };
@@ -2377,10 +2533,163 @@ function bwEl(spec, ex) {
   let sel = inter ? (S.fld[spec.key] || "0".repeat(spec.items.length)).split("") : spec.items.map((_, i) => spec.mode !== "show" && spec.ok.includes(i) ? "1" : "0");
   const box = h("div", { class: "vis bw" + (inter ? " need" : "") }); box.dataset.todo = "Tippe noch das Richtige an.";
   const row = h("div", { class: "bwr" });
-  const draw = () => { row.innerHTML = ""; spec.items.forEach((it, i) => { const b = h(inter ? "button" : "div", { class: "bwi" + (sel[i] === "1" ? " on" : ""), type: inter ? "button" : null, "aria-pressed": sel[i] === "1" ? "true" : "false" }, typeof it === "string" ? koerperSVG(it, 56) : it.len ? lenSVG(...it.len) : it.net ? netSVG(it.net) : it.bau2 ? bau2SVG(it.bau2) : it.tok ? tokSVG(it.tok, 48) : it.poly ? polySVG(it) : it.turm ? turmSVG(it.turm) : it.flat ? flatSVG(it.flat) : it.fig ? figSVG(it.fig) : it.html ? h("span", { class: "bwh", html: it.html }) : h("span", { class: "bwt" }, it.txt));
+  const draw = () => { row.innerHTML = ""; spec.items.forEach((it, i) => { const b = h(inter ? "button" : "div", { class: "bwi" + (sel[i] === "1" ? " on" : ""), type: inter ? "button" : null, "aria-pressed": sel[i] === "1" ? "true" : "false" }, typeof it === "string" ? koerperSVG(it, 56) : it.len ? lenSVG(...it.len) : it.net ? netSVG(it.net) : it.bau2 ? bau2SVG(it.bau2) : it.tok ? tokSVG(it.tok, 48) : it.poly ? polySVG(it) : it.turm ? turmSVG(it.turm) : it.geld ? geldPiece(it.geld) : it.flat ? flatSVG(it.flat) : it.fig ? figSVG(it.fig) : it.html ? h("span", { class: "bwh", html: it.html }) : h("span", { class: "bwt" }, it.txt));
     if (inter) b.addEventListener("click", () => { if (spec.ok.length === 1) sel = sel.map(() => "0"); sel[i] = sel[i] === "1" ? "0" : "1"; if (spec.ok.length === 1 && !sel.includes("1")) sel[i] = "0"; S.fld[spec.key] = sel.join(""); evaluate(); draw(); save(); refresh(box); }); row.append(b); }); };
   const evaluate = () => { if (!inter) return; const ok = visOk(spec, sel.join("")); setFok(spec, ok); box.classList.toggle("ok", ok); };
   draw(); evaluate(); box.append(row);
+  return box;
+}
+/* Klasse 1: Würfelbild malen (3×3 Punkte antippen) */
+function wflEl(spec, ex) {
+  const inter = !ex && spec.mode === "lay";
+  let st = inter ? (S.fld[spec.key] || "000000000").split("") : WFACE[spec.n][0].split("");
+  const box = h("div", { class: "vis wfl" + (inter ? " need" : "") }); box.dataset.todo = "Male noch das Würfelbild.";
+  const die = h("div", { class: "wfd", role: "group", "aria-label": "Würfel zum Malen" }), info = h("div", { class: "fhint" });
+  const draw = () => { die.innerHTML = ""; st.forEach((x, i) => { const b = h(inter ? "button" : "span", { class: "wfp" + (x === "1" ? " on" : ""), type: inter ? "button" : null, "aria-label": `Punkt ${i + 1}${x === "1" ? ", gemalt" : ""}` }, h("i"));
+      if (inter) b.addEventListener("click", () => { st[i] = st[i] === "1" ? "0" : "1"; commit(); }); die.append(b); });
+    const k = st.filter(x => x === "1").length; info.textContent = inter && k && !visOk(spec, st.join("")) ? (k === spec.n ? "Die Zahl stimmt. Male die Punkte wie auf dem Würfel." : "") : ""; };
+  const commit = () => { S.fld[spec.key] = st.join(""); evaluate(); draw(); save(); refresh(box); };
+  const evaluate = () => { if (!inter) return; const ok = visOk(spec, st.join("")); setFok(spec, ok); box.classList.toggle("ok", ok); };
+  draw(); evaluate(); box.append(die, info); return box;
+}
+/* Klasse 1: Eierkarton (2 Reihen mit je 5), Eier dazumalen bis voll */
+function eiEl(spec, ex) {
+  const inter = !ex && spec.mode === "add";
+  const start = Array.from({ length: 10 }, (_, i) => i < spec.n ? "g" : "_");
+  let st = inter && S.fld[spec.key] ? S.fld[spec.key].split("") : [...start];
+  if (ex && spec.mode === "add") st = st.map(x => x === "_" ? "r" : x);
+  const box = h("div", { class: "vis eib" + (inter ? " need" : "") }); box.dataset.todo = "Male noch Eier dazu.";
+  const k = h("div", { class: "eik", role: "group", "aria-label": "Eierkarton" });
+  const draw = () => { k.innerHTML = ""; st.forEach((x, i) => { const tap = inter && x !== "g"; const b = h(tap ? "button" : "span", { class: "eic " + x + (tap ? " tap" : ""), type: tap ? "button" : null, "aria-label": x === "_" ? "leere Mulde" : "Ei" }, h("i"));
+      if (tap) b.addEventListener("click", () => { st[i] = st[i] === "_" ? "r" : "_"; commit(); }); k.append(b); }); };
+  const commit = () => { S.fld[spec.key] = st.join(""); evaluate(); draw(); save(); refresh(box); };
+  const evaluate = () => { if (!inter) return; const ok = visOk(spec, st.join("")); setFok(spec, ok); box.classList.toggle("ok", ok); };
+  draw(); evaluate(); box.append(k); return box;
+}
+/* Klasse 1: Ziffer nachspuren (trace: gestrichelte Vorlage) oder selbst schreiben (free: nur blasse Hilfe).
+   Bewertet wird, wie gut der Strich die Ziffer abdeckt und wie wenig daneben liegt. */
+function SPUR(d, free) { return { d: String(d), mode: free ? "free" : "trace" }; }
+const SPH = 140, SPC = 8, SPMASK = {};
+function spurW(d) { return String(d).length > 1 ? 190 : 110; }
+function spurMask(d) {
+  if (SPMASK[d]) return SPMASK[d];
+  const SPW = spurW(d);
+  const c = document.createElement("canvas"); c.width = SPW; c.height = SPH; const x = c.getContext("2d");
+  x.font = `bold 124px Andika, sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(d, SPW / 2, SPH / 2 + 6);
+  const px = x.getImageData(0, 0, SPW, SPH).data, cells = [];
+  for (let gy = 0; gy < SPH / SPC; gy++) for (let gx = 0; gx < SPW / SPC; gx++) { let k = 0, t = 0;
+    for (let y = gy * SPC; y < Math.min(SPH, (gy + 1) * SPC); y++) for (let xx = gx * SPC; xx < Math.min(SPW, (gx + 1) * SPC); xx++) { t++; if (px[(y * SPW + xx) * 4 + 3] > 100) k++; }
+    if (k / t > .3) cells.push([gx * SPC + SPC / 2, gy * SPC + SPC / 2]); }
+  return SPMASK[d] = cells;
+}
+function spurScore(d, pts) {
+  const m = spurMask(d); if (!pts.length || !m.length) return { cov: 0, out: 1 };
+  const near = (p, q, r) => (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 <= r * r;
+  const cov = m.filter(c => pts.some(p => near(p, c, 11))).length / m.length;
+  const out = pts.filter(p => !m.some(c => near(p, c, 16))).length / pts.length;
+  return { cov, out };
+}
+function spurEl(spec, ex) {
+  const SPW = spurW(spec.d);
+  const inter = !ex, done = () => S.fld[spec.key] === "1";
+  const box = h("div", { class: "vis spur" + (inter ? " need" : "") }); box.dataset.todo = spec.mode === "free" ? "Schreibe noch die Ziffer." : "Spure noch die Ziffer nach.";
+  const cv = h("canvas", { class: "spc", style: `width:${SPW}px`, width: SPW, height: SPH, role: "img", "aria-label": `${spec.mode === "free" ? "Schreibe" : "Spure nach"}: Ziffer ${spec.d}` });
+  const info = h("div", { class: "fhint" }); let strokes = [], cur = null;
+  const g = cv.getContext("2d");
+  const draw = () => { g.clearRect(0, 0, SPW, SPH);
+    g.strokeStyle = "#e3e0ee"; g.lineWidth = 1; g.beginPath(); g.moveTo(0, 30); g.lineTo(SPW, 30); g.moveTo(0, SPH - 20); g.lineTo(SPW, SPH - 20); g.stroke();
+    g.font = `bold 124px Andika, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle";
+    if (ex || done()) { g.fillStyle = ex ? "#555" : "#2e7d32"; g.fillText(spec.d, SPW / 2, SPH / 2 + 6); }
+    else if (spec.mode === "trace") { g.setLineDash([5, 5]); g.strokeStyle = "#9a93b8"; g.lineWidth = 2; g.strokeText(spec.d, SPW / 2, SPH / 2 + 6); g.setLineDash([]); }
+    else { g.fillStyle = "rgba(120,110,160,.10)"; g.fillText(spec.d, SPW / 2, SPH / 2 + 6); }
+    g.strokeStyle = "#6a4fb0"; g.lineWidth = 9; g.lineCap = g.lineJoin = "round";
+    strokes.forEach(st => { g.beginPath(); st.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); if (st.length === 1) g.lineTo(st[0][0] + .1, st[0][1]); g.stroke(); }); };
+  const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * SPW / r.width, (e.clientY - r.top) * SPH / r.height]; };
+  const check = () => { const pts = []; strokes.forEach(st => st.forEach((p, i) => { if (i) { const q = st[i - 1], n = Math.ceil(Math.hypot(p[0] - q[0], p[1] - q[1]) / 3); for (let k = 1; k <= n; k++) pts.push([q[0] + (p[0] - q[0]) * k / n, q[1] + (p[1] - q[1]) * k / n]); } else pts.push(p); }));
+    const { cov, out } = spurScore(spec.d, pts), lim = spec.mode === "free" ? [.6, .35] : [.7, .25], ok = cov >= lim[0] && out <= lim[1];
+    if (ok) { S.fld[spec.key] = "1"; strokes = []; } else S.fld[spec.key] = "";
+    info.textContent = ok ? "" : out > lim[1] && pts.length > 20 ? "Bleib auf der Ziffer. Mit ↺ neu beginnen." : cov > .2 ? "Weiter so – fahre die ganze Ziffer nach." : "";
+    setFok(spec, ok); box.classList.toggle("ok", ok); save(); refresh(box); draw(); };
+  if (inter) {
+    cv.addEventListener("pointerdown", e => { if (done()) return; e.preventDefault(); cv.setPointerCapture(e.pointerId); cur = [pos(e)]; strokes.push(cur); draw(); });
+    cv.addEventListener("pointermove", e => { if (!cur) return; cur.push(pos(e)); draw(); });
+    const up = () => { if (!cur) return; cur = null; check(); };
+    cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+  }
+  const clr = inter ? h("button", { class: "spclr", type: "button", "aria-label": "Neu beginnen" }, "↺") : null;
+  if (clr) clr.addEventListener("click", () => { strokes = []; S.fld[spec.key] = ""; setFok(spec, false); box.classList.remove("ok"); info.textContent = ""; save(); refresh(box); draw(); });
+  if (inter) { setFok(spec, done()); box.classList.toggle("ok", done()); }
+  draw(); if (document.fonts) document.fonts.ready.then(draw);
+  box.append(h("div", { class: "spw" }, cv, clr), info); return box;
+}
+/* Klasse 1: „Kreise immer n ein“ – Dinge antippen, je n bilden eine farbige Gruppe */
+function KRS(it, total, n, seed = 1) { return { it, total, n, seed, mode: "lay" }; }
+const KRSC = ["#e53935", "#1e88e5", "#43a047", "#fb8c00", "#8e24aa", "#00897b"];
+function krsEl(spec, ex) {
+  const inter = !ex, N = spec.total;
+  let ord = inter ? (S.fld[spec.key] || "").split(",").filter(Boolean).map(Number) : [...Array(N).keys()];
+  const r = rng32(spec.seed * 7919 + N), C = Math.max(3, Math.ceil(Math.sqrt(N * 2))), R = Math.max(2, Math.ceil(N / C)), cells = [];
+  for (let i = 0; i < C * R; i++) cells.push(i);
+  for (let i = cells.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [cells[i], cells[j]] = [cells[j], cells[i]]; }
+  const box = h("div", { class: "vis krs" + (inter ? " need" : "") }); box.dataset.todo = `Kreise noch immer ${spec.n} ein.`;
+  const g = h("div", { class: "krg", role: "group", "aria-label": `Kreise immer ${spec.n} ein`, style: `grid-template-columns:repeat(${C},1fr)` }), info = h("div", { class: "fhint" });
+  const draw = () => { g.innerHTML = ""; cells.slice(0, N).sort((a, b) => a - b).forEach(k => { const i = cells.indexOf(k), p = ord.indexOf(i), grp = p < 0 ? -1 : Math.floor(p / spec.n), full = grp >= 0 && (grp + 1) * spec.n <= ord.length;
+      const b = h(inter ? "button" : "span", { class: "krb" + (p >= 0 ? " on" : "") + (full ? " full" : ""), type: inter ? "button" : null, style: `grid-column:${k % C + 1};grid-row:${Math.floor(k / C) + 1}` + (p >= 0 ? `;--kc:${KRSC[grp % KRSC.length]}` : ""), "aria-label": `${spec.it}${p >= 0 ? `, Gruppe ${grp + 1}` : ""}` }, spec.it);
+      if (inter) b.addEventListener("click", () => { ord = p >= 0 ? ord.filter(x => x !== i) : [...ord, i]; commit(); }); g.append(b); });
+    const rest = ord.length % spec.n; info.textContent = inter && rest ? `Noch ${spec.n - rest} in diese Gruppe.` : ""; };
+  const commit = () => { S.fld[spec.key] = ord.join(","); evaluate(); draw(); save(); refresh(box); };
+  const evaluate = () => { if (!inter) return; const ok = visOk(spec, ord.join(",")); setFok(spec, ok); box.classList.toggle("ok", ok); };
+  draw(); evaluate(); box.append(g, info); return box;
+}
+/* Klasse 1: Dinge durchstreichen (was weggeht) – XS(Ding, Anzahl, wegstreichen) */
+function XS(it, n, k, ring) { return { it, n, k, ring: !!ring, mode: "lay" }; }
+function xsEl(spec, ex) {
+  const inter = !ex;
+  let st = inter ? (S.fld[spec.key] || "0".repeat(spec.n)).split("") : Array.from({ length: spec.n }, (_, i) => i >= spec.n - spec.k ? "1" : "0");
+  const box = h("div", { class: "vis xs" + (inter ? " need" : "") }); box.dataset.todo = spec.ring ? `Kreise ${spec.k} ein.` : `Streiche noch ${spec.k} durch.`;
+  const g = h("div", { class: "xsg" + (spec.ring ? " r5" : ""), role: "group", "aria-label": `${spec.n} ${spec.it}, ${spec.k} ${spec.ring ? "einkreisen" : "durchstreichen"}` }), info = h("div", { class: "fhint" });
+  const draw = () => { g.innerHTML = ""; st.forEach((x, i) => { const b = h(inter ? "button" : "span", { class: "xsb" + (x === "1" ? (spec.ring ? " o" : " x") : ""), type: inter ? "button" : null, "aria-label": `${spec.it} ${i + 1}${x === "1" ? (spec.ring ? ", eingekreist" : ", durchgestrichen") : ""}` }, spec.it);
+      if (inter) b.addEventListener("click", () => { st[i] = st[i] === "1" ? "0" : "1"; commit(); }); g.append(b); });
+    const k = st.filter(x => x === "1").length; info.textContent = inter && k > spec.k ? (spec.ring ? "Das sind zu viele." : "Das ist zu viel durchgestrichen.") : ""; };
+  const commit = () => { S.fld[spec.key] = st.join(""); evaluate(); draw(); save(); refresh(box); };
+  const evaluate = () => { if (!inter) return; const ok = visOk(spec, st.join("")); setFok(spec, ok); box.classList.toggle("ok", ok); };
+  draw(); evaluate(); box.append(g, info); return box;
+}
+/* Reihenfolge: ORD(Wörter in richtiger Reihenfolge, vorgegeben, Mischung) – Wörter der Reihe nach antippen; Antippen eines Platzes nimmt das Wort zurück */
+function ORD(words, given, mix) { return { words, given: given || 0, mix: mix || 3, mode: "lay" }; }
+function ordEl(spec, ex) {
+  const inter = !ex, n = spec.words.length, G = spec.given;
+  const order = spec.words.map((_, i) => i).slice(G).sort((a, b) => ((a * spec.mix * 7 + 3) % 11) - ((b * spec.mix * 7 + 3) % 11) || a - b);
+  let seq = inter ? (S.fld[spec.key] ? S.fld[spec.key].split(".").map(Number) : []) : spec.words.map((_, i) => i).slice(G);
+  const box = h("div", { class: "vis ord" + (inter ? " need" : "") }); box.dataset.todo = "Tippe die Wörter der Reihe nach an.";
+  const slots = h("ol", { class: "ordslots", start: 1 }), pool = h("div", { class: "ordpool", role: "group", "aria-label": "Wörter zum Antippen" });
+  const draw = () => { slots.innerHTML = ""; pool.innerHTML = "";
+    for (let i = 0; i < n; i++) { const w = i < G ? i : seq[i - G]; const li = h("li", { class: "ords" + (i < G ? " gv" : "") + (w === undefined ? " leer" : "") });
+      if (w !== undefined && i >= G && inter) li.append(h("button", { type: "button", class: "ordw on", "aria-label": `${spec.words[w]} zurücknehmen`, onclick: () => { seq.splice(i - G); commit(); } }, spec.words[w]));
+      else li.append(h("span", { class: "ordw" + (i < G ? " gv" : "") }, w === undefined ? "" : spec.words[w])); slots.append(li); }
+    if (inter) order.filter(j => !seq.includes(j)).forEach(j => pool.append(h("button", { type: "button", class: "ordw", onclick: () => { seq.push(j); commit(); } }, spec.words[j]))); };
+  const commit = () => { S.fld[spec.key] = seq.join("."); evaluate(); draw(); save(); refresh(box); };
+  const evaluate = () => { if (!inter) return; const ok = visOk(spec, seq.join(".")); setFok(spec, ok); box.classList.toggle("ok", ok); };
+  draw(); evaluate(); box.append(slots); if (inter) box.append(pool);
+  return box;
+}
+/* Klasse 1: Muster im Gitter nachmalen – MAL(Spalten, Ziel, Farbe(n), vorgegeben)
+   Ziel: "0110…" mit einer Farbe, oder Buchstaben je Farbe ("rbrb…") mit Farben {r: "#e0524f", b: "#4a90d9"}; Tippen wechselt die Farbe; die ersten „vorgegeben“ Felder sind fest */
+/* nums: optionale Zahlen je Kästchen (z. B. Zwanzigertafel) */
+function MAL(cols, target, color, given, axis, nums) { return { cols, target, color: color || "#e0524f", given: given || 0, axis: axis || 0, nums: nums || null, mode: "lay" }; }
+function malEl(spec, ex) {
+  const inter = !ex, n = spec.target.length, multi = typeof spec.color === "object", keys = multi ? Object.keys(spec.color) : ["1"], col = k => multi ? spec.color[k] : spec.color;
+  const isG = i => typeof spec.given === "string" ? spec.given[i] === "1" : i < spec.given;
+  const fix = st => { for (let i = 0; i < n; i++) if (isG(i)) st[i] = spec.target[i]; return st; };
+  let st = fix(inter ? (S.fld[spec.key] || "0".repeat(n)).split("") : spec.target.split(""));
+  const box = h("div", { class: "vis mal" + (inter ? " need" : "") }); box.dataset.todo = "Male das Muster.";
+  const g = h("div", { class: "malg" + (spec.cols >= n ? " mrow" : "") + (spec.nums ? " mnum" : ""), role: "group", "aria-label": `Gitter mit ${n} Kästchen`, style: `grid-template-columns:repeat(${spec.cols}, minmax(0, 1fr))${spec.cols > 4 ? `;width:min(${spec.cols * 38}px, calc(100vw - 84px))` : ""}` });
+  const draw = () => { g.innerHTML = ""; st.forEach((x, i) => { const tap = inter && !isG(i); const b = h(tap ? "button" : "span", { class: "mlc" + (x !== "0" ? " on" : "") + (isG(i) ? " gv" : ""), type: tap ? "button" : null, style: x !== "0" ? `background:${col(x)}` : "", "aria-label": `${spec.nums ? "Zahl " + spec.nums[i] : "Kästchen " + (i + 1)}${x !== "0" ? ", bemalt" : ""}` }, spec.nums ? String(spec.nums[i]) : null);
+      if (tap) b.addEventListener("click", () => { const k = keys.indexOf(st[i]); st[i] = k + 1 >= keys.length ? "0" : keys[k + 1]; S.fld[spec.key] = st.join(""); evaluate(); draw(); save(); refresh(box); }); g.append(b); });
+    if (spec.axis) g.append(h("i", { class: "maxis", style: `left:${spec.axis / spec.cols * 100}%`, "aria-hidden": "true" })); };
+  const evaluate = () => { if (!inter) return; const ok = visOk(spec, st.join("")); setFok(spec, ok); box.classList.toggle("ok", ok); };
+  draw(); evaluate(); box.append(g);
+  if (inter && multi) box.append(h("div", { class: "fhint", style: "color:var(--mute)" }, "Tippe ein Kästchen an. Jedes Tippen wechselt die Farbe."));
   return box;
 }
 function eckenEl(spec, ex) {
@@ -2483,6 +2792,13 @@ function visEl(o, ex) {
   if (o.sth) return sthEl(Object.assign(o.sth, { _t: "sth" }), ex);
   if (o.skz) return skzEl(Object.assign(o.skz, { _t: "skz" }), ex);
   if (o.html && Object.keys(o).length === 1) return h("div", { class: "vis", html: o.html });
+  if (o.wfl) return wflEl(Object.assign(o.wfl, { _t: "wfl" }), ex);
+  if (o.ei) return eiEl(Object.assign(o.ei, { _t: "ei" }), ex);
+  if (o.spur) return spurEl(Object.assign(o.spur, { _t: "spur" }), ex);
+  if (o.krs) return krsEl(Object.assign(o.krs, { _t: "krs" }), ex);
+  if (o.xs) return xsEl(Object.assign(o.xs, { _t: "xs" }), ex);
+  if (o.ord) return ordEl(Object.assign(o.ord, { _t: "ord" }), ex);
+  if (o.mal) return malEl(Object.assign(o.mal, { _t: "mal" }), ex);
   if (o.zeb) return zebEl(Object.assign(o.zeb, { _t: "zeb" }), ex);
   if (o.rad) return radEl(Object.assign(o.rad, { _t: "rad" }), ex);
   if (o.strich) return strichEl(Object.assign(o.strich, { _t: "strich" }), ex);
@@ -2543,17 +2859,19 @@ function itemEl(it, tk) {
   if (it.html) box.append(h("div", { class: "ihtml", html: it.html }));
   if (it.cap != null) box.append(h("div", { class: "vcap icap" }, String(it.cap)));
   const v = visEl(it, it.ex); if (v) box.append(v);
-  if (it.multi) box.append(h("div", { class: "visrow multi" }, it.multi.map((o, j) => [j ? h("span", { class: "mop" }, it.ops ? it.ops[j - 1] : "") : null, visEl(o, it.ex)]).flat()));
+  if (it.multi) box.append(h("div", { class: "visrow multi" }, it.multi.map((o, j) => [j ? h("span", { class: "mop" }, it.ops ? it.ops[j - 1] : "") : null, o.cap ? h("div", { class: "mcap" }, h("div", { class: "mcapt", html: o.cap }), visEl(o, it.ex)) : visEl(o, it.ex)]).flat()));
   if (it.zs) box.append(zsEl(it, it.ex));
   if (it.rs && it.after) box.append(rsEl(it, it.ex));
   const n = it.gt || it.mauer ? 0 : it._lines.length - (it.ze ? 3 : 0);
   if (it.haus) {
-    const hs = h("div", { class: "haus" }, h("div", { class: "roof" }, it.haus.top));
+    const hs = h("div", { class: "haus" + (it.haus.cls ? " " + it.haus.cls : "") }, h("div", { class: "roof" }, it.haus.top));
     it._lines.forEach(ln => hs.append(h("div", { class: "rw" }, lineEl(ln, it.ex))));
     box.append(hs);
   } else if (it.reihe) box.append(reiheEl(it, it.ex));
   else if (it.gt) { box.append(gtEl(it, it.ex)); it._lines.slice(it.gt.length).forEach(ln => box.append(lineEl(ln, it.ex, it.small))); }
-  else if (it.mauer) { let k = 0; box.append(h("div", { class: "mauer" }, it.mauer.map(r => h("div", { class: "mr" }, r.map(() => { const p = it._lines[k++][0]; return h("span", { class: "ms" + (p.ans === undefined ? " gv" : "") }, p.ans !== undefined ? blankInput(p, it.ex) : p.t); })))));
+  else if (it.mauer) { let k = 0; box.append(h("div", { class: "mauer" + (it.gross ? " gross" : "") }, it.mauer.map(r => h("div", { class: "mr" }, r.map(() => { const p = it._lines[k++][0]; return h("span", { class: "ms" + (p.ans === undefined ? " gv" : "") }, p.ans !== undefined ? blankInput(p, it.ex) : p.t); })))));
+    it._lines.slice(k).forEach(ln => box.append(lineEl(ln, it.ex, it.small))); }
+  else if (it.tab) { let k = 0; const C = it.tab[0].length; box.append(h("div", { class: "rtab" + (C > 7 ? " big" : ""), style: `grid-template-columns:repeat(${C}, minmax(0, 1fr));max-width:${C * 46}px` }, it.tab.flatMap((r, ri) => r.map((_, ci) => { const p = it._lines[k++][0]; return h("span", { class: "rt" + (ri === 0 || ci === 0 ? " hd" : "") + (p.ans === undefined ? " gv" : "") }, p.ans !== undefined ? blankInput(p, it.ex) : p.t); }))));
     it._lines.slice(k).forEach(ln => box.append(lineEl(ln, it.ex, it.small))); }
   else it._lines.slice(it._zsN || 0, n).forEach(ln => box.append(lineEl(ln, it.ex, it.small)));
   if (it.ze) box.append(zeEl(it, it.ex));
