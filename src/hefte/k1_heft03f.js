@@ -11,12 +11,12 @@ const HEFT = {
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Schreiben der Ziffern und beim Zuordnen von Menge und Zahl mehr Zeit brauchen. Jede Ziffer bekommt eine eigene Seite: erst in die Luft und auf den Tisch schreiben, dann nachspuren, dann selbst schreiben."],
     ["Aufbau", "Ziffernschreibkurs 6, 7 → Menge und Zahl bis 7 → Ziffernschreibkurs 8, 9 → Menge und Zahl bis 10 → die 0 (leerer Kasten) → die 10 → Ziffernfolgen, Wimpelketten, Vorgänger und Nachfolger."],
     ["Typische Hürden", "Ab 6 wird einzeln gezählt statt die Fünf zu sehen: Fünferreihe und volle Hand betonen. · 6 und 9 werden verwechselt: Startpunkt und Bewegung vormachen. · Die 0 wird nicht als Anzahl verstanden: leere Kästen und leere Gläser zeigen."],
-    ["Interaktive Umsetzung", "Nachspuren: Das Kind fährt die gestrichelte Ziffer mit dem Finger (oder der Maus) nach; „Schreibe“ zeigt nur eine ganz blasse Hilfe. Gezählt wird, wenn der Strich die Ziffer gut abdeckt und wenig daneben liegt. Die Schreibrichtung wird nicht geprüft – bitte beim Schreiben zuschauen. „Kreise immer … ein“: Dinge nacheinander antippen, je Gruppe eine Farbe. „Male 0 Plättchen“ aus dem Papierheft ist weggelassen."],
+    ["Interaktive Umsetzung", "Die Ziffern sind in Schulschrift hinterlegt (4 oben offen, 1 ohne Fußstrich, 7 ohne Querstrich). Nachspuren: Das Kind fährt die gestrichelte Ziffer mit dem Finger (oder der Maus) nach; grüne Punkte zeigen den Startpunkt (bei zwei Strichen nummeriert), orange Pfeile die Richtung. „Schreibe“ zeigt nur eine ganz blasse Hilfe. Gezählt wird nur, wenn am richtigen Punkt begonnen, in der richtigen Richtung und Reihenfolge geschrieben, die ganze Ziffer abgefahren und kaum etwas daneben gemalt wurde. Sonst erscheint ein Hinweis, mit ↺ beginnt das Kind neu. „Kreise immer … ein“: Dinge nacheinander antippen, je Gruppe eine Farbe. „Male 0 Plättchen“ aus dem Papierheft ist weggelassen."],
   ],
 };
 const SP3 = d => ({ multi: [{ spur: SPUR(d) }, { spur: SPUR(d) }, { spur: SPUR(d) }], lab: `Ziffer ${d} nachspuren` });
 const SW3 = d => ({ multi: [{ spur: SPUR(d, true) }, { spur: SPUR(d, true) }, { spur: SPUR(d, true) }], lab: `Ziffer ${d} schreiben` });
-const ZK = (d, it, n) => ({ html: `<div class="k1zk"><b>${d}</b>${EMO(it, n, n, { row: true, sm: true })}${n > 6 ? DIE(5, { size: 46 }) + DIE(n - 5, { size: 46 }) : DIE(n, { size: 46 })}${HANDS(n, 40)}</div>` });
+const ZK = (d, it, n) => ({ html: `<div class="k1zk"><b>${ZIF(d, 64)}</b>${EMO(it, n, n, { row: true, sm: true })}${n > 6 ? DIE(5, { size: 46 }) + DIE(n - 5, { size: 46 }) : DIE(n, { size: 46 })}${HANDS(n, 40)}</div>` });
 const WV = (it, n, seed) => ({ html: EMO(it, n, seed, { sm: true }), e: [`[${n}]`], lab: `${n} mal ${it}` });
 const WVH = (html, n, lab) => ({ html, e: [`[${n}]`], lab });
 const MP = n => ({ html: `<div class="k1num">${n}</div>`, f: FADD(0, n, 1), lab: `${n} Plättchen malen` });
@@ -92,7 +92,7 @@ const PAGES = [
    ], more: "wv10" },
  /* S. 10 */
  { t: "Ziffernschreibkurs – die 0", foot: "Die 0 bedeutet: nichts. Startpunkt oben, einmal rundherum.",
-   tip: { l: ["Das ist die 0.", "Der Kasten ist leer: 0."], vis: { html: `<div class="k1zk"><b>0</b>${EMO("🍬", 0, 1, { sm: true })}</div>` } },
+   tip: { l: ["Das ist die 0.", "Der Kasten ist leer: 0."], vis: { html: `<div class="k1zk"><b>${ZIF(0, 64)}</b>${EMO("🍬", 0, 1, { sm: true })}</div>` } },
    tasks: [
     { lv: 1, txt: "Spure nach.", cols: 1, items: [SP3(0)] },
     { lv: 1, txt: "Wie viele? Schreibe.", cols: 2, items: [WV("🐟", 0, 25), WV("🐟", 2, 26), WV("🍎", 0, 27), WV("🍎", 1, 28)] },

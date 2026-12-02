@@ -115,8 +115,8 @@ def build_index():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mathe interaktiv · Förder- und Forderhefte Klasse 2 und 3</title>
-<meta name="description" content="{len(hefte)} interaktive Mathe-Hefte für Klasse 2 und 3: im Browser starten, offline nutzen, als SCORM-Paket in Moodle einbinden.">
+<title>Mathe interaktiv · Förder- und Forderhefte Klasse 1 bis 4</title>
+<meta name="description" content="{len(hefte)} interaktive Mathe-Hefte für Klasse 1 bis 4: im Browser starten, offline nutzen, als SCORM-Paket in Moodle einbinden.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦉</text></svg>">
 <style>
 {fonts}
@@ -185,7 +185,7 @@ footer{{border-top:1px solid var(--line);color:var(--mute);font-size:14px;paddin
 <div class="hero"><div class="wrap">
   {owl}
   <div>
-    <h1>Mathe interaktiv · Klasse 2 und 3</h1>
+    <h1>Mathe interaktiv · Klasse 1 bis 4</h1>
     <p>{len(hefte)} Hefte zum Üben am Tablet oder Computer: mit Tipps der Eule, Material zum Antippen und sofortiger Rückmeldung.</p>
     <ul class="facts"><li>📴 läuft offline</li><li>💾 speichert nur im Browser</li><li>👧🧒 mehrere Kinder pro Gerät</li><li>🎓 SCORM für Moodle</li></ul>
   </div>
@@ -204,7 +204,7 @@ footer{{border-top:1px solid var(--line);color:var(--mute);font-size:14px;paddin
   <div><h3>🎓 SCORM-Paket</h3><p>Zum Hochladen in Moodle (Aktivität „Lernpaket“). Fortschritt und Punkte landen dann in der Bewertung.</p></div>
 </div>
 </main>
-<footer><div class="wrap">Interaktive Umsetzung der Förder- und Forderhefte Mathematik Klasse 2 und 3 · Lösungen und Hinweise für Lehrkräfte stecken in jedem Heft (Lehrkraft-Bereich).</div></footer>
+<footer><div class="wrap">Interaktive Umsetzung der Förder- und Forderhefte Mathematik Klasse 1 bis 4 · Lösungen und Hinweise für Lehrkräfte stecken in jedem Heft (Lehrkraft-Bereich).</div></footer>
 <script>
 const q = document.getElementById("q"), cards = [...document.querySelectorAll(".card")], grps = [...document.querySelectorAll(".grp")];
 let K = (location.hash.match(/^#(k[1-4]|fu)/) || [, "k2"])[1];

@@ -1,4 +1,4 @@
-# Mathe interaktiv · Klasse 2 und 3
+# Mathe interaktiv · Klasse 1 bis 4
 
 Interaktive Mathe-Hefte für Klasse 1 bis 4: 44 Förderhefte Klasse 1 (1 F–44 F), 53 Förderhefte Klasse 2 (1 F–53 F), 35 Förderhefte Klasse 3 (1 F–35 F), 33 Förderhefte Klasse 4 (1 F–33 F) und je 8 Fuchshefte (Forderhefte) für Klasse 1 bis 4.
 

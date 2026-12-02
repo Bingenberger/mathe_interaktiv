@@ -572,3 +572,12 @@ span.ordw{border:none;padding:0 6px;cursor:default}.ordw.on{border-color:#5fb35f
 .gt.drei.gross input.bl{width:4.6em!important;font-size:15px}
 @media (max-width:700px){.mauer.gross .ms{width:74px;font-size:13px}.mauer.gross input.bl{width:4.8em!important;font-size:13px}
 .gt.drei.gross{grid-auto-columns:56px;grid-auto-rows:42px;gap:4px}.gt.drei.gross .gc{font-size:12px}.gt.drei.gross .gc.ci{width:56px;height:42px}.gt.drei.gross input.bl{width:4.6em!important;font-size:12px}}
+
+/* Zwischenschritte bei Plus und Minus: Trennstrich unter der Hauptaufgabe, zerlegte Zahl und ihre Teile gefärbt */
+.zws{display:inline-flex;flex-direction:column;align-items:flex-start;max-width:100%}
+.zwsep{align-self:stretch;border-top:2px solid #9a8fc8;margin:4px 0 6px}
+.zws span.zwc{color:#1565c0;background:#e3f0fd;border-radius:6px;padding:0 4px;font-weight:700}
+.zws input.bl.zwc{box-shadow:0 0 0 2px #64a8ee;color:#1565c0}
+.zws input.bl.zwc.ok{color:var(--ok)}
+.item.guided input.bl:disabled{background:#f1f0f4;border-bottom-color:#c9c6d3;cursor:not-allowed}
+@media (max-width:700px){.zws .line{gap:3px}.zws .line.small,.zws .line.small input.bl{font-size:19px}}

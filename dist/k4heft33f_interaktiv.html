@@ -692,6 +692,15 @@ span.ordw{border:none;padding:0 6px;cursor:default}.ordw.on{border-color:#5fb35f
 @media (max-width:700px){.mauer.gross .ms{width:74px;font-size:13px}.mauer.gross input.bl{width:4.8em!important;font-size:13px}
 .gt.drei.gross{grid-auto-columns:56px;grid-auto-rows:42px;gap:4px}.gt.drei.gross .gc{font-size:12px}.gt.drei.gross .gc.ci{width:56px;height:42px}.gt.drei.gross input.bl{width:4.6em!important;font-size:12px}}
 
+/* Zwischenschritte bei Plus und Minus: Trennstrich unter der Hauptaufgabe, zerlegte Zahl und ihre Teile gefärbt */
+.zws{display:inline-flex;flex-direction:column;align-items:flex-start;max-width:100%}
+.zwsep{align-self:stretch;border-top:2px solid #9a8fc8;margin:4px 0 6px}
+.zws span.zwc{color:#1565c0;background:#e3f0fd;border-radius:6px;padding:0 4px;font-weight:700}
+.zws input.bl.zwc{box-shadow:0 0 0 2px #64a8ee;color:#1565c0}
+.zws input.bl.zwc.ok{color:var(--ok)}
+.item.guided input.bl:disabled{background:#f1f0f4;border-bottom-color:#c9c6d3;cursor:not-allowed}
+@media (max-width:700px){.zws .line{gap:3px}.zws .line.small,.zws .line.small input.bl{font-size:19px}}
+
 </style>
 </head>
 <body>
@@ -1187,6 +1196,7 @@ function compileItem(it, base, reg) {
     LABEL[p.key] = it.zs && it.zs.jumps && li >= it.zs.flags.length + it.zs.under.length && li < it._zsN ? `${it.lab}: Sprung (▢)` : it.rs && li < it._zsN ? `${it.lab || "Rechenstrich"}: ${li < it.rs.pts.length ? "Stelle " + (li + 1) : "Sprung " + (li - it.rs.pts.length + 1)} (▢)` : it.rs ? `${it.lab || "Rechenstrich"}: ${lineText(ln, p.key)}` : it.zs && li < it._zsN ? `${it.lab}: ${li < it.zs.flags.length ? "Fähnchen" : "Kästchen"} (▢)` : it.zs ? `${it.lab}: ${lineText(ln, p.key)}` : it.gt && li < it.gt.length ? `${it.lab || "Hundertertafel"}: Zeile ${it.gt[li][0] + 1}, Feld ${it.gt[li][1] + 1}` : li >= zeFrom && zeFrom >= 0 ? `${lab}${ZEN[li - zeFrom]}` : it.f && ln.length === 1 && !it.lab ? `Feld ablesen (${it.f.s.length} Punkte)` : lab + lineText(ln, p.key);
     reg(p.key, p.ans, it.ex);
   }));
+  zwsDetect(it);
   if (it.note) it._nkey = `${base}.n`;
   if (it.choice) { it._key = `${base}.c`; LABEL[it._key] = it.choice.q; reg(it._key, String(it.choice.ok), false); if (it.choice.any) ANYC.add(it._key); }
   (it.multi || []).forEach((o, j) => {
@@ -1359,7 +1369,7 @@ function blankInput(p, ex) {
   const rule = isRule(p.ans);
   const word = isWord(p.ans);
   const inp = h("input", { class: "bl" + (word ? " word" : ""), inputmode: word ? "text" : p.ans.includes(",") ? "decimal" : "numeric", autocomplete: "off", autocapitalize: "off", spellcheck: "false", "aria-label": "Lücke", maxlength: word ? p.ans.length + 6 : Math.max(3, p.ans.length + 1) });
-  inp.style.width = word ? `min(${p.ans.length * .62 + 1.6}em, 15em)` : Math.max(2.2, p.ans.length * .75 + 1.2) + "em";
+  inp.style.width = word && /^\d{1,3}([ \u202f]\d{3})+$/.test(p.ans) ? p.ans.length * .55 + 1 + "em" : word ? `min(${p.ans.length * .62 + 1.6}em, 15em)` : (L => L >= 5 && /^[\d \u202f]+$/.test(p.ans) ? L * .62 + 1.2 : Math.max(2.2, p.ans.length * .75 + 1.2))(p.ans.replace(/[ \u202f]/g, "").length) + "em";
   if (p.key) inp.dataset.k = p.key;
   if (word) inp.dataset.w = p.ans;
   if (rule) { inp.maxLength = 3; inp.style.width = "2.8em"; if (/^~any/.test(p.ans)) inp.dataset.grp = p.ans.split("=")[0]; }
@@ -1402,6 +1412,56 @@ function focusNext(inp) {
 function lineEl(parts, ex, small) {
   return h("div", { class: "line" + (small ? " small" : "") }, parts.map(p => p.ans !== undefined ? blankInput(p, ex) : h("span", {}, p.t)));
 }
+/* ---------------------------------------------------------- Zwischenschritte bei Plus und Minus
+   Erkennt Aufgaben der Form  A ± B = [R]  mit Schritten  A ± b1 = m1,  m1 ± b2 = m2, …, = R  (b1 + b2 + … = B).
+   Darstellung: Hauptaufgabe – Trennstrich – Schritte; die zerlegte Zahl B und ihre Teile sind gleich gefärbt.
+   Eingabe: erst die Schritte der Reihe nach, das Ergebnis der Hauptaufgabe zuletzt (spätere Felder gesperrt). */
+function ZWNUM() { return /\d{1,3}(?:[ \u202f]\d{3})+(?!\d)|\d+/g; }
+function zwsTok(parts) { // Zahl-Bausteine einer Zeile: je Zahl {v, blank, pi, at}
+  const out = []; let txt = "";
+  parts.forEach((p, pi) => { if (p.ans !== undefined) { txt += "#"; out.push({ v: +String(p.ans).replace(/[ \u202f]/g, ""), blank: true, pi }); }
+    else txt += String(p.t).replace(ZWNUM(), (m, at) => { out.push({ v: +m.replace(/[ \u202f]/g, ""), blank: false, pi, at, len: m.length }); return "#"; }); });
+  return { nums: out, shape: txt.replace(/[^#+−=]/g, "") };
+}
+function zwsDetect(it) {
+  if (!Array.isArray(it.e) || it.e.length < 3 || it.rs || it.zs || it.sa || it.gt || it.mauer || it.tab || it.haus || it.reihe || it.ze) return;
+  const L = it._lines.map(zwsTok);
+  if (!L.every(l => /^#[+−]#=#$/.test(l.shape))) return;
+  const op = L[0].shape[1], [A, B, R] = L[0].nums.map(n => n.v), st = L.slice(1);
+  if (L[0].nums.filter(n => n.blank).length !== 1 || !L[0].nums[2].blank) return;
+  if (!st.every(l => l.shape[1] === op) || st[0].nums[0].v !== A || st[st.length - 1].nums[2].v !== R) return;
+  if (!st.every((l, i) => !i || l.nums[0].v === st[i - 1].nums[2].v) || st.reduce((a, l) => a + l.nums[1].v, 0) !== B) return;
+  if (!st.every(l => calc(l.nums[0].v, op === "−" ? "-" : "+", l.nums[1].v) === l.nums[2].v)) return;
+  it._zws = { op, L };
+}
+function zwsLineEl(parts, tok, ex, small) { // wie lineEl, aber die 2. Zahl (zerlegter Summand/Subtrahend) gefärbt
+  const t = tok.nums[1], kids = [];
+  parts.forEach((p, pi) => {
+    if (p.ans !== undefined) { const el = blankInput(p, ex); if (t.blank && t.pi === pi) el.classList.add("zwc"); kids.push(el); return; }
+    if (t.blank || t.pi !== pi) { kids.push(h("span", {}, p.t)); return; }
+    const a = p.t.slice(0, t.at).replace(/\s+$/, ""), b = p.t.slice(t.at + t.len).replace(/^\s+/, "");
+    if (a) kids.push(h("span", {}, a)); kids.push(h("span", { class: "zwc" }, p.t.slice(t.at, t.at + t.len))); if (b) kids.push(h("span", {}, b)); });
+  return h("div", { class: "line" + (small ? " small" : "") }, kids);
+}
+function zwsEl(it) {
+  const w = h("div", { class: "zws" });
+  it._lines.forEach((ln, li) => { w.append(zwsLineEl(ln, it._zws.L[li], it.ex, it.small)); if (!li) w.append(h("div", { class: "zwsep", "aria-hidden": "true" })); });
+  return w;
+}
+function zwsHint(f, v, to) {
+  const U = [[100000, "Hunderttausender"], [10000, "Zehntausender"], [1000, "Tausender"], [100, "Hunderter"], [10, "Zehner"]];
+  for (const [P, n] of U) if (to % P === 0 && f % P !== 0 && v < P) return `Rechne bis zum ${n}.`;
+  for (const [P, n] of U) if (v >= P && v % P === 0) return `Rechne erst die ${n}.`;
+  return "Rechne den Rest.";
+}
+function zwsOrder(it) {
+  const out = [], L = it._zws.L;
+  L.slice(1).forEach((l, j) => { const li = j + 1, [f, v, to] = l.nums.map(n => n.v), hs = zwsHint(f, v, to), bl = l.nums.filter(n => n.blank);
+    l.nums.forEach((n, ni) => { if (!n.blank) return; const p = it._lines[li][n.pi];
+      out.push({ k: p.key, hint: ni === 0 ? "Schreibe dein Zwischenergebnis ab." : ni === 1 ? hs : bl.length > 1 && l.nums[1].blank ? (li === L.length - 1 ? "Rechne aus. Das ist schon das Ergebnis." : "Rechne aus.") : hs + (li === L.length - 1 ? " Das ist schon das Ergebnis." : "") }); }); });
+  const p0 = it._lines[0][L[0].nums[2].pi]; out.push({ k: p0.key, hint: "Schreibe das Ergebnis in die Hauptaufgabe." });
+  return out;
+}
 /* ---------------------------------------------------------- Geführte Reihenfolge am Rechenstrich / Zahlenstrahl
    Die Lücken werden in Rechenreihenfolge abgearbeitet: Startzahl → Sprung → Landestelle → Sprung → … → Aufgabe.
    Die aktuelle Lücke ist hervorgehoben, spätere sind blasser; nach jeder richtigen Eingabe springt der Fokus weiter. */
@@ -1439,6 +1499,7 @@ function guideOrder(it) {
         add(at("top", i), `Wechsle 1 ${NM[C - i]} in 10 ${nm}: Wie viele ${nm} hast du jetzt? Schreibe die Zahl oben.`); }
       add(at("res", i), it.sa.op === "-" ? `Rechne die ${nm}: ${it.sa.method === "ab" ? "oben minus unten." : m.carry[i] ? "unten plus Übertrag – wie viel fehlt bis oben?" : "Wie viel fehlt bis oben?"}` : `Rechne die ${nm}: Zähle alle ${nm} zusammen${m.carry[i] ? " und den Übertrag" : ""}.`);
       if (i > 0 && m.carry[i - 1] && it.sa.carry !== false && it.sa.method !== "ab") add(at("carry", i - 1), `Übertrag: Schreibe die 1 klein unter die ${NM[C - i]}.`); }
+  } else if (it._zws && !it.step && !it.gorder) { return zwsOrder(it);
   } else if (it.gorder) { const e0g = it._zsN || 0; it.gorder.forEach(([li, hint]) => add(e0g + li, hint)); return out;
   } else if (!it.step) return out;
   const e0 = it._zsN || 0, ne = L.length - e0 - (it.ze ? 3 : 0);
@@ -1452,10 +1513,10 @@ function guideOrder(it) {
   return out;
 }
 function guideSetup(it, box) {
-  if (!it.rs && !it.step && !it.sa && !it.gorder && !(it.zs && (it.zs.jumps || []).length)) return;
+  if (!it.rs && !it.step && !it.sa && !it.gorder && !it._zws && !(it.zs && (it.zs.jumps || []).length)) return;
   const ord = guideOrder(it).map(o => ({ ...o, el: box.querySelector(`input.bl[data-k="${o.k}"]`) })).filter(o => o.el && !o.el.readOnly);
   if (ord.length < 2) return;
-  box._guide = ord; box.classList.add("guided");
+  box._guide = ord; box._lock = !!it._zws; box.classList.add("guided");
   const g = h("div", { class: "guide", "aria-live": "polite" }); box._gEl = g; box.append(g);
   ord.forEach(o => o.el.addEventListener("focus", () => box.classList.add("gactive")));
   guideUpdate(box);
@@ -1463,7 +1524,8 @@ function guideSetup(it, box) {
 function guideUpdate(box) {
   const ord = box._guide; if (!ord) return null;
   const ci = ord.findIndex(o => !o.el.classList.contains("ok"));
-  ord.forEach((o, i) => { o.el.classList.toggle("gcur", i === ci); o.el.classList.toggle("glater", ci >= 0 && i > ci); });
+  ord.forEach((o, i) => { o.el.classList.toggle("gcur", i === ci); o.el.classList.toggle("glater", ci >= 0 && i > ci);
+    if (box._lock) { const lk = ci >= 0 && i > ci && !o.el.classList.contains("ok"); o.el.disabled = lk; o.el.title = lk ? "Erst die Schritte davor rechnen." : ""; } });
   const g = box._gEl;
   if (ci < 0) { g.innerHTML = ""; g.hidden = true; return null; }
   g.hidden = false; g.innerHTML = "";
@@ -2594,60 +2656,120 @@ function eiEl(spec, ex) {
   const evaluate = () => { if (!inter) return; const ok = visOk(spec, st.join("")); setFok(spec, ok); box.classList.toggle("ok", ok); };
   draw(); evaluate(); box.append(k); return box;
 }
-/* Klasse 1: Ziffer nachspuren (trace: gestrichelte Vorlage) oder selbst schreiben (free: nur blasse Hilfe).
-   Bewertet wird, wie gut der Strich die Ziffer abdeckt und wie wenig daneben liegt. */
+/* Klasse 1: Ziffer nachspuren (trace: gestrichelte Schulschrift-Vorlage mit Startpunkt und Richtung)
+   oder selbst schreiben (free: nur blasse Hilfe).
+   Die Ziffern sind als Schreibstriche der Schulschrift hinterlegt (4 oben offen, 1 ohne Fuß, 7 ohne Querstrich).
+   Geprüft wird streng: richtiger Startpunkt, Schreibrichtung und Reihenfolge der Striche, die ganze Ziffer
+   abgefahren und kaum etwas daneben. */
 function SPUR(d, free) { return { d: String(d), mode: free ? "free" : "trace" }; }
-const SPH = 140, SPC = 8, SPMASK = {};
+var SPH = 140;
+/* Felder 110 × 140, Oberlinie y = 30, Grundlinie y = 120 */
+function ziffDef() { return {
+  "0": ["M56 30 C38 30 32 52 32 75 C32 98 38 120 56 120 C74 120 80 98 80 75 C80 52 74 30 56 30"],
+  "1": ["M40 52 L64 30 L64 120"],
+  "2": ["M35 50 C35 22 81 22 78 52 C76 70 52 92 34 120 L80 120"],
+  "3": ["M36 41 C46 23 80 25 77 51 C75 66 62 72 52 73 C66 73 81 82 80 98 C79 124 44 127 34 108"],
+  "4": ["M52 30 L34 92 L82 92", "M70 48 L70 120"],
+  "5": ["M42 30 L39 71 C52 60 80 64 80 93 C80 124 44 127 34 108", "M42 30 L78 30"],
+  "6": ["M74 36 C62 24 38 34 36 70 C34 102 44 120 58 120 C73 120 80 108 80 96 C80 82 70 74 58 74 C46 74 38 83 36 94"],
+  "7": ["M32 30 L80 30 L46 120"],
+  "8": ["M76 45 C73 27 38 27 36 46 C35 62 77 77 78 98 C80 121 33 122 34 100 C35 79 77 66 76 45"],
+  "9": ["M78 50 C77 35 66 30 56 30 C42 30 34 41 34 52 C34 66 44 74 56 74 C70 74 78 64 78 50 L78 120"]
+}; }
+var SPPTS;
 function spurW(d) { return String(d).length > 1 ? 190 : 110; }
-function spurMask(d) {
-  if (SPMASK[d]) return SPMASK[d];
-  const SPW = spurW(d);
-  const c = document.createElement("canvas"); c.width = SPW; c.height = SPH; const x = c.getContext("2d");
-  x.font = `bold 124px Andika, sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(d, SPW / 2, SPH / 2 + 6);
-  const px = x.getImageData(0, 0, SPW, SPH).data, cells = [];
-  for (let gy = 0; gy < SPH / SPC; gy++) for (let gx = 0; gx < SPW / SPC; gx++) { let k = 0, t = 0;
-    for (let y = gy * SPC; y < Math.min(SPH, (gy + 1) * SPC); y++) for (let xx = gx * SPC; xx < Math.min(SPW, (gx + 1) * SPC); xx++) { t++; if (px[(y * SPW + xx) * 4 + 3] > 100) k++; }
-    if (k / t > .3) cells.push([gx * SPC + SPC / 2, gy * SPC + SPC / 2]); }
-  return SPMASK[d] = cells;
+function spurPath(s) { // M/L/C (absolut) → Punktfolge in festen Abständen
+  const t = s.match(/[MLC]|-?[\d.]+/g), raw = []; let i = 0, cmd, p = [0, 0];
+  while (i < t.length) { if (/[MLC]/.test(t[i])) cmd = t[i++];
+    const n = () => +t[i++];
+    if (cmd === "M") { p = [n(), n()]; raw.push(p); }
+    else if (cmd === "L") { const q = [n(), n()]; for (let k = 1; k <= 30; k++) raw.push([p[0] + (q[0] - p[0]) * k / 30, p[1] + (q[1] - p[1]) * k / 30]); p = q; }
+    else { const a = [n(), n()], b = [n(), n()], q = [n(), n()];
+      for (let k = 1; k <= 40; k++) { const u = k / 40, v = 1 - u;
+        raw.push([v * v * v * p[0] + 3 * v * v * u * a[0] + 3 * v * u * u * b[0] + u * u * u * q[0], v * v * v * p[1] + 3 * v * v * u * a[1] + 3 * v * u * u * b[1] + u * u * u * q[1]]); } p = q; } }
+  const out = [raw[0]]; let acc = 0;
+  for (let k = 1; k < raw.length; k++) { const a = raw[k - 1], b = raw[k], L = Math.hypot(b[0] - a[0], b[1] - a[1]); let pos = 3 - acc;
+    while (pos <= L) { out.push([a[0] + (b[0] - a[0]) * pos / L, a[1] + (b[1] - a[1]) * pos / L]); pos += 3; } acc = (acc + L) % 3; }
+  const e = raw[raw.length - 1], l = out[out.length - 1]; if (Math.hypot(e[0] - l[0], e[1] - l[1]) > .5) out.push(e);
+  return out;
 }
-function spurScore(d, pts) {
-  const m = spurMask(d); if (!pts.length || !m.length) return { cov: 0, out: 1 };
-  const near = (p, q, r) => (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 <= r * r;
-  const cov = m.filter(c => pts.some(p => near(p, c, 11))).length / m.length;
-  const out = pts.filter(p => !m.some(c => near(p, c, 16))).length / pts.length;
-  return { cov, out };
+function spurStrokes(d) { // Liste der Schreibstriche (je eine Punktfolge) in Schreibreihenfolge
+  d = String(d); SPPTS = SPPTS || {}; if (SPPTS[d]) return SPPTS[d]; const ZIFF = ziffDef();
+  const W = spurW(d), off = (W - 110 - 70 * (d.length - 1)) / 2, res = [];
+  [...d].forEach((z, j) => (ZIFF[z] || []).forEach(s => res.push(spurPath(s).map(([x, y]) => [x + off + 70 * j, y]))));
+  return SPPTS[d] = res;
+}
+/* Ziffer als SVG in Schulschrift (z. B. große Ziffer im Kopf des Schreibkurses) */
+function ZIF(d, hgt = 64, col = "currentColor") { d = String(d); const W = spurW(d), sc = hgt / 100;
+  const ps = spurStrokes(d).map(st => `<polyline points="${st.map(p => p.map(v => +v.toFixed(1)).join(",")).join(" ")}"/>`).join("");
+  return `<svg class="zif" viewBox="0 20 ${W} 110" width="${Math.round(W * sc)}" height="${Math.round(110 * sc)}" role="img" aria-label="${d}"><g fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">${ps}</g></svg>`; }
+/* Strenge Prüfung: Die Striche des Kindes werden der Reihe nach entlang der Vorlage verfolgt.
+   Ein Strich muss am Startpunkt (oder dort, wo man abgesetzt hat) beginnen und vorwärts laufen. */
+function spurCheck(d, strokes, free) {
+  const T = spurStrokes(d), R = free ? 13 : 10, RO = free ? 16 : 13, all = T.flat();
+  const d2 = (p, q) => (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2;
+  let s = 0, c = 0, lost = 0, out = 0, tot = 0, res = null;
+  const fin = st => c >= (T[st].length - 1) * .92;
+  for (const st0 of strokes) {
+    const st = []; st0.forEach((p, i) => { if (!i) { st.push(p); return; } const q = st0[i - 1], n = Math.ceil(Math.hypot(p[0] - q[0], p[1] - q[1]) / 2); for (let k = 1; k <= n; k++) st.push([q[0] + (p[0] - q[0]) * k / n, q[1] + (p[1] - q[1]) * k / n]); });
+    let len = 0; for (let i = 1; i < st.length; i++) len += Math.hypot(st[i][0] - st[i - 1][0], st[i][1] - st[i - 1][1]);
+    if (len < 6) continue; // Tipper ignorieren
+    const p0 = st[0], RS = (R + 5) ** 2, wasFin = s === T.length - 1 && fin(s);
+    if (s === 0 && c === 0) { if (d2(p0, T[0][0]) > RS) return { ok: false, why: "start" }; }
+    else if (s + 1 < T.length && fin(s) && d2(p0, T[s + 1][0]) <= RS) { s++; c = 0; }
+    else if (d2(p0, T[s][c]) > RS) return { ok: false, why: wasFin ? "extra" : "start" };
+    const c0 = c; let stLost = 0;
+    for (const p of st) { tot++;
+      if (!all.some(q => d2(p, q) <= RO * RO)) out++;
+      const S2 = T[s]; let best = -1, bd = R * R;
+      for (let k = Math.max(0, c - 3); k <= Math.min(S2.length - 1, c + 12); k++) { const dd = d2(p, S2[k]); if (dd <= bd) { bd = dd; best = k; } }
+      if (best >= 0) c = Math.max(c, best); else stLost++; }
+    lost += stLost;
+    if ((c - c0) * 3 < len * .5 || stLost > st.length * .3) return { ok: false, why: wasFin ? "extra" : "dir" };
+  }
+  if (!tot) return { ok: false, why: "" };
+  if (out > tot * (free ? .15 : .08)) return { ok: false, why: "out" };
+  if (s < T.length - 1 || !fin(s)) return { ok: false, why: "more", step: s + (fin(s) && s + 1 < T.length ? 2 : 1), n: T.length };
+  return { ok: true };
 }
 function spurEl(spec, ex) {
-  const SPW = spurW(spec.d);
+  const SPW = spurW(spec.d), free = spec.mode === "free", T = spurStrokes(spec.d);
   const inter = !ex, done = () => S.fld[spec.key] === "1";
-  const box = h("div", { class: "vis spur" + (inter ? " need" : "") }); box.dataset.todo = spec.mode === "free" ? "Schreibe noch die Ziffer." : "Spure noch die Ziffer nach.";
-  const cv = h("canvas", { class: "spc", style: `width:${SPW}px`, width: SPW, height: SPH, role: "img", "aria-label": `${spec.mode === "free" ? "Schreibe" : "Spure nach"}: Ziffer ${spec.d}` });
+  const box = h("div", { class: "vis spur" + (inter ? " need" : "") }); box.dataset.todo = free ? "Schreibe noch die Ziffer." : "Spure noch die Ziffer nach.";
+  const cv = h("canvas", { class: "spc", style: `width:${SPW}px`, width: SPW, height: SPH, role: "img", "aria-label": `${free ? "Schreibe" : "Spure nach"}: ${spec.d.length > 1 ? "Zahl" : "Ziffer"} ${spec.d}` });
   const info = h("div", { class: "fhint" }); let strokes = [], cur = null;
   const g = cv.getContext("2d");
-  const draw = () => { g.clearRect(0, 0, SPW, SPH);
+  const line = (st, w, col, dash) => { g.beginPath(); st.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.lineWidth = w; g.strokeStyle = col; g.setLineDash(dash || []); g.stroke(); g.setLineDash([]); };
+  const draw = () => { g.clearRect(0, 0, SPW, SPH); g.lineCap = g.lineJoin = "round";
     g.strokeStyle = "#e3e0ee"; g.lineWidth = 1; g.beginPath(); g.moveTo(0, 30); g.lineTo(SPW, 30); g.moveTo(0, SPH - 20); g.lineTo(SPW, SPH - 20); g.stroke();
-    g.font = `bold 124px Andika, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle";
-    if (ex || done()) { g.fillStyle = ex ? "#555" : "#2e7d32"; g.fillText(spec.d, SPW / 2, SPH / 2 + 6); }
-    else if (spec.mode === "trace") { g.setLineDash([5, 5]); g.strokeStyle = "#9a93b8"; g.lineWidth = 2; g.strokeText(spec.d, SPW / 2, SPH / 2 + 6); g.setLineDash([]); }
-    else { g.fillStyle = "rgba(120,110,160,.10)"; g.fillText(spec.d, SPW / 2, SPH / 2 + 6); }
-    g.strokeStyle = "#6a4fb0"; g.lineWidth = 9; g.lineCap = g.lineJoin = "round";
-    strokes.forEach(st => { g.beginPath(); st.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); if (st.length === 1) g.lineTo(st[0][0] + .1, st[0][1]); g.stroke(); }); };
+    if (ex || done()) T.forEach(st => line(st, 9, ex ? "#555" : "#2e7d32"));
+    else if (!free) { T.forEach(st => line(st, 20, "#f1eef9")); T.forEach(st => line(st, 2.5, "#9a93b8", [6, 5]));
+      T.forEach((st, j) => { const a = st[Math.min(7, st.length - 1)], b = st[Math.min(10, st.length - 1)], an = Math.atan2(b[1] - a[1], b[0] - a[0]);
+        g.fillStyle = "#e07a00"; g.save(); g.translate(b[0], b[1]); g.rotate(an); g.beginPath(); g.moveTo(5, 0); g.lineTo(-4, -5); g.lineTo(-4, 5); g.closePath(); g.fill(); g.restore();
+        const o = T.slice(0, j).some(q => Math.hypot(q[0][0] - st[0][0], q[0][1] - st[0][1]) < 12) ? st[Math.min(5, st.length - 1)] : st[0];
+        g.fillStyle = "#2e9d4a"; g.beginPath(); g.arc(o[0], o[1], 7, 0, 7); g.fill();
+        if (T.length > 1) { g.fillStyle = "#fff"; g.font = "bold 10px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(j + 1, o[0], o[1] + .5); } }); }
+    else T.forEach(st => line(st, 14, "rgba(120,110,160,.10)"));
+    g.lineCap = g.lineJoin = "round";
+    strokes.forEach(st => { g.beginPath(); st.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); if (st.length === 1) g.lineTo(st[0][0] + .1, st[0][1]); g.lineWidth = 9; g.strokeStyle = "#6a4fb0"; g.stroke(); }); };
   const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * SPW / r.width, (e.clientY - r.top) * SPH / r.height]; };
-  const check = () => { const pts = []; strokes.forEach(st => st.forEach((p, i) => { if (i) { const q = st[i - 1], n = Math.ceil(Math.hypot(p[0] - q[0], p[1] - q[1]) / 3); for (let k = 1; k <= n; k++) pts.push([q[0] + (p[0] - q[0]) * k / n, q[1] + (p[1] - q[1]) * k / n]); } else pts.push(p); }));
-    const { cov, out } = spurScore(spec.d, pts), lim = spec.mode === "free" ? [.6, .35] : [.7, .25], ok = cov >= lim[0] && out <= lim[1];
+  const MSG = { start: free ? "Beginne oben am Anfang der Ziffer. Mit ↺ neu beginnen." : "Beginne am grünen Punkt. Mit ↺ neu beginnen.",
+    dir: "Achte auf die Schreibrichtung. Mit ↺ neu beginnen.", out: "Bleib genau auf der Linie. Mit ↺ neu beginnen.",
+    extra: "Die Ziffer ist schon fertig – da gehört kein Strich mehr hin. Mit ↺ neu beginnen." };
+  const check = () => { const r = spurCheck(spec.d, strokes, free), ok = r.ok;
     if (ok) { S.fld[spec.key] = "1"; strokes = []; } else S.fld[spec.key] = "";
-    info.textContent = ok ? "" : out > lim[1] && pts.length > 20 ? "Bleib auf der Ziffer. Mit ↺ neu beginnen." : cov > .2 ? "Weiter so – fahre die ganze Ziffer nach." : "";
+    info.textContent = ok ? "" : r.why === "more" ? (r.n > 1 && r.step > 1 && !free ? `Jetzt der ${r.step}. Strich am Punkt ${r.step}.` : "Weiter so – fahre die ganze Ziffer nach.") : MSG[r.why] || "";
     setFok(spec, ok); box.classList.toggle("ok", ok); save(); refresh(box); draw(); };
   if (inter) {
     cv.addEventListener("pointerdown", e => { if (done()) return; e.preventDefault(); cv.setPointerCapture(e.pointerId); cur = [pos(e)]; strokes.push(cur); draw(); });
-    cv.addEventListener("pointermove", e => { if (!cur) return; cur.push(pos(e)); draw(); });
+    cv.addEventListener("pointermove", e => { if (!cur) return; (e.getCoalescedEvents ? e.getCoalescedEvents() : [e]).forEach(ev => cur.push(pos(ev))); draw(); });
     const up = () => { if (!cur) return; cur = null; check(); };
     cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
   }
   const clr = inter ? h("button", { class: "spclr", type: "button", "aria-label": "Neu beginnen" }, "↺") : null;
   if (clr) clr.addEventListener("click", () => { strokes = []; S.fld[spec.key] = ""; setFok(spec, false); box.classList.remove("ok"); info.textContent = ""; save(); refresh(box); draw(); });
   if (inter) { setFok(spec, done()); box.classList.toggle("ok", done()); }
-  draw(); if (document.fonts) document.fonts.ready.then(draw);
+  draw();
   box.append(h("div", { class: "spw" }, cv, clr), info); return box;
 }
 /* Klasse 1: „Kreise immer n ein“ – Dinge antippen, je n bilden eine farbige Gruppe */
@@ -2901,6 +3023,7 @@ function itemEl(it, tk) {
     it._lines.slice(k).forEach(ln => box.append(lineEl(ln, it.ex, it.small))); }
   else if (it.tab) { let k = 0; const C = it.tab[0].length; box.append(h("div", { class: "rtab" + (C > 7 ? " big" : ""), style: `grid-template-columns:repeat(${C}, minmax(0, 1fr));max-width:${C * 46}px` }, it.tab.flatMap((r, ri) => r.map((_, ci) => { const p = it._lines[k++][0]; return h("span", { class: "rt" + (ri === 0 || ci === 0 ? " hd" : "") + (p.ans === undefined ? " gv" : "") }, p.ans !== undefined ? blankInput(p, it.ex) : p.t); }))));
     it._lines.slice(k).forEach(ln => box.append(lineEl(ln, it.ex, it.small))); }
+  else if (it._zws) box.append(zwsEl(it));
   else it._lines.slice(it._zsN || 0, n).forEach(ln => box.append(lineEl(ln, it.ex, it.small)));
   if (it.ze) box.append(zeEl(it, it.ex));
   if (it.rs && !it.after) box.append(rsEl(it, it.ex));

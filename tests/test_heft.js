@@ -32,15 +32,19 @@ const scormMock = () => {
 /** Löst die aktuelle Seite vollständig: Lücken, Auswahl, Material, Selbsteinschätzung */
 async function solvePage(page, smile = 0) {
   const pno = await page.evaluate(() => CUR + 1);
-  const keys = await page.$$eval("#main input.bl:not([readonly]):not([type=hidden])", els => els.map(e => e.dataset.k));
-  for (const k of keys) {
+  // gesperrte Felder (Zwischenschritte) werden erst nach den Schritten davor frei: in Runden füllen
+  const seen = new Set();
+  for (let round = 0; round < 12; round++) {
+  const keys = (await page.$$eval("#main input.bl:not([readonly]):not([type=hidden]):not(:disabled)", els => els.map(e => e.dataset.k))).filter(k => !seen.has(k));
+  if (!keys.length) break;
+  for (const k of keys) { seen.add(k);
     let ans = await page.evaluate(k => (ALLB.find(b => b.key === k) || {}).ans, k);
     if (ans == null) continue;
     if (/^~any/.test(ans)) { const [g, l] = ans.split("="); const used = await page.$$eval("#main input.bl", (els, g) => els.filter(e => e.dataset.grp === g).map(e => e.value.trim()), g); ans = l.split("/").find(x => !used.includes(x)); }
     else if (ans[0] === "~") { const m = ans.match(/~(gt|lt|in)(\d+)(?:_(\d+))?/); ans = String(m[1] === "lt" ? +m[2] - 1 : +m[2] + 1); }
     const loc = page.locator(`#main input.bl[data-k="${k}"]`);
     await loc.fill(""); await loc.type(ans); await loc.press("Enter");
-  }
+  } }
   for (const c of await page.locator("#main .task .cmp:not(.ex)").all()) {
     const ans = await c.evaluate(e => ALLB.find(b => b.key === e.querySelector("input").dataset.k).ans);
     await c.locator(".cc", { hasText: ans }).click();
@@ -109,12 +113,11 @@ async function solvePage(page, smile = 0) {
     if (sp.t === "mal") { const sp2 = await page.evaluate(i => { const s = VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]]; return { tg: s.target, g: s.given, keys: typeof s.color === "object" ? Object.keys(s.color) : ["1"] }; }, i); for (let j = 0; j < sp2.tg.length; j++) { if (typeof sp2.g === "string" ? sp2.g[j] === "1" : j < sp2.g) continue; const c = sp2.keys.indexOf(sp2.tg[j]) + 1; for (let q = 0; q < c; q++) await box.locator(".mlc").nth(j).click(); } }
     if (sp.t === "xs") { const k = await page.evaluate(i => VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]].k, i); for (let j = 0; j < k; j++) await box.locator("button.xsb:not(.x):not(.o)").last().click(); }
     if (sp.t === "krs") { const k = await box.locator("button.krb").count(); for (let j = 0; j < k; j++) await box.locator("button.krb:not(.on)").first().click(); }
-    if (sp.t === "spur") { const m = await page.evaluate(i => spurMask(VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]].d), i);
+    if (sp.t === "spur") { const T = await page.evaluate(i => spurStrokes(VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]].d), i);
       const cv = box.locator("canvas.spc"); await cv.scrollIntoViewIfNeeded(); const sw = await page.evaluate(i => spurW(VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]].d), i), bb = await cv.boundingBox(), sx = bb.width / sw, sy = bb.height / 140;
-      let last = null; for (const [x, y] of m) { const X = bb.x + x * sx, Y = bb.y + y * sy;
-        if (!last || Math.hypot(x - last[0], y - last[1]) > 12) { if (last) await page.mouse.up(); await page.mouse.move(X, Y); await page.mouse.down(); } else await page.mouse.move(X, Y, { steps: 2 });
-        last = [x, y]; }
-      await page.mouse.up(); }
+      for (const st of T) { await page.mouse.move(bb.x + st[0][0] * sx, bb.y + st[0][1] * sy); await page.mouse.down();
+        for (let k = 2; k < st.length; k += 2) await page.mouse.move(bb.x + st[k][0] * sx, bb.y + st[k][1] * sy);
+        await page.mouse.move(bb.x + st[st.length - 1][0] * sx, bb.y + st[st.length - 1][1] * sy); await page.mouse.up(); } }
     if (sp.t === "farbe") { const t = await page.evaluate(i => { const s = VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]]; return s.shapes.map(x => s.palette.indexOf(x[5]) + 1); }, i);
       for (let j = 0; j < t.length; j++) for (let r = 0; r < t[j]; r++) await box.locator("g.fs").nth(j).dispatchEvent("click"); }
     if (sp.t === "geo") { const v = await page.evaluate(i => VSPEC[VKEYS.filter(k => k.startsWith(CUR + "."))[i]].v, i);
@@ -207,7 +210,7 @@ module.exports = { TESTHOOKS };
   ok(tot.ok === tot.total, `Gesamt ${tot.ok}/${tot.total}`);
 
   console.log("2) Fehleingaben werden protokolliert");
-  const k = await page.evaluate(() => { const b = ALLB.find(b => /^\d+$/.test(b.ans) && !b.key.includes(".f") && !b.key.endsWith(".c")); if (!b) return null; renderPage(+b.key.split(".")[0]); return b.key; });
+  const k = await page.evaluate(() => { for (const b of ALLB) { if (!/^\d+$/.test(b.ans) || b.key.includes(".f") || b.key.endsWith(".c")) continue; renderPage(+b.key.split(".")[0]); const el = document.querySelector(`#main input.bl[data-k="${b.key}"]`); if (el && !el.disabled && !el.readOnly) return b.key; } return null; });
   if (k) {
   const inp = page.locator(`#main input.bl[data-k="${k}"]`);
   const right = await inp.evaluate(e => ALLB.find(b => b.key === e.dataset.k).ans);

@@ -11,12 +11,12 @@ const HEFT = {
     ["Grundsätze", "Das Heft richtet sich an Kinder, die beim Schreiben der Ziffern und beim Zuordnen von Menge und Zahl mehr Zeit brauchen. Jede Ziffer bekommt eine eigene Seite: erst in die Luft und auf den Tisch schreiben, dann nachspuren, dann selbst schreiben."],
     ["Aufbau", "Ziffernschreibkurs 1, 2, 3 → Menge und Zahl bis 3 → Ziffernschreibkurs 4, 5 → Menge und Zahl bis 5 → Ziffernfolgen, Wimpelketten, Vorgänger und Nachfolger."],
     ["Typische Hürden", "Ziffern werden gespiegelt oder von unten geschrieben: Startpunkt oben zeigen, die Bewegung groß in der Luft vormachen. · Beim Zählen werden Dinge doppelt gezählt: jedes Ding antippen. · Die Zahl wird gelesen, aber falsch viele Plättchen gemalt: Plättchen beim Malen laut mitzählen."],
-    ["Interaktive Umsetzung", "Nachspuren: Das Kind fährt die gestrichelte Ziffer mit dem Finger (oder der Maus) nach; „Schreibe“ zeigt nur eine ganz blasse Hilfe. Gezählt wird, wenn der Strich die Ziffer gut abdeckt und wenig daneben liegt. Die Schreibrichtung wird nicht geprüft – bitte beim Schreiben zuschauen. „Kreise immer … ein“: Dinge nacheinander antippen, je Gruppe eine Farbe. Plättchen malen: im Zehnerstreifen antippen."],
+    ["Interaktive Umsetzung", "Die Ziffern sind in Schulschrift hinterlegt (4 oben offen, 1 ohne Fußstrich, 7 ohne Querstrich). Nachspuren: Das Kind fährt die gestrichelte Ziffer mit dem Finger (oder der Maus) nach; grüne Punkte zeigen den Startpunkt (bei zwei Strichen nummeriert), orange Pfeile die Richtung. „Schreibe“ zeigt nur eine ganz blasse Hilfe. Gezählt wird nur, wenn am richtigen Punkt begonnen, in der richtigen Richtung und Reihenfolge geschrieben, die ganze Ziffer abgefahren und kaum etwas daneben gemalt wurde. Sonst erscheint ein Hinweis, mit ↺ beginnt das Kind neu. „Kreise immer … ein“: Dinge nacheinander antippen, je Gruppe eine Farbe. Plättchen malen: im Zehnerstreifen antippen."],
   ],
 };
 const SP3 = d => ({ multi: [{ spur: SPUR(d) }, { spur: SPUR(d) }, { spur: SPUR(d) }], lab: `Ziffer ${d} nachspuren` });
 const SW3 = d => ({ multi: [{ spur: SPUR(d, true) }, { spur: SPUR(d, true) }, { spur: SPUR(d, true) }], lab: `Ziffer ${d} schreiben` });
-const ZK = (d, it, n) => ({ html: `<div class="k1zk"><b>${d}</b>${EMO(it, n, n, { row: true, sm: true })}${DIE(n, { size: 46 })}${HANDS(n, 40)}</div>` });
+const ZK = (d, it, n) => ({ html: `<div class="k1zk"><b>${ZIF(d, 64)}</b>${EMO(it, n, n, { row: true, sm: true })}${DIE(n, { size: 46 })}${HANDS(n, 40)}</div>` });
 const WV = (it, n, seed) => ({ html: EMO(it, n, seed, { sm: true }), e: [`[${n}]`], lab: `${n} mal ${it}` });
 const WVH = (html, n, lab) => ({ html, e: [`[${n}]`], lab });
 const MP = n => ({ html: `<div class="k1num">${n}</div>`, f: FADD(0, n, 1), lab: `${n} Plättchen malen` });
