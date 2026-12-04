@@ -1524,6 +1524,7 @@ function save() {
   clearTimeout(saveT);
   saveT = setTimeout(() => {
     S.updated = new Date().toISOString();
+    if (LV.on) { lvSave(); return; }
     const ok = store.set(stateKey(S.uid || S.name), JSON.stringify(S));
     $("#saveInfo").textContent = SCORM.on ? "✓ in Moodle gespeichert" : (LS && ok ? "✓ gespeichert" : "⚠ nur vorläufig gespeichert");
     scormSave(false);
@@ -3392,6 +3393,7 @@ function renderPage(pi) {
   if (pg.foot) card.append(h("div", { class: "foot" }, "Für Erwachsene: ", pg.foot));
   if (pg.test) card.append(h("div", { style: "margin-top:20px" }, h("button", { class: "big pri", onclick: sendResults }, "📤 Heft abgeben")));
   main.append(card);
+  if (LV.ro) card.querySelectorAll(".task, .more").forEach(t => { t.inert = true; t.classList.add("lvro"); });
   $("#hTitle").textContent = `${HNAME} · ${pi + 1}/${PAGES.length} · ${pg.t}`;
   $("#bPrev").disabled = pi === 0; $("#bNext").textContent = pi === PAGES.length - 1 ? "Übersicht ▶" : "weiter ▶";
   $("#navb").classList.remove("hidden"); $("#toolBtn").classList.remove("hidden");
@@ -3566,6 +3568,13 @@ async function ltiSend(manual) {
 let autoT = null;
 function ltiAutoSend() { if (!LTI_ON) return; clearTimeout(autoT); autoT = setTimeout(() => ltiSend(false), 20000); }
 async function sendResults() {
+  if (LV.on) {
+    if (!LV.store) { modal(h("div", {}, h("h2", {}, LV.ro ? "Nur Ansicht" : "Vorschau"), h("p", {}, LV.ro ? "Das ist die Arbeit des Kindes. In dieser Ansicht wird nichts verändert." : "In der Vorschau wird nichts gespeichert und nichts abgegeben."), h("button", { class: "big pri", onclick: closeModal }, "OK"))); return; }
+    S.done = true; LV.dirty = true; if (!LV.busy) { clearTimeout(LV.t); setTimeout(lvSend, Math.max(0, LV.last + 2100 - Date.now())); }
+    const t = totals();
+    modal(h("div", {}, h("h2", {}, "Abgegeben! ⭐"), h("p", {}, `Deine Ergebnisse sind in LearningView gespeichert (${Math.round(100 * t.ok / t.total)} %). Du kannst trotzdem weiterarbeiten.`), h("button", { class: "big pri", onclick: closeModal }, "Weiter")));
+    return;
+  }
   if (SCORM.on) {
     S.done = true; save(); scormSave(true);
     const t = totals();
@@ -3638,7 +3647,7 @@ function teacher() {
       h("button", { class: "big", onclick: exportCSV }, "Auswertung als CSV"),
       h("label", { class: "big", style: "display:inline-flex;align-items:center;gap:6px" }, "Daten importieren ", fileIn),
       LTI_ON ? h("button", { class: "big", onclick: async () => { const x = await ltiSend(true); alert(x.ok ? "Gesendet." : "Fehler: " + x.err); } }, "Jetzt an Plattform senden") : null,
-      h("button", { class: "big", onclick: () => { if (confirm(`Alle Daten von ${S.name} auf diesem Gerät löschen? Das kann nicht rückgängig gemacht werden.`)) { store.del(stateKey(S.uid || S.name)); store.set(PKEY, JSON.stringify(profiles().filter(p => p.id !== (S.uid || S.name)))); closeModal(); startScreen(); } } }, "Daten dieses Kindes löschen"),
+      h("button", { class: "big", onclick: () => { if (confirm(`Alle Daten von ${S.name} auf diesem Gerät löschen? Das kann nicht rückgängig gemacht werden.`)) { store.del(stateKey(S.uid || S.name)); store.set(PKEY, JSON.stringify(profiles().filter(p => p.id !== (S.uid || S.name)))); closeModal(); if (LV.on) { S = newState(S.name, S.uid); save(); renderPage(0); } else startScreen(); } } }, "Daten dieses Kindes löschen"),
       h("button", { class: "big", onclick: closeModal }, "Schließen"))));
 }
 
@@ -4148,6 +4157,61 @@ function toolNetz(b) {
 }
 const TOOLFN = { zf: toolZF, ze: toolZE, hze: toolHZE, stt: toolSTT, ht: b => toolHT(b, false), tb: b => toolHT(b, true), rr: toolRR, pf: toolPF, teil: toolTeil, zk: toolZK, geld: toolGeld, waage: toolWaage, uhr: toolUhr, lin: toolLin, geo: toolGeo, karo: toolKaro, wb: toolWB, koe: toolKoe, wurf: toolWurf, netz: toolNetz };
 
+/* ---------------------------------------------------------- LearningView (Embed-API, https://learningview.org/embed-api.php)
+   Läuft das Heft als hochgeladene HTML-Datei in einer LearningView-Aufgabe, spricht es per postMessage
+   mit LearningView: Arbeitsstand laden/speichern (getAnswerData/saveAnswerData, höchstens 1 MiB,
+   nie überlappend, Abstand mindestens 2 s) und Punktzahl melden (result.score raw/max).
+   Modi: student = Kind arbeitet (laden + speichern) · studentReview = Lehrkraft sieht ein Kind (nur lesen)
+   · class/preview/settings = Vorschau ohne Laden und Speichern.                                        */
+const LV = { on: false, mode: "", ro: false, store: false, origin: "https://learningview.org", busy: false, dirty: false, last: 0, t: null, guard: null, wait: {} };
+function lvPost(msg) { try { window.parent.postMessage(msg, LV.origin); } catch (e) { } }
+function lvAsk(type, reply, ms) { // Anfrage senden, auf Antwort vom Typ reply warten (null bei Zeitüberschreitung)
+  return new Promise(res => { const tm = setTimeout(() => { delete LV.wait[reply]; res(null); }, ms); LV.wait[reply] = d => { clearTimeout(tm); delete LV.wait[reply]; res(d); }; lvPost({ type }); });
+}
+window.addEventListener("message", e => {
+  if (e.source !== window.parent || e.origin !== LV.origin) return;
+  const d = e.data;
+  if (d === "SAVED") { LV.busy = false; clearTimeout(LV.guard); LV.last = Date.now(); if ($("#saveInfo")) $("#saveInfo").textContent = "✓ in LearningView gespeichert"; if (LV.dirty) lvSchedule(); return; }
+  if (!d || typeof d !== "object") return;
+  const type = d.type || d.action;
+  if (type === "saveAnswerDataError") { LV.busy = false; clearTimeout(LV.guard); if ($("#saveInfo")) $("#saveInfo").textContent = d.error === "ANSWER_DATA_TOO_LARGE" ? "⚠ zu groß zum Speichern" : "⚠ Speichern fehlgeschlagen"; LV.last = Date.now(); if (d.error !== "ANSWER_DATA_TOO_LARGE") { LV.dirty = true; lvSchedule(); } return; }
+  if (LV.wait[type]) LV.wait[type](d);
+});
+function lvData() { // vollständiger Zustand; nur falls zu groß: kompakte Form wie bei Moodle
+  let txt = JSON.stringify({ fmt: "mathe-heft", version: 1, heft: HEFT_ID, ver: VERSION, s: S });
+  if (new TextEncoder().encode(txt).length > 1000000) txt = JSON.stringify({ fmt: "mathe-heft", version: 1, heft: HEFT_ID, ver: VERSION, c: encodeState() });
+  return txt;
+}
+function lvScore() { const t = totals(); lvPost({ result: { score: { raw: t.ok, max: t.total, scaled: t.total ? t.ok / t.total : 0 }, completion: !!S.done } }); }
+function lvSend() {
+  if (!LV.store || LV.busy || !S) return;
+  LV.dirty = false; LV.busy = true; LV.last = Date.now();
+  lvPost({ type: "saveAnswerData", data: lvData() }); lvScore();
+  clearTimeout(LV.guard); LV.guard = setTimeout(() => { LV.busy = false; if (LV.dirty) lvSchedule(); }, 15000); // keine Antwort: später erneut
+}
+function lvSchedule() { if (!LV.store) return; LV.dirty = true; if (LV.busy) return; clearTimeout(LV.t); LV.t = setTimeout(lvSend, Math.max(0, LV.last + 2100 - Date.now())); }
+function lvSave() { if (LV.store) lvSchedule(); }
+function lvFlush() { if (LV.store && LV.dirty && !LV.busy) { clearTimeout(LV.t); lvSend(); } else if (LV.store && S) lvScore(); }
+async function lvInit() {
+  let inLV = false; try { inLV = window.parent !== window; } catch (e) { inLV = true; }
+  if (!inLV) return false;
+  let mode = window.learningView && window.learningView.mode;
+  if (!mode) { const c = await lvAsk("getEmbedContext", "sendEmbedContext", 900); if (!c) return false; mode = c.mode || "student"; } // ältere Versionen: Kontext erfragen
+  LV.on = true; LV.mode = mode; LV.ro = mode === "studentReview"; LV.store = mode === "student";
+  S = newState(mode === "student" ? "Kind" : mode === "studentReview" ? "Ansicht" : "Vorschau", "lv:" + mode);
+  if (mode === "student" || mode === "studentReview") {
+    const r = await lvAsk("getAnswerData", "sendAnswerData", 8000);
+    if (r && r.data) { try { const o = JSON.parse(r.data);
+      if (o && o.heft === HEFT_ID && o.s) S = Object.assign(newState(S.name, S.uid), o.s, { uid: S.uid });
+      else if (o && o.heft === HEFT_ID && o.c) decodeState(o.c, S); } catch (e) { } }
+    if (mode === "studentReview") { const st = await lvAsk("getSelectedStudent", "sendSelectedStudent", 2500); if (st && st.data && st.data.name) S.name = [st.data.name, st.data.surname].filter(Boolean).join(" "); }
+  }
+  $("#ltiBadge").textContent = LV.store ? "mit LearningView verbunden" : LV.ro ? "Ansicht der Lehrkraft (nur lesen)" : "Vorschau – wird nicht gespeichert";
+  $("#ltiBadge").classList.remove("hidden");
+  if (!LV.store) $("#saveInfo").textContent = "";
+  return true;
+}
+
 /* ---------------------------------------------------------- Start, Profile */
 function addProfile(st) { const id = st.uid || st.name; const ps = profiles().filter(p => p.id !== id); ps.unshift({ id, name: st.name }); store.set(PKEY, JSON.stringify(ps)); }
 function begin(name, uid) {
@@ -4181,13 +4245,14 @@ $("#bTeacher").onclick = () => { if (!S) return; if (confirm("Dieser Bereich ist
 $("#bSend").onclick = () => S && sendResults();
 $("#toolBtn").onclick = openTool;
 setInterval(() => { if (S && document.visibilityState === "visible" && $("#modal").classList.contains("hidden")) { S.time[CUR] = (S.time[CUR] || 0) + 10; save(); } }, 10000);
-function persistNow() { if (S) { S.updated = new Date().toISOString(); store.set(stateKey(S.uid || S.name), JSON.stringify(S)); scormSave(true); } }
+function persistNow() { if (LV.on) { lvFlush(); return; } if (S) { S.updated = new Date().toISOString(); store.set(stateKey(S.uid || S.name), JSON.stringify(S)); scormSave(true); } }
 window.addEventListener("beforeunload", () => { persistNow(); scormFinish(); });
 window.addEventListener("pagehide", () => { persistNow(); });
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") persistNow(); });
 
 /* ---------------------------------------------------------- Start (SCORM, LTI oder offline) */
 (async function init() {
+  if (!SCORM.api && await lvInit()) { renderPage(S.page || 0); return; }
   if (scormInit()) {
     $("#ltiBadge").textContent = "mit Moodle verbunden"; $("#ltiBadge").classList.remove("hidden");
     renderPage(S.page || 0); return;

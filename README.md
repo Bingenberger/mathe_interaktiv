@@ -15,6 +15,7 @@ Interaktive Mathe-Hefte für Klasse 1 bis 4: 44 Förderhefte Klasse 1 (1 F–44 
 - **Fuchshefte**: freie Begründungsfelder mit aufdeckbarer Fuchs-Erklärung (werden nicht bewertet, nur auf dem Gerät gespeichert).
 - **Speicherung nur im Browser** (`localStorage`), mehrere Kinderprofile pro Gerät, Export als CSV.
 - **SCORM 1.2** (`dist/*_scorm.zip`) zum Hochladen in Moodle als „Lernpaket“; außerdem LTI-Rückmeldung.
+- **LearningView**: Die HTML-Datei (`dist/*_interaktiv.html`) direkt als eingebettete Datei in eine LearningView-Aufgabe hochladen. Das Heft erkennt LearningView ([Embed-API](https://learningview.org/embed-api.php)) und braucht dann keine Namenseingabe. Es speichert den Arbeitsstand in LearningView (höchstens alle 2 s, nie überlappend) und meldet die Punktzahl (richtige Lücken von allen) für die Aufgabenkachel. Sieht die Lehrkraft ein Kind an (`studentReview`), öffnet sich das Heft mit dessen Eingaben, aber gesperrt. In Vorschau, Kursansicht und Einstellungen wird nichts geladen oder gespeichert.
 - **Lehrkraft-Bereich** in jedem Heft mit Hinweisen und Lösungen.
 
 ## Aufbau
@@ -24,7 +25,7 @@ Interaktive Mathe-Hefte für Klasse 1 bis 4: 44 Förderhefte Klasse 1 (1 F–44 
 | `index.html` | Übersichtsseite (wird erzeugt) |
 | `dist/` | fertige Hefte: `<id>_interaktiv.html` und `<id>_scorm.zip` (`k1heftNNf`, `heftNNf`, `k3heftNNf`, `k4heftNNf`, `fu1heftNN` … `fu4heftNN`) |
 | `heft1f_interaktiv.html` | Pilotheft 1 F |
-| `src/engine.html` | gemeinsame Engine (Layout, Material, Speicherung, SCORM/LTI) |
+| `src/engine.html` | gemeinsame Engine (Layout, Material, Speicherung, SCORM/LTI/LearningView) |
 | `src/hefte/*.js` | Inhalt je Heft (`HEFT`, `PAGES`, `MORE`): `k1_heftNNf` (K1), `heftNNf` (K2), `k3_heftNNf` (K3), `k4_heftNNf` (K4), `fu1_heftNN` … `fu4_heftNN` (Fuchshefte, `HEFT.fuchs`) |
 | `src/assets/` | Schrift, CSS, Eule, Fuchs (`fox.svg`, `fuchs.css`) |
 | `build.py`, `build_index.py` | Build der Hefte und der Übersichtsseite |

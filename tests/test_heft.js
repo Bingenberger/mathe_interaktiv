@@ -12,10 +12,30 @@ const quiet = !!process.env.QUIET;
 const ok = (cond, msg) => { if (!cond || !quiet) console.log((cond ? "  ✔ " : "  ✘ ") + msg); if (!cond) fails++; };
 
 /* SCORM-1.2-Attrappe: speichert in localStorage („__lms“), damit ein Neuladen wie ein neuer Moodle-Start wirkt */
+/* LearningView-Attrappe: Gastseite unter https://learningview.org, das Heft läuft im iframe.
+   Prüft die Regeln der Embed-API: data ist ein String, Speichern nie überlappend, Abstand ≥ 2 s, nur im Modus student. */
+const LVHOST = `<!DOCTYPE html><html><body><script>
+window.__lvMode = new URLSearchParams(location.search).get("mode") || "student";
+const K = "__lvData", O = "https://learningview.org"; window.__lv = { saves: 0, bad: [], score: null, asks: [], lastSave: 0, open: false };
+addEventListener("message", e => { const f = document.querySelector("iframe"); if (!f || e.source !== f.contentWindow) return; const d = e.data, L = window.__lv;
+  if (d && d.result) { L.score = d.result.score; return; }
+  const type = (d && (d.type || d.action)) || d; L.asks.push(type);
+  if (type === "getAnswerData") f.contentWindow.postMessage({ type: "sendAnswerData", data: (window.name.startsWith(K) ? window.name.slice(K.length) : "") }, O);
+  else if (type === "saveAnswerData") {
+    if (typeof d.data !== "string") L.bad.push("data kein String"); if (L.open) L.bad.push("Speichern überlappt");
+    if (L.lastSave && Date.now() - L.lastSave < 1900) L.bad.push("Abstand " + (Date.now() - L.lastSave) + " ms");
+    if (window.__lvMode !== "student") L.bad.push("Speichern im Modus " + window.__lvMode);
+    if (new TextEncoder().encode(d.data).length > 1048576) L.bad.push("zu groß");
+    L.open = true; L.lastSave = Date.now(); L.saves++; window.name = K + d.data;
+    setTimeout(() => { L.open = false; f.contentWindow.postMessage("SAVED", O); }, 150); }
+  else if (type === "getSelectedStudent") f.contentWindow.postMessage({ type: "sendSelectedStudent", data: { studentId: "7", name: "Mia", surname: "M." } }, O);
+});
+<\/script><iframe src="/heft.html" style="width:1050px;height:850px;border:0"></iframe></body></html>`;
 const scormMock = () => {
-  const K = "__lms", d = JSON.parse(localStorage.getItem(K) || "{}");
+  // window.name übersteht ein Neuladen sofort (localStorage wird von Chromium unter Last evtl. erst später festgeschrieben)
+  const K = "__lms", d = JSON.parse((window.name.startsWith("__lms:") ? window.name.slice(6) : "") || localStorage.getItem(K) || "{}");
   const data = Object.assign({ "cmi.core.student_name": "Muster, Mia", "cmi.core.student_id": "42", "cmi.core.lesson_status": "not attempted", "cmi.interactions._count": "0" }, d);
-  const persist = () => localStorage.setItem(K, JSON.stringify(data));
+  const persist = () => { const j = JSON.stringify(data); localStorage.setItem(K, j); window.name = "__lms:" + j; };
   window.__lmsLog = [];
   window.API = {
     LMSInitialize: () => "true", LMSFinish: () => { persist(); return "true"; }, LMSCommit: () => { persist(); return "true"; },
@@ -275,7 +295,8 @@ module.exports = { TESTHOOKS };
   await p2.reload();
   const sAfter = await snap();
   const diff = []; { const A = JSON.parse(sBefore), B = JSON.parse(sAfter); for (const g in A) for (const k of new Set([...Object.keys(A[g]), ...Object.keys(B[g])])) if (JSON.stringify(A[g][k]) !== JSON.stringify(B[g][k])) diff.push(`${g}.${k}: ${JSON.stringify(A[g][k])} → ${JSON.stringify(B[g][k])}`); }
-  ok(diff.length === 0, `aus Moodle vollständig wiederhergestellt (Eingaben, Material, Selbsteinschätzung) ${diff.slice(0, 6).join(" | ")}`);
+  const dbg = diff.length ? await p2.evaluate(() => ({ scorm: SCORM.on, api: !!SCORM.api, lv: LV.on, name: S && S.name, uid: S && S.uid, sd: (SCORM.api && SCORM.api.LMSGetValue("cmi.suspend_data") || "").length, page: S && S.page, badge: document.querySelector("#ltiBadge").textContent, main: document.querySelector("#main").textContent.slice(0, 60) })) : null;
+  ok(diff.length === 0, `aus Moodle vollständig wiederhergestellt (Eingaben, Material, Selbsteinschätzung) ${diff.slice(0, 3).join(" | ")} ${dbg ? JSON.stringify(dbg) : ""}`);
   ok(await p2.evaluate(() => S.name) === "Mia", "Name aus Moodle übernommen");
 
   console.log("6) Schmales Gerät");
@@ -289,6 +310,47 @@ module.exports = { TESTHOOKS };
     if (over > 2) wide.push(`S${p + 1}:${over}px ` + await p3.evaluate(() => { const w = innerWidth; const el = [...document.querySelectorAll("#main *")].find(e => e.getBoundingClientRect().right > w + 2 && !e.closest(".tabs")); return el ? el.className || el.tagName : "?"; }));
   }
   ok(wide.length === 0, `kein seitliches Scrollen ${wide.join(" ")}`);
+
+  console.log("7) LearningView (Attrappe)");
+  {
+  const heftHtml = require("fs").readFileSync(file);
+  const ctx4 = await browser.newContext({ viewport: { width: 1100, height: 900 } });
+  await ctx4.addInitScript(() => { if (window.top !== window) window.learningView = { mode: window.top.__lvMode || "student", appTemplate: "" }; });
+  await ctx4.route("https://learningview.org/**", r => new URL(r.request().url()).pathname === "/heft.html" ? r.fulfill({ contentType: "text/html; charset=utf-8", body: heftHtml }) : r.fulfill({ contentType: "text/html; charset=utf-8", body: LVHOST }));
+  const p4 = await ctx4.newPage(); p4.on("pageerror", e => errors.push("LearningView: " + e)); p4.on("dialog", d => d.accept());
+  const open = async mode => { await p4.goto("https://learningview.org/aufgabe?mode=" + mode);
+    await p4.waitForFunction(() => { const f = document.querySelector("iframe"); try { return !!f.contentWindow.document.querySelector("#main .card h1.pt"); } catch (e) { return false; } });
+    return p4.frames().find(f => f.url().endsWith("/heft.html")); };
+  let fr = await open("student");
+  ok(await fr.locator("#ltiBadge").textContent() === "mit LearningView verbunden", "erkennt LearningView (Kind), keine Namenseingabe");
+  for (let p = 0; p < Math.min(2, nPages); p++) { await fr.evaluate(p => renderPage(p), p);
+    for (let round = 0; round < 12; round++) { const ks = await fr.$$eval("#main input.bl:not([readonly]):not(:disabled):not(.ok)", els => els.map(e => e.dataset.k)); let n = 0;
+      for (const k of ks) { const a = await fr.evaluate(k => (ALLB.find(b => b.key === k) || {}).ans, k); if (!a || !/^[\d ]+$/.test(a)) continue; const loc = fr.locator(`#main input.bl[data-k="${k}"]`); await loc.fill(""); await loc.type(a); await loc.press("Enter"); n++; }
+      if (!n) break; } }
+  const wrongK = await fr.evaluate(() => { const el = [...document.querySelectorAll("#main input.bl:not([readonly]):not(:disabled):not(.ok)")].find(e => /^\d+$/.test((ALLB.find(b => b.key === e.dataset.k) || {}).ans || "")); return el ? el.dataset.k : null; });
+  if (wrongK) { const loc = fr.locator(`#main input.bl[data-k="${wrongK}"]`); await loc.fill("1234567"); await loc.press("Enter"); }
+  { const want = await fr.evaluate(() => totals().ok); for (let i = 0; i < 40; i++) { await p4.waitForTimeout(500); const l = await p4.evaluate(() => window.__lv); if (l.saves && !l.open && l.score && l.score.raw === want && Date.now() - l.lastSave > 300) break; } }
+  await p4.waitForTimeout(2600); // letzte, evtl. noch ausstehende Speicherung abwarten
+  const L = await p4.evaluate(() => window.__lv), T = await fr.evaluate(() => totals());
+  ok(L.saves > 0 && L.bad.length === 0, `Arbeitsstand an LearningView gesendet (${L.saves}×) ${L.bad.slice(0, 3).join(" | ")}`);
+  ok(L.score && L.score.raw === T.ok && L.score.max === T.total, `Punktzahl gemeldet: ${L.score ? L.score.raw + "/" + L.score.max : "–"} (erwartet ${T.ok}/${T.total})`);
+  const snapF = f => f.evaluate(() => JSON.stringify({ st: S.st, wrong: S.wrong, v: Object.fromEntries(Object.entries(S.v).filter(([k, v]) => v && !k.startsWith("m."))) }));
+  const before = await snapF(fr);
+  fr = await open("student");
+  ok(await snapF(fr) === before, "aus LearningView vollständig wiederhergestellt");
+  const n0 = (await p4.evaluate(() => window.__lv)).saves;
+  fr = await open("studentReview");
+  ok(await fr.locator("#ltiBadge").textContent() === "Ansicht der Lehrkraft (nur lesen)", "Lehrkraft-Ansicht erkannt");
+  ok(await snapF(fr) === before && await fr.evaluate(() => S.name) === "Mia M.", "Lehrkraft sieht die Eingaben des Kindes (Mia M.)");
+  ok(await fr.evaluate(() => [...document.querySelectorAll("#main .task")].every(t => t.inert)), "Lehrkraft-Ansicht ist gesperrt");
+  await fr.evaluate(() => renderPage(Math.min(1, PAGES.length - 1))); await p4.waitForTimeout(2600);
+  const L2 = await p4.evaluate(() => window.__lv);
+  ok(L2.saves === 0 && L2.bad.length === 0, `Lehrkraft-Ansicht speichert nichts ${L2.bad.join(" | ")}`);
+  fr = await open("preview");
+  const L3 = await p4.evaluate(() => window.__lv);
+  ok(await fr.locator("#ltiBadge").textContent() === "Vorschau – wird nicht gespeichert" && !L3.asks.includes("getAnswerData"), "Vorschau lädt und speichert nichts");
+  await ctx4.close();
+  }
 
   ok(errors.length === 0, `keine JavaScript-Fehler ${errors.length ? JSON.stringify(errors.slice(0, 5)) : ""}`);
   await browser.close();
