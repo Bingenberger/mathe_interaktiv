@@ -1,0 +1,36 @@
+{
+  "schlagzeile": "197 Mathe-Hefte für Klasse 1 bis 4",
+  "musik": "ikoliks-children-ukulele-upbeat-positive-pop-rock-622115.mp3",
+  "musikAb": 0,
+  "takt": {
+    "bpm": 100,
+    "erster": 0.58
+  },
+  "clips": [
+    {
+      "video": "mathe-reels",
+      "szene": "r3-uebersicht",
+      "tempo": 1.3,
+      "zeile": "Förderhefte und Fuchshefte"
+    },
+    {
+      "video": "mathe-reels",
+      "szene": "r3-fuchs",
+      "tempo": 1.5,
+      "zeile": "Fuchshefte: begründen und vergleichen"
+    },
+    {
+      "video": "mathe-reels",
+      "szene": "r3-auswertung",
+      "tempo": 1.0,
+      "zeile": "Du siehst, wo ein Kind hängt",
+      "von": 2.8
+    },
+    {
+      "video": "mathe-reels",
+      "szene": "r3-export",
+      "tempo": 1.0,
+      "zeile": "Export als CSV – Daten bleiben auf dem Gerät"
+    }
+  ]
+}

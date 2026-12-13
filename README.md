@@ -44,3 +44,11 @@ python3 build.py heft07f    # nur ein Heft
 ## GitHub Pages
 
 Einstellungen → Pages → „Deploy from a branch“ → Branch `main`, Ordner `/ (root)`.
+
+## Erklärvideo, Reels und Slides
+
+In `docs/video/` liegen Skripte und Texte für ein Erklärvideo für Lehrkräfte (Übersicht, Bedienung,
+Material, Fuchshefte, Auswertung, Wege in die Klasse), drei Instagram-Reels und quadratische Slides:
+Playwright nimmt `index.html` und `dist/` auf, VoiceStudio spricht, Remotion schneidet. Die fertigen
+Dateien entstehen lokal in `docs/video/fertig/` und sind nicht im Repository. Ablauf und Hinweise:
+[`docs/video/README.md`](docs/video/README.md).

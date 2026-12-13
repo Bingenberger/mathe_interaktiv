@@ -1,0 +1,41 @@
+{
+  "schlagzeile": "Rechnen mit sofortiger Rückmeldung",
+  "musik": "ikoliks-children-ukulele-upbeat-positive-pop-rock-622115.mp3",
+  "musikAb": 0,
+  "takt": {
+    "bpm": 100,
+    "erster": 0.58
+  },
+  "clips": [
+    {
+      "video": "mathe-reels",
+      "szene": "r1-tipp",
+      "tempo": 1.1,
+      "zeile": "Die Eule zeigt, wie es geht"
+    },
+    {
+      "video": "mathe-reels",
+      "szene": "r1-luecken",
+      "tempo": 1.3,
+      "zeile": "Fehler? Erst ein Hinweis, dann ein Tipp"
+    },
+    {
+      "video": "mathe-reels",
+      "szene": "r1-richtig",
+      "tempo": 1.2,
+      "zeile": "Richtig wird grün"
+    },
+    {
+      "video": "mathe-reels",
+      "szene": "r1-rahmen",
+      "tempo": 1.3,
+      "zeile": "Lösen direkt am Material"
+    },
+    {
+      "video": "mathe-reels",
+      "szene": "r1-sterne",
+      "tempo": 1.2,
+      "zeile": "Fertige Seiten bekommen einen Stern"
+    }
+  ]
+}

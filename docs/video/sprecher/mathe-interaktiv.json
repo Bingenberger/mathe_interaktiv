@@ -1,0 +1,80 @@
+{
+  "nummer": "",
+  "titel": "Mathe interaktiv",
+  "untertitel": "197 Hefte für Klasse 1 bis 4 – mit Material zum Antippen",
+  "adresse": "bingenberger.github.io/mathe_interaktiv",
+  "weiter": "Viel Spaß beim Rechnen!",
+  "hinweis": "Ohne Anmeldung · läuft offline · speichert nur im Browser",
+  "intro": "Mathe interaktiv sind 197 Mathe-Hefte für die Klassen eins bis vier, zum Üben am Tablet oder Computer. In diesem Video zeige ich dir, wie die Hefte funktionieren, welches Material darin steckt, was du als Lehrkraft sehen kannst und auf welchen Wegen die Hefte zu deinen Kindern kommen.",
+  "kapitel": [
+    {
+      "titel": "Überblick",
+      "ab": "k1-start"
+    },
+    {
+      "titel": "Ein Heft bedienen",
+      "ab": "k2-start"
+    },
+    {
+      "titel": "Das Material",
+      "ab": "k3-knopf"
+    },
+    {
+      "titel": "Üben und Testen",
+      "ab": "k4-mehr"
+    },
+    {
+      "titel": "Die Fuchshefte",
+      "ab": "k5-reiter"
+    },
+    {
+      "titel": "Für Lehrkräfte",
+      "ab": "k6-profile"
+    },
+    {
+      "titel": "Wege in die Klasse",
+      "ab": "k7-wege"
+    }
+  ],
+  "szenen": {
+    "k1-start": "Alles beginnt auf der Übersichtsseite. Dort liegen Förderhefte für jede Klasse und dazu je acht Fuchshefte für Kinder, die gern knobeln. Jedes Heft ist eine einzige HTML-Datei: Sie läuft im Browser, auch ohne Internet, und braucht keine Anmeldung.",
+    "k1-reiter": "Oben wählst du die Klasse. Darunter sind die Hefte nach Themen sortiert, in Klasse zwei zum Beispiel Zahlen bis hundert, Plus und Minus, Mal und Geteilt, Geometrie, Größen sowie Sachrechnen, Daten und Zufall.",
+    "k1-suche": "Mit der Suche findest du schnell ein passendes Heft, etwa alles rund um die Uhrzeit.",
+    "k1-karte": "Jedes Heft hat eine Karte mit drei Knöpfen. Starten öffnet das Heft direkt im Browser. HTML lädt die Datei herunter, SCORM das Paket für Moodle. Dazu später mehr.",
+    "k2-start": "Wir öffnen Heft neun F, den Hunderter-Rechenrahmen. Zuerst schreibt das Kind seinen Vornamen. Alle Eingaben bleiben auf diesem Gerät gespeichert.",
+    "k2-tipp": "Viele Seiten beginnen mit einem Tipp der Eule: ein Beispiel mit Bild und kurzen Sätzen. Mit den Lautsprecher-Knöpfen lassen sich Überschriften, Tipps und Aufgaben vorlesen.",
+    "k2-luecken": "Die Kinder schreiben ihre Ergebnisse direkt in die Lücken und bekommen sofort Rückmeldung. Richtiges wird grün. Beim ersten Fehler heißt es: Schau noch einmal genau hin. Ab dem zweiten Fehlversuch gibt das Heft einen Tipp.",
+    "k2-rahmen": "Manche Aufgaben lösen die Kinder direkt am Material. Hier stellen sie die Zahl am Rechenrahmen ein, indem sie die passende Kugel antippen.",
+    "k2-inhalt": "Der Balken unten zeigt den Fortschritt im ganzen Heft. Über Inhalt springt das Kind zu jeder Seite und sieht, wie weit sie schon bearbeitet ist. Fertige Seiten bekommen einen Stern.",
+    "k3-knopf": "Unten rechts liegt in jedem Heft der Material-Knopf. Er öffnet digitales Material, das zum Heft passt, hier den Rechenrahmen. Ein Tipp auf eine Kugel schiebt sie mit allen Kugeln davor nach links.",
+    "k3-reiter": "Hat ein Heft mehrere Materialien, wechselt das Kind über die Reiter, etwa zu Zehnern und Einern. Zehn Einer lassen sich zu einem Zehner bündeln.",
+    "k3-punktfeld": "Beim Einmaleins hilft das Punktfeld mit dem Malwinkel. Die Aufgabe kann das Kind zerlegen oder tauschen.",
+    "k3-uhr": "In den Heften zur Uhrzeit gibt es eine Lernuhr, deren Zeiger sich in Minuten- und Stundenschritten stellen lassen.",
+    "k3-geobrett": "In der Geometrie spannt das Kind am Geobrett Gummis zu Formen.",
+    "k3-netz": "Würfelnetze lassen sich falten. So sehen die Kinder selbst, ob aus einem Netz ein Würfel wird.",
+    "k3-geld": "Mit Rechengeld legen die Kinder Beträge aus Scheinen und Münzen.",
+    "k3-zufall": "Und für Daten und Zufall gibt es Würfel, Münze und Glücksrad, die Ergebnisse landen in einer Strichliste.",
+    "k3-hand": "Insgesamt sind es zwanzig Werkzeuge. Wo echtes Material besser passt, steht an der Aufgabe ein Hinweis: echtes Material.",
+    "k4-mehr": "Am Ende vieler Seiten können die Kinder freiwillig weiterüben. Ein Tipp erzeugt neue Aufgaben, jedes Mal andere.",
+    "k4-test": "Die letzte Seite heißt: Teste dich! Dort schätzen sich die Kinder mit Smileys selbst ein und geben das Heft am Ende ab.",
+    "k5-reiter": "Für Kinder, die mehr wollen, gibt es die Fuchshefte, acht für jede Klasse. Hier geht es nicht um schnelles Rechnen, sondern ums Nachdenken, Entdecken und Erklären.",
+    "k5-pfoten": "Statt der Eule hilft hier der Fuchs. Pfoten an der Aufgabennummer zeigen, wie anspruchsvoll eine Aufgabe ist: eine Pfote für Anforderungsbereich zwei, zwei Pfoten für Anforderungsbereich drei. Fuchs-Tipps geben einen Denkanstoß.",
+    "k5-erklaeren": "Viele Aufgaben fragen nach einer Begründung. Das Kind schreibt sie in ein freies Feld und kann danach eine Erklärung des Fuchses aufdecken und vergleichen. Freie Texte werden nicht bewertet und bleiben auf dem Gerät.",
+    "k6-profile": "Mehrere Kinder können sich ein Gerät teilen. Über Inhalt und Kind wechseln kommt das nächste Kind dran und tippt beim Start einfach seinen Namen an.",
+    "k6-auswertung": "Der Knopf oben rechts ist für dich als Lehrkraft. Er zeigt für das gewählte Kind, wie viele Lücken je Seite richtig sind, wie viele davon beim ersten Versuch, die Fehlversuche, die Zeit, die Zusatzaufgaben und eine Auswahl der falschen Eingaben. So siehst du schnell, wo ein Kind hängt.",
+    "k6-hinweise": "Darunter stehen die Selbsteinschätzung des Kindes und didaktische Hinweise zum Heft. Mit den Knöpfen exportierst du die Auswertung als CSV-Datei, sicherst alle Daten als JSON-Datei, importierst sie wieder oder löschst die Daten eines Kindes.",
+    "k6-abgeben": "Ist das Heft mit keiner Lernplattform verbunden, lädt das Kind beim Abgeben eine Ergebnisdatei herunter. Die kannst du auf deinem Gerät im selben Heft importieren.",
+    "k7-html": "Für Tablets ohne verlässliches Internet lädst du ein Heft als HTML-Datei herunter. Schrift, Bilder und Programm stecken in der Datei, gespeichert wird im Browser des Geräts."
+  },
+  "grafiken": {
+    "k7-wege": "Die Hefte kommen auf vier Wegen in die Klasse: direkt im Browser über die Übersichtsseite, als heruntergeladene Datei, in LearningView oder als SCORM-Paket in Moodle.",
+    "k7-learningview": "In LearningView lädst du die HTML-Datei als eingebettete Datei in eine Aufgabe. Das Heft erkennt LearningView und braucht dann keine Namenseingabe. Es speichert den Arbeitsstand dort und meldet die Punktzahl, also die richtigen Lücken. Öffnest du das Heft eines Kindes, siehst du seine Eingaben, gesperrt.",
+    "k7-moodle": "Für Moodle gibt es jedes Heft als SCORM-Paket. Du lädst die ZIP-Datei als Lernpaket in deinen Kurs. Der Name kommt dann aus Moodle, und im SCORM-Bericht siehst du Punktzahl in Prozent, Status und jede bearbeitete Lücke."
+  },
+  "grafikNach": {
+    "k7-wege": "k6-abgeben",
+    "k7-learningview": "k7-html",
+    "k7-moodle": "k7-learningview"
+  },
+  "outro": "Alle Hefte findest du unter bingenberger.github.io/mathe_interaktiv. Probier am besten selbst ein Heft aus, bevor du es mit deiner Klasse nutzt. Viel Spaß beim Rechnen!"
+}

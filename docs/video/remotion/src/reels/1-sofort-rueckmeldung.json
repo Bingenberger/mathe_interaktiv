@@ -1,0 +1,162 @@
+{
+  "name": "1-sofort-rueckmeldung",
+  "schlagzeile": "Rechnen mit sofortiger Rückmeldung",
+  "musik": "reels/musik/ikoliks-children-ukulele-upbeat-positive-pop-rock-622115.mp3",
+  "musikAb": 0,
+  "dauer": 971,
+  "takt": {
+    "bpm": 100,
+    "erster": 0.58
+  },
+  "schlaege": [
+    17,
+    35,
+    53,
+    71,
+    89,
+    107,
+    125,
+    143,
+    161,
+    179,
+    197,
+    215,
+    233,
+    251,
+    269,
+    287,
+    305,
+    323,
+    341,
+    359,
+    377,
+    395,
+    413,
+    431,
+    449,
+    467,
+    485,
+    503,
+    521,
+    539,
+    557,
+    575,
+    593,
+    611,
+    629,
+    647,
+    665,
+    683,
+    701,
+    719,
+    737,
+    755,
+    773,
+    791,
+    809,
+    827,
+    845,
+    863,
+    881,
+    899,
+    917,
+    935,
+    953
+  ],
+  "clips": [
+    {
+      "video": "mathe-reels/aufnahme.mp4",
+      "quelle": {
+        "b": 1080,
+        "h": 1350
+      },
+      "von": 66,
+      "ab": 0,
+      "laenge": 125,
+      "tempo": 1.173,
+      "ausschnitt": {
+        "x": 0,
+        "y": 0,
+        "b": 1080,
+        "h": 1350
+      },
+      "zeile": "Die Eule zeigt, wie es geht"
+    },
+    {
+      "video": "mathe-reels/aufnahme.mp4",
+      "quelle": {
+        "b": 1080,
+        "h": 1350
+      },
+      "von": 213,
+      "ab": 125,
+      "laenge": 270,
+      "tempo": 1.282,
+      "ausschnitt": {
+        "x": 21,
+        "y": 0,
+        "b": 1038,
+        "h": 1298
+      },
+      "zeile": "Fehler? Erst ein Hinweis, dann ein Tipp"
+    },
+    {
+      "video": "mathe-reels/aufnahme.mp4",
+      "quelle": {
+        "b": 1080,
+        "h": 1350
+      },
+      "von": 559,
+      "ab": 395,
+      "laenge": 90,
+      "tempo": 1.188,
+      "ausschnitt": {
+        "x": 21,
+        "y": 0,
+        "b": 1038,
+        "h": 1298
+      },
+      "zeile": "Richtig wird grün"
+    },
+    {
+      "video": "mathe-reels/aufnahme.mp4",
+      "quelle": {
+        "b": 1080,
+        "h": 1350
+      },
+      "von": 666,
+      "ab": 485,
+      "laenge": 216,
+      "tempo": 1.336,
+      "ausschnitt": {
+        "x": 27,
+        "y": 0,
+        "b": 1026,
+        "h": 1283
+      },
+      "zeile": "Lösen direkt am Material"
+    },
+    {
+      "video": "mathe-reels/aufnahme.mp4",
+      "quelle": {
+        "b": 1080,
+        "h": 1350
+      },
+      "von": 987,
+      "ab": 701,
+      "laenge": 162,
+      "tempo": 1.174,
+      "ausschnitt": {
+        "x": 0,
+        "y": 0,
+        "b": 1080,
+        "h": 1350
+      },
+      "zeile": "Fertige Seiten bekommen einen Stern"
+    }
+  ],
+  "abspann": {
+    "ab": 863,
+    "laenge": 108
+  }
+}

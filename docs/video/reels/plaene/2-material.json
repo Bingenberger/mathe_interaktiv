@@ -1,0 +1,60 @@
+{
+  "schlagzeile": "20 Materialien zum Antippen",
+  "musik": "ikoliks-children-ukulele-upbeat-positive-pop-rock-622115.mp3",
+  "musikAb": 0,
+  "takt": {
+    "bpm": 100,
+    "erster": 0.58
+  },
+  "clips": [
+    {
+      "video": "mathe-reels",
+      "szene": "r2-rahmen",
+      "tempo": 1.6,
+      "zeile": "Rechenrahmen",
+      "von": 2.6
+    },
+    {
+      "video": "mathe-reels",
+      "szene": "r2-buendeln",
+      "tempo": 3.0,
+      "zeile": "Zehner und Einer bündeln",
+      "von": 1.4
+    },
+    {
+      "video": "mathe-reels",
+      "szene": "r2-punktfeld",
+      "tempo": 1.6,
+      "zeile": "Punktfeld mit Malwinkel",
+      "von": 2.6
+    },
+    {
+      "video": "mathe-reels",
+      "szene": "r2-uhr",
+      "tempo": 2.0,
+      "zeile": "Lernuhr",
+      "von": 2.6
+    },
+    {
+      "video": "mathe-reels",
+      "szene": "r2-geobrett",
+      "tempo": 2.0,
+      "zeile": "Geobrett",
+      "von": 2.6
+    },
+    {
+      "video": "mathe-reels",
+      "szene": "r2-netz",
+      "tempo": 1.2,
+      "zeile": "Würfelnetze falten",
+      "von": 4.2
+    },
+    {
+      "video": "mathe-reels",
+      "szene": "r2-geld",
+      "tempo": 2.4,
+      "zeile": "Rechengeld",
+      "von": 2.6
+    }
+  ]
+}

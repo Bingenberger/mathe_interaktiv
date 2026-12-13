@@ -1,0 +1,1134 @@
+{
+  "name": "mathe-interaktiv",
+  "nummer": "",
+  "titel": "Mathe interaktiv",
+  "untertitel": "197 Hefte für Klasse 1 bis 4 – mit Material zum Antippen",
+  "adresse": "bingenberger.github.io/mathe_interaktiv",
+  "kontakt": null,
+  "weiter": "Viel Spaß beim Rechnen!",
+  "hinweis": "Ohne Anmeldung · läuft offline · speichert nur im Browser",
+  "video": "mathe-interaktiv/aufnahme.mp4",
+  "geraet": {
+    "geraet": "desktop",
+    "breite": 1920,
+    "hoehe": 1080
+  },
+  "intro": {
+    "id": "intro",
+    "ton": "mathe-interaktiv/ton/intro.wav",
+    "geschaetzt": false,
+    "dauer": 581,
+    "untertitel": [
+      {
+        "text": "Mathe interaktiv sind 197 Mathe-Hefte für die Klassen eins bis vier, zum Üben am Tablet oder Computer.",
+        "von": 12,
+        "bis": 209
+      },
+      {
+        "text": "In diesem Video zeige ich dir, wie die Hefte funktionieren, welches Material darin steckt, was du als Lehrkraft sehen kannst und auf welchen Wegen die Hefte zu deinen Kindern kommen.",
+        "von": 209,
+        "bis": 560
+      }
+    ]
+  },
+  "szenen": [
+    {
+      "id": "k1-start",
+      "ton": "mathe-interaktiv/ton/k1-start.wav",
+      "geschaetzt": false,
+      "dauer": 468,
+      "untertitel": [
+        {
+          "text": "Alles beginnt auf der Übersichtsseite.",
+          "von": 12,
+          "bis": 79
+        },
+        {
+          "text": "Dort liegen Förderhefte für jede Klasse und dazu je acht Fuchshefte für Kinder, die gern knobeln.",
+          "von": 79,
+          "bis": 251
+        },
+        {
+          "text": "Jedes Heft ist eine einzige HTML-Datei: Sie läuft im Browser, auch ohne Internet, und braucht keine Anmeldung.",
+          "von": 251,
+          "bis": 447
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 18,
+        "laenge": 263,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": {
+        "x": 0,
+        "y": 0,
+        "b": 1920,
+        "h": 346,
+        "ab": 107,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k1-reiter",
+      "ton": "mathe-interaktiv/ton/k1-reiter.wav",
+      "geschaetzt": false,
+      "dauer": 397,
+      "untertitel": [
+        {
+          "text": "Oben wählst du die Klasse.",
+          "von": 12,
+          "bis": 58
+        },
+        {
+          "text": "Darunter sind die Hefte nach Themen sortiert, in Klasse zwei zum Beispiel Zahlen bis hundert, Plus und Minus, Mal und Geteilt, Geometrie, Größen sowie Sachrechnen, Daten und Zufall.",
+          "von": 58,
+          "bis": 376
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 281,
+        "laenge": 489,
+        "schnitt": null,
+        "tempo": 1.234
+      },
+      "zoom": {
+        "x": 173,
+        "y": 400,
+        "b": 1259,
+        "h": 99,
+        "ab": 190,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k1-suche",
+      "ton": "mathe-interaktiv/ton/k1-suche.wav",
+      "geschaetzt": false,
+      "dauer": 170,
+      "untertitel": [
+        {
+          "text": "Mit der Suche findest du schnell ein passendes Heft, etwa alles rund um die Uhrzeit.",
+          "von": 12,
+          "bis": 149
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 770,
+        "laenge": 249,
+        "schnitt": null,
+        "tempo": 1.467
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "k1-karte",
+      "ton": "mathe-interaktiv/ton/k1-karte.wav",
+      "geschaetzt": false,
+      "dauer": 313,
+      "untertitel": [
+        {
+          "text": "Jedes Heft hat eine Karte mit drei Knöpfen.",
+          "von": 12,
+          "bis": 88
+        },
+        {
+          "text": "Starten öffnet das Heft direkt im Browser.",
+          "von": 88,
+          "bis": 162
+        },
+        {
+          "text": "HTML lädt die Datei herunter, SCORM das Paket für Moodle.",
+          "von": 162,
+          "bis": 262
+        },
+        {
+          "text": "Dazu später mehr.",
+          "von": 262,
+          "bis": 292
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 1019,
+        "laenge": 329,
+        "schnitt": null,
+        "tempo": 1.05
+      },
+      "zoom": {
+        "x": 1194,
+        "y": 259,
+        "b": 558,
+        "h": 358,
+        "ab": 50,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k2-start",
+      "ton": "mathe-interaktiv/ton/k2-start.wav",
+      "geschaetzt": false,
+      "dauer": 291,
+      "untertitel": [
+        {
+          "text": "Wir öffnen Heft neun F, den Hunderter-Rechenrahmen.",
+          "von": 12,
+          "bis": 104
+        },
+        {
+          "text": "Zuerst schreibt das Kind seinen Vornamen.",
+          "von": 104,
+          "bis": 178
+        },
+        {
+          "text": "Alle Eingaben bleiben auf diesem Gerät gespeichert.",
+          "von": 178,
+          "bis": 270
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 1348,
+        "laenge": 282,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "k2-tipp",
+      "ton": "mathe-interaktiv/ton/k2-tipp.wav",
+      "geschaetzt": false,
+      "dauer": 335,
+      "untertitel": [
+        {
+          "text": "Viele Seiten beginnen mit einem Tipp der Eule: ein Beispiel mit Bild und kurzen Sätzen.",
+          "von": 12,
+          "bis": 166
+        },
+        {
+          "text": "Mit den Lautsprecher-Knöpfen lassen sich Überschriften, Tipps und Aufgaben vorlesen.",
+          "von": 166,
+          "bis": 314
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 1631,
+        "laenge": 335,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": {
+        "x": 331,
+        "y": 182,
+        "b": 1259,
+        "h": 248,
+        "ab": 61,
+        "bis": 205
+      },
+      "blatt": null
+    },
+    {
+      "id": "k2-luecken",
+      "ton": "mathe-interaktiv/ton/k2-luecken.wav",
+      "geschaetzt": false,
+      "dauer": 424,
+      "untertitel": [
+        {
+          "text": "Die Kinder schreiben ihre Ergebnisse direkt in die Lücken und bekommen sofort Rückmeldung.",
+          "von": 12,
+          "bis": 173
+        },
+        {
+          "text": "Richtiges wird grün.",
+          "von": 173,
+          "bis": 209
+        },
+        {
+          "text": "Beim ersten Fehler heißt es: Schau noch einmal genau hin.",
+          "von": 209,
+          "bis": 310
+        },
+        {
+          "text": "Ab dem zweiten Fehlversuch gibt das Heft einen Tipp.",
+          "von": 310,
+          "bis": 403
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 1966,
+        "laenge": 528,
+        "schnitt": null,
+        "tempo": 1.245
+      },
+      "zoom": {
+        "x": 320,
+        "y": 134,
+        "b": 1280,
+        "h": 326,
+        "ab": 27,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k2-rahmen",
+      "ton": "mathe-interaktiv/ton/k2-rahmen.wav",
+      "geschaetzt": false,
+      "dauer": 273,
+      "untertitel": [
+        {
+          "text": "Manche Aufgaben lösen die Kinder direkt am Material.",
+          "von": 12,
+          "bis": 103
+        },
+        {
+          "text": "Hier stellen sie die Zahl am Rechenrahmen ein, indem sie die passende Kugel antippen.",
+          "von": 103,
+          "bis": 252
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 2494,
+        "laenge": 309,
+        "schnitt": null,
+        "tempo": 1.132
+      },
+      "zoom": {
+        "x": 320,
+        "y": 241,
+        "b": 1280,
+        "h": 295,
+        "ab": 53,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k2-inhalt",
+      "ton": "mathe-interaktiv/ton/k2-inhalt.wav",
+      "geschaetzt": false,
+      "dauer": 350,
+      "untertitel": [
+        {
+          "text": "Der Balken unten zeigt den Fortschritt im ganzen Heft.",
+          "von": 12,
+          "bis": 108
+        },
+        {
+          "text": "Über Inhalt springt das Kind zu jeder Seite und sieht, wie weit sie schon bearbeitet ist.",
+          "von": 108,
+          "bis": 265
+        },
+        {
+          "text": "Fertige Seiten bekommen einen Stern.",
+          "von": 265,
+          "bis": 329
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 2803,
+        "laenge": 413,
+        "schnitt": null,
+        "tempo": 1.181
+      },
+      "zoom": {
+        "x": 0,
+        "y": 973,
+        "b": 1920,
+        "h": 107,
+        "ab": 0,
+        "bis": 72
+      },
+      "blatt": null
+    },
+    {
+      "id": "k3-knopf",
+      "ton": "mathe-interaktiv/ton/k3-knopf.wav",
+      "geschaetzt": false,
+      "dauer": 377,
+      "untertitel": [
+        {
+          "text": "Unten rechts liegt in jedem Heft der Material-Knopf.",
+          "von": 12,
+          "bis": 104
+        },
+        {
+          "text": "Er öffnet digitales Material, das zum Heft passt, hier den Rechenrahmen.",
+          "von": 104,
+          "bis": 232
+        },
+        {
+          "text": "Ein Tipp auf eine Kugel schiebt sie mit allen Kugeln davor nach links.",
+          "von": 232,
+          "bis": 356
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 3216,
+        "laenge": 339,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": {
+        "x": 1243,
+        "y": 342,
+        "b": 677,
+        "h": 658,
+        "ab": 114,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k3-reiter",
+      "ton": "mathe-interaktiv/ton/k3-reiter.wav",
+      "geschaetzt": false,
+      "dauer": 446,
+      "untertitel": [
+        {
+          "text": "Hat ein Heft mehrere Materialien, wechselt das Kind über die Reiter, etwa zu Zehnern und Einern.",
+          "von": 12,
+          "bis": 179
+        },
+        {
+          "text": "Zehn Einer lassen sich zu einem Zehner bündeln.",
+          "von": 179,
+          "bis": 261
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 3554,
+        "laenge": 713,
+        "schnitt": null,
+        "tempo": 1.6
+      },
+      "zoom": {
+        "x": 1243,
+        "y": 309,
+        "b": 677,
+        "h": 691,
+        "ab": 34,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k3-punktfeld",
+      "ton": "mathe-interaktiv/ton/k3-punktfeld.wav",
+      "geschaetzt": false,
+      "dauer": 241,
+      "untertitel": [
+        {
+          "text": "Beim Einmaleins hilft das Punktfeld mit dem Malwinkel.",
+          "von": 12,
+          "bis": 108
+        },
+        {
+          "text": "Die Aufgabe kann das Kind zerlegen oder tauschen.",
+          "von": 108,
+          "bis": 195
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 4268,
+        "laenge": 386,
+        "schnitt": {
+          "ab": 0,
+          "laenge": 35
+        },
+        "tempo": 1.6
+      },
+      "zoom": {
+        "x": 1243,
+        "y": 233,
+        "b": 677,
+        "h": 767,
+        "ab": 31,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k3-uhr",
+      "ton": "mathe-interaktiv/ton/k3-uhr.wav",
+      "geschaetzt": false,
+      "dauer": 228,
+      "untertitel": [
+        {
+          "text": "In den Heften zur Uhrzeit gibt es eine Lernuhr, deren Zeiger sich in Minuten- und Stundenschritten stellen lassen.",
+          "von": 12,
+          "bis": 206
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 4689,
+        "laenge": 366,
+        "schnitt": {
+          "ab": 0,
+          "laenge": 35
+        },
+        "tempo": 1.6
+      },
+      "zoom": {
+        "x": 1243,
+        "y": 294,
+        "b": 677,
+        "h": 706,
+        "ab": 31,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k3-geobrett",
+      "ton": "mathe-interaktiv/ton/k3-geobrett.wav",
+      "geschaetzt": false,
+      "dauer": 193,
+      "untertitel": [
+        {
+          "text": "In der Geometrie spannt das Kind am Geobrett Gummis zu Formen.",
+          "von": 12,
+          "bis": 119
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 5089,
+        "laenge": 309,
+        "schnitt": {
+          "ab": 0,
+          "laenge": 35
+        },
+        "tempo": 1.6
+      },
+      "zoom": {
+        "x": 1243,
+        "y": 155,
+        "b": 677,
+        "h": 845,
+        "ab": 30,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k3-netz",
+      "ton": "mathe-interaktiv/ton/k3-netz.wav",
+      "geschaetzt": false,
+      "dauer": 207,
+      "untertitel": [
+        {
+          "text": "Würfelnetze lassen sich falten.",
+          "von": 12,
+          "bis": 65
+        },
+        {
+          "text": "So sehen die Kinder selbst, ob aus einem Netz ein Würfel wird.",
+          "von": 65,
+          "bis": 170
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 5433,
+        "laenge": 332,
+        "schnitt": {
+          "ab": 0,
+          "laenge": 35
+        },
+        "tempo": 1.6
+      },
+      "zoom": {
+        "x": 1243,
+        "y": 186,
+        "b": 677,
+        "h": 814,
+        "ab": 60,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k3-geld",
+      "ton": "mathe-interaktiv/ton/k3-geld.wav",
+      "geschaetzt": false,
+      "dauer": 246,
+      "untertitel": [
+        {
+          "text": "Mit Rechengeld legen die Kinder Beträge aus Scheinen und Münzen.",
+          "von": 12,
+          "bis": 118
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 5800,
+        "laenge": 394,
+        "schnitt": {
+          "ab": 0,
+          "laenge": 35
+        },
+        "tempo": 1.6
+      },
+      "zoom": {
+        "x": 1243,
+        "y": 405,
+        "b": 677,
+        "h": 595,
+        "ab": 30,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k3-zufall",
+      "ton": "mathe-interaktiv/ton/k3-zufall.wav",
+      "geschaetzt": false,
+      "dauer": 215,
+      "untertitel": [
+        {
+          "text": "Und für Daten und Zufall gibt es Würfel, Münze und Glücksrad, die Ergebnisse landen in einer Strichliste.",
+          "von": 12,
+          "bis": 194
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 6229,
+        "laenge": 321,
+        "schnitt": {
+          "ab": 0,
+          "laenge": 35
+        },
+        "tempo": 1.498
+      },
+      "zoom": {
+        "x": 1243,
+        "y": 247,
+        "b": 677,
+        "h": 753,
+        "ab": 32,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k3-hand",
+      "ton": "mathe-interaktiv/ton/k3-hand.wav",
+      "geschaetzt": false,
+      "dauer": 245,
+      "untertitel": [
+        {
+          "text": "Insgesamt sind es zwanzig Werkzeuge.",
+          "von": 12,
+          "bis": 76
+        },
+        {
+          "text": "Wo echtes Material besser passt, steht an der Aufgabe ein Hinweis: echtes Material.",
+          "von": 76,
+          "bis": 224
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 6585,
+        "laenge": 206,
+        "schnitt": {
+          "ab": 0,
+          "laenge": 47
+        },
+        "tempo": 1
+      },
+      "zoom": {
+        "x": 331,
+        "y": 190,
+        "b": 1259,
+        "h": 483,
+        "ab": 102,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k4-mehr",
+      "ton": "mathe-interaktiv/ton/k4-mehr.wav",
+      "geschaetzt": false,
+      "dauer": 227,
+      "untertitel": [
+        {
+          "text": "Am Ende vieler Seiten können die Kinder freiwillig weiterüben.",
+          "von": 12,
+          "bis": 120
+        },
+        {
+          "text": "Ein Tipp erzeugt neue Aufgaben, jedes Mal andere.",
+          "von": 120,
+          "bis": 206
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 6838,
+        "laenge": 332,
+        "schnitt": {
+          "ab": 0,
+          "laenge": 47
+        },
+        "tempo": 1.459
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "k4-test",
+      "ton": "mathe-interaktiv/ton/k4-test.wav",
+      "geschaetzt": false,
+      "dauer": 235,
+      "untertitel": [
+        {
+          "text": "Die letzte Seite heißt: Teste dich!",
+          "von": 12,
+          "bis": 72
+        },
+        {
+          "text": "Dort schätzen sich die Kinder mit Smileys selbst ein und geben das Heft am Ende ab.",
+          "von": 72,
+          "bis": 214
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 7217,
+        "laenge": 365,
+        "schnitt": {
+          "ab": 0,
+          "laenge": 12
+        },
+        "tempo": 1.551
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "k5-reiter",
+      "ton": "mathe-interaktiv/ton/k5-reiter.wav",
+      "geschaetzt": false,
+      "dauer": 315,
+      "untertitel": [
+        {
+          "text": "Für Kinder, die mehr wollen, gibt es die Fuchshefte, acht für jede Klasse.",
+          "von": 12,
+          "bis": 141
+        },
+        {
+          "text": "Hier geht es nicht um schnelles Rechnen, sondern ums Nachdenken, Entdecken und Erklären.",
+          "von": 141,
+          "bis": 294
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 7594,
+        "laenge": 397,
+        "schnitt": null,
+        "tempo": 1.262
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "k5-pfoten",
+      "ton": "mathe-interaktiv/ton/k5-pfoten.wav",
+      "geschaetzt": false,
+      "dauer": 436,
+      "untertitel": [
+        {
+          "text": "Statt der Eule hilft hier der Fuchs.",
+          "von": 12,
+          "bis": 76
+        },
+        {
+          "text": "Pfoten an der Aufgabennummer zeigen, wie anspruchsvoll eine Aufgabe ist: eine Pfote für Anforderungsbereich zwei, zwei Pfoten für Anforderungsbereich drei.",
+          "von": 76,
+          "bis": 352
+        },
+        {
+          "text": "Fuchs-Tipps geben einen Denkanstoß.",
+          "von": 352,
+          "bis": 415
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 7991,
+        "laenge": 312,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": {
+        "x": 312,
+        "y": 293,
+        "b": 747,
+        "h": 186,
+        "ab": 213,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k5-erklaeren",
+      "ton": "mathe-interaktiv/ton/k5-erklaeren.wav",
+      "geschaetzt": false,
+      "dauer": 415,
+      "untertitel": [
+        {
+          "text": "Viele Aufgaben fragen nach einer Begründung.",
+          "von": 12,
+          "bis": 91
+        },
+        {
+          "text": "Das Kind schreibt sie in ein freies Feld und kann danach eine Erklärung des Fuchses aufdecken und vergleichen.",
+          "von": 91,
+          "bis": 287
+        },
+        {
+          "text": "Freie Texte werden nicht bewertet und bleiben auf dem Gerät.",
+          "von": 287,
+          "bis": 394
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 8303,
+        "laenge": 433,
+        "schnitt": null,
+        "tempo": 1.044
+      },
+      "zoom": {
+        "x": 336,
+        "y": 202,
+        "b": 1248,
+        "h": 496,
+        "ab": 38,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k6-profile",
+      "ton": "mathe-interaktiv/ton/k6-profile.wav",
+      "geschaetzt": false,
+      "dauer": 286,
+      "untertitel": [
+        {
+          "text": "Mehrere Kinder können sich ein Gerät teilen.",
+          "von": 12,
+          "bis": 88
+        },
+        {
+          "text": "Über Inhalt und Kind wechseln kommt das nächste Kind dran und tippt beim Start einfach seinen Namen an.",
+          "von": 88,
+          "bis": 265
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 8736,
+        "laenge": 268,
+        "schnitt": {
+          "ab": 0,
+          "laenge": 35
+        },
+        "tempo": 1
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "k6-auswertung",
+      "ton": "mathe-interaktiv/ton/k6-auswertung.wav",
+      "geschaetzt": false,
+      "dauer": 529,
+      "untertitel": [
+        {
+          "text": "Der Knopf oben rechts ist für dich als Lehrkraft.",
+          "von": 12,
+          "bis": 98
+        },
+        {
+          "text": "Er zeigt für das gewählte Kind, wie viele Lücken je Seite richtig sind, wie viele davon beim ersten Versuch, die Fehlversuche, die Zeit, die Zusatzaufgaben und eine Auswahl der falschen Eingaben.",
+          "von": 98,
+          "bis": 438
+        },
+        {
+          "text": "So siehst du schnell, wo ein Kind hängt.",
+          "von": 438,
+          "bis": 508
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 9039,
+        "laenge": 306,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": {
+        "x": 334,
+        "y": 228,
+        "b": 1252,
+        "h": 625,
+        "ab": 67,
+        "bis": 273
+      },
+      "blatt": null
+    },
+    {
+      "id": "k6-hinweise",
+      "ton": "mathe-interaktiv/ton/k6-hinweise.wav",
+      "geschaetzt": false,
+      "dauer": 466,
+      "untertitel": [
+        {
+          "text": "Darunter stehen die Selbsteinschätzung des Kindes und didaktische Hinweise zum Heft.",
+          "von": 12,
+          "bis": 163
+        },
+        {
+          "text": "Mit den Knöpfen exportierst du die Auswertung als CSV-Datei, sicherst alle Daten als JSON-Datei, importierst sie wieder oder löschst die Daten eines Kindes.",
+          "von": 163,
+          "bis": 445
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 9345,
+        "laenge": 454,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": {
+        "x": 325,
+        "y": 446,
+        "b": 1269,
+        "h": 192,
+        "ab": 152,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k6-abgeben",
+      "ton": "mathe-interaktiv/ton/k6-abgeben.wav",
+      "geschaetzt": false,
+      "dauer": 312,
+      "untertitel": [
+        {
+          "text": "Ist das Heft mit keiner Lernplattform verbunden, lädt das Kind beim Abgeben eine Ergebnisdatei herunter.",
+          "von": 12,
+          "bis": 191
+        },
+        {
+          "text": "Die kannst du auf deinem Gerät im selben Heft importieren.",
+          "von": 191,
+          "bis": 291
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 9798,
+        "laenge": 219,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": {
+        "x": 293,
+        "y": 13,
+        "b": 1333,
+        "h": 379,
+        "ab": 120,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k7-wege",
+      "ton": "mathe-interaktiv/ton/k7-wege.wav",
+      "geschaetzt": false,
+      "dauer": 323,
+      "untertitel": [
+        {
+          "text": "Die Hefte kommen auf vier Wegen in die Klasse: direkt im Browser über die Übersichtsseite, als heruntergeladene Datei, in LearningView oder als SCORM-Paket in Moodle.",
+          "von": 12,
+          "bis": 302
+        }
+      ],
+      "art": "grafik"
+    },
+    {
+      "id": "k7-html",
+      "ton": "mathe-interaktiv/ton/k7-html.wav",
+      "geschaetzt": false,
+      "dauer": 339,
+      "untertitel": [
+        {
+          "text": "Für Tablets ohne verlässliches Internet lädst du ein Heft als HTML-Datei herunter.",
+          "von": 12,
+          "bis": 158
+        },
+        {
+          "text": "Schrift, Bilder und Programm stecken in der Datei, gespeichert wird im Browser des Geräts.",
+          "von": 158,
+          "bis": 318
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 10017,
+        "laenge": 313,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": {
+        "x": 1194,
+        "y": 261,
+        "b": 558,
+        "h": 358,
+        "ab": 75,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k7-learningview",
+      "ton": "mathe-interaktiv/ton/k7-learningview.wav",
+      "geschaetzt": false,
+      "dauer": 576,
+      "untertitel": [
+        {
+          "text": "In LearningView lädst du die HTML-Datei als eingebettete Datei in eine Aufgabe.",
+          "von": 12,
+          "bis": 154
+        },
+        {
+          "text": "Das Heft erkennt LearningView und braucht dann keine Namenseingabe.",
+          "von": 154,
+          "bis": 274
+        },
+        {
+          "text": "Es speichert den Arbeitsstand dort und meldet die Punktzahl, also die richtigen Lücken.",
+          "von": 274,
+          "bis": 431
+        },
+        {
+          "text": "Öffnest du das Heft eines Kindes, siehst du seine Eingaben, gesperrt.",
+          "von": 431,
+          "bis": 555
+        }
+      ],
+      "art": "grafik"
+    },
+    {
+      "id": "k7-moodle",
+      "ton": "mathe-interaktiv/ton/k7-moodle.wav",
+      "geschaetzt": false,
+      "dauer": 418,
+      "untertitel": [
+        {
+          "text": "Für Moodle gibt es jedes Heft als SCORM-Paket.",
+          "von": 12,
+          "bis": 94
+        },
+        {
+          "text": "Du lädst die ZIP-Datei als Lernpaket in deinen Kurs.",
+          "von": 94,
+          "bis": 186
+        },
+        {
+          "text": "Der Name kommt dann aus Moodle, und im SCORM-Bericht siehst du Punktzahl in Prozent, Status und jede bearbeitete Lücke.",
+          "von": 186,
+          "bis": 397
+        }
+      ],
+      "art": "grafik"
+    }
+  ],
+  "outro": {
+    "id": "outro",
+    "ton": "mathe-interaktiv/ton/outro.wav",
+    "geschaetzt": false,
+    "dauer": 397,
+    "untertitel": [
+      {
+        "text": "Alle Hefte findest du unter bingenberger.github.io/mathe_interaktiv.",
+        "von": 12,
+        "bis": 161
+      },
+      {
+        "text": "Probier am besten selbst ein Heft aus, bevor du es mit deiner Klasse nutzt.",
+        "von": 161,
+        "bis": 325
+      },
+      {
+        "text": "Viel Spaß beim Rechnen!",
+        "von": 325,
+        "bis": 376
+      }
+    ]
+  },
+  "kapitel": [
+    {
+      "titel": "Überblick",
+      "szene": "k1-start",
+      "frame": 581
+    },
+    {
+      "titel": "Ein Heft bedienen",
+      "szene": "k2-start",
+      "frame": 1929
+    },
+    {
+      "titel": "Das Material",
+      "szene": "k3-knopf",
+      "frame": 3602
+    },
+    {
+      "titel": "Üben und Testen",
+      "szene": "k4-mehr",
+      "frame": 6000
+    },
+    {
+      "titel": "Die Fuchshefte",
+      "szene": "k5-reiter",
+      "frame": 6462
+    },
+    {
+      "titel": "Für Lehrkräfte",
+      "szene": "k6-profile",
+      "frame": 7628
+    },
+    {
+      "titel": "Wege in die Klasse",
+      "szene": "k7-wege",
+      "frame": 9221
+    }
+  ],
+  "dauer": 11274
+}
