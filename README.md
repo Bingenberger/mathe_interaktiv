@@ -52,3 +52,9 @@ Material, Fuchshefte, Auswertung, Wege in die Klasse), drei Instagram-Reels und 
 Playwright nimmt `index.html` und `dist/` auf, VoiceStudio spricht, Remotion schneidet. Die fertigen
 Dateien entstehen lokal in `docs/video/fertig/` und sind nicht im Repository. Ablauf und Hinweise:
 [`docs/video/README.md`](docs/video/README.md).
+
+## Lizenz
+
+Code, Aufgaben, Texte und Figuren stehen unter [CC0 1.0](LICENSE): Du darfst sie ohne Nachfrage und ohne Namensnennung
+benutzen, verändern und weitergeben. Die eingebettete Schrift Andika (SIL International) steht unter der
+[SIL Open Font License 1.1](https://openfontlicense.org/).
